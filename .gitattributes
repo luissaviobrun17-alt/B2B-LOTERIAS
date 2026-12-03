@@ -13,3 +13,21 @@ manifesto_evidencia_execucao_modo4.sig -text
 relatorio_matriz_modo4.json -text
 dados_brutos_90_saldos_consolidados.json -text
 task-3438.log -text
+
+# Preservar finais de linha LF e bytes exatos dos artefatos selados (LOTOFACIL MODO 4)
+lotofacil_modo4/*.py text eol=lf
+catalogo_lotofacil_10000/*.py text eol=lf
+testes/test_lotofacil_modo4_*.py text eol=lf
+testes/test_integracao_operacional_catalogo_lotofacil.py text eol=lf
+catalogo_lotofacil_10000/*.json -text
+catalogo_lotofacil_10000/*.sha256 -text
+auditoria/lotofacil_modo4/*.json -text
+auditoria/lotofacil_modo4/*.md -text
+auditoria/lotofacil_modo4/historico_manifestos/*.json -text
+lotofacil_modo4/dados/* -text
+data/lotofacil.json -text
+motor_lotofacil.py -text
+
+# Normalizacao explicita de finais de linha para scripts batch Windows e motores JS
+*.bat text eol=crlf
+js/engines/motor_*.js text eol=lf

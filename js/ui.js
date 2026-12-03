@@ -12781,18 +12781,24 @@ if(pp){
     _initLotofacilModo4Controls() {
         this._lastLotofacilModo4Games = null;
         this._lastLotofacilModo4Response = null;
+        this._tamanhoCatalogoLotofacilAtivo = 1000;
+        this._tamanhoAuditoriaCatalogoLotofacil = null;
 
         const btnVerificar = document.getElementById('btn-verificar-lotofacil-modo4');
         const btnExecutar = document.getElementById('btn-executar-lotofacil-modo4');
         const btnAvaliar = document.getElementById('btn-avaliar-lotofacil-modo4');
         const btnCarregarCat = document.getElementById('btn-carregar-catalogo-lotofacil-1000');
+        const btnCarregarCat2000 = document.getElementById('btn-carregar-catalogo-lotofacil-2000');
         const btnAuditarCat = document.getElementById('btn-auditar-catalogo-lotofacil-1000');
+        const btnAuditarCat2000 = document.getElementById('btn-auditar-catalogo-lotofacil-2000');
 
         if (btnVerificar) btnVerificar.onclick = () => this._atualizarStatusServidorLotofacilModo4();
         if (btnExecutar) btnExecutar.onclick = () => this._executarGeracaoLotofacilModo4();
         if (btnAvaliar) btnAvaliar.onclick = () => this._avaliarCarteiraLotofacilModo4();
-        if (btnCarregarCat) btnCarregarCat.onclick = () => this._carregarCatalogoLotofacil1000();
-        if (btnAuditarCat) btnAuditarCat.onclick = () => this._auditarCatalogoLotofacil1000();
+        if (btnCarregarCat) btnCarregarCat.onclick = () => this._carregarCatalogoLotofacil(1000);
+        if (btnCarregarCat2000) btnCarregarCat2000.onclick = () => this._carregarCatalogoLotofacil(2000);
+        if (btnAuditarCat) btnAuditarCat.onclick = () => this._auditarCatalogoLotofacil(1000);
+        if (btnAuditarCat2000) btnAuditarCat2000.onclick = () => this._auditarCatalogoLotofacil(2000);
 
         const inputQtd = document.getElementById('input-qtd-jogos-lotofacil-modo4');
         document.querySelectorAll('.btn-preset-qtd-lotofacil-modo4').forEach(btn => {
@@ -12807,10 +12813,41 @@ if(pp){
         this._atualizarStatusServidorLotofacilModo4();
     }
 
+    async _atualizarEstadoCatalogoLotofacil() {
+        const elEstado = document.getElementById('estado-operacional-catalogo-lotofacil');
+        if (!elEstado) return null;
+
+        try {
+            const resp = await fetch('http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status', {
+                method: 'GET',
+                headers: { 'Accept': 'application/json' }
+            });
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const data = await resp.json();
+            const gov = (data && data.governanca) ? data.governanca : {};
+            const estado = gov.estado_operacional || 'INDISPONIVEL';
+            elEstado.innerText = estado;
+            if (estado === 'ATIVO') {
+                elEstado.style.color = '#34d399';
+            } else if (estado === 'OFF_STANDBY') {
+                elEstado.style.color = '#f59e0b';
+            } else {
+                elEstado.style.color = '#f87171';
+            }
+            return gov;
+        } catch (_err) {
+            elEstado.innerText = 'API_INDISPONIVEL';
+            elEstado.style.color = '#f87171';
+            return null;
+        }
+    }
+
     async _atualizarStatusServidorLotofacilModo4() {
         const badge = document.getElementById('badge-status-lotofacil-modo4');
         const alerta = document.getElementById('alerta-indisponivel-lotofacil-modo4');
         const checkExp2J = document.getElementById('check-exp2j-lotofacil-modo4');
+
+        this._atualizarEstadoCatalogoLotofacil();
 
         if (typeof MotorLotofacilModo4Engine === 'undefined') {
             if (badge) {
@@ -12935,50 +12972,9 @@ if(pp){
             });
 
             if (!data || data.sucesso !== true || data.fallback_executado !== false || !Array.isArray(data.jogos) || data.jogos.length === 0) {
-                // Se o gerador dinamico estiver em OFF_STANDBY, carrega da base homologada do Catalogo Oficial
-                if (!data || data.motivo === 'feature_flag_desativada' || (data.erro && data.erro.includes('feature flag'))) {
-                    try {
-                        const respCat = await fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/jogos?offset=0&limit=${numQtd}`);
-                        if (respCat.ok) {
-                            const dataCat = await respCat.json();
-                            if (dataCat && dataCat.sucesso && Array.isArray(dataCat.jogos) && dataCat.jogos.length > 0) {
-                                if (alerta) alerta.style.display = 'none';
-                                this._lastLotofacilModo4Games = dataCat.jogos;
-                                this._lastLotofacilModo4Response = dataCat;
-                                this.currentGeneratedGames = dataCat.jogos;
-                                this._lastGeneratedGames = dataCat.jogos;
-
-                                const jogosParaRenderizar = dataCat.jogos;
-                                this.renderGames({
-                                    pool: Array.from({ length: 25 }, (_, i) => i + 1),
-                                    games: jogosParaRenderizar,
-                                    smartAnalysis: null,
-                                    preserveOrder: true
-                                }, 'lotofacil');
-
-                                if (containerRes) {
-                                    containerRes.style.display = 'block';
-                                    containerRes.innerHTML = `
-                                        <div style="padding: 12px 14px; border-radius: 8px; background: rgba(16, 185, 129, 0.15); border: 1px solid #10b981; font-size: 0.8rem; color: #a7f3d0; line-height: 1.5;">
-                                            <strong>✅ CARTEIRA HOMOLOGADA J=1.000 CARREGADA COM SUCESSO:</strong>
-                                            Entregues <strong>${dataCat.jogos.length} jogos</strong> canônicos oficiais (SHA-256: <code>${dataCat.sha256_jogos_canonicos ? dataCat.sha256_jogos_canonicos.slice(0, 16) : ''}...</code>).
-                                            O gerador dinâmico online permanece protegido em regime <strong>OFF_STANDBY</strong>.
-                                        </div>
-                                    `;
-                                }
-                                if (btnExec) {
-                                    btnExec.disabled = false;
-                                    btnExec.innerHTML = origText;
-                                }
-                                return;
-                            }
-                        }
-                    } catch (_errCat) {
-                        // continua para falha padrão
-                    }
-                }
-
-                const msg = (data && data.erro) ? data.erro : MotorLotofacilModo4Engine.MENSAGEM_INDISPONIVEL;
+                const msg = (data && (data.mensagem || data.erro))
+                    ? (data.mensagem || data.erro)
+                    : MotorLotofacilModo4Engine.MENSAGEM_INDISPONIVEL;
                 limparEstadoFailClosed(msg);
                 await this._atualizarStatusServidorLotofacilModo4();
                 return;
@@ -13085,10 +13081,19 @@ if(pp){
         `;
     }
 
-    async _carregarCatalogoLotofacil1000() {
+    async _carregarCatalogoLotofacil(tamanho = 1000) {
+        const tam = Number(tamanho);
         const infoStatus = document.getElementById('info-status-catalogo-lotofacil-1000');
         const badge = document.getElementById('badge-catalogo-lotofacil-1000');
-        const alerta = document.getElementById('alerta-indisponivel-lotofacil-modo4');
+        const painelAud = document.getElementById('painel-auditoria-catalogo-1000');
+
+        if (tam !== 1000 && tam !== 2000) {
+            if (infoStatus) {
+                infoStatus.innerText = `❌ Tamanho de catálogo inválido: ${tamanho}. Permitidos: 1.000 ou 2.000.`;
+                infoStatus.style.color = '#f87171';
+            }
+            return;
+        }
 
         if (this.currentGameKey !== 'lotofacil') {
             const navBtn = document.querySelector(`.nav-btn[data-game="lotofacil"]`);
@@ -13096,13 +13101,14 @@ if(pp){
             else this.updateGameInfo('lotofacil');
         }
 
+        const qtdFormatada = tam.toLocaleString('pt-BR');
         if (infoStatus) {
-            infoStatus.innerText = '⏳ Carregando 1.000 jogos da API local...';
+            infoStatus.innerText = `⏳ Carregando ${qtdFormatada} jogos (J=${qtdFormatada}) da API local...`;
             infoStatus.style.color = '#38bdf8';
         }
 
         try {
-            const resp = await fetch('http://127.0.0.1:8000/api/v1/lotofacil-catalogo/jogos?offset=0&limit=1000', {
+            const resp = await fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/jogos?tamanho=${tam}&offset=0&limit=${tam}`, {
                 method: 'GET',
                 headers: { 'Accept': 'application/json' }
             });
@@ -13110,13 +13116,19 @@ if(pp){
                 throw new Error(`HTTP ${resp.status}`);
             }
             const data = await resp.json();
-            if (!data.sucesso || !Array.isArray(data.jogos)) {
-                throw new Error(data.erro || 'Falha ao obter jogos do catálogo');
+            if (!data.sucesso || !Array.isArray(data.jogos) || data.jogos.length !== tam) {
+                throw new Error(data.erro || `Retorno inconsistente do catálogo para J=${qtdFormatada}`);
             }
 
+            this._tamanhoCatalogoLotofacilAtivo = tam;
             this.currentGeneratedGames = data.jogos;
             this._lastGeneratedGames = data.jogos;
             this._lastLotofacilModo4Games = data.jogos;
+
+            if (painelAud && this._tamanhoAuditoriaCatalogoLotofacil !== null && this._tamanhoAuditoriaCatalogoLotofacil !== tam) {
+                painelAud.style.display = 'none';
+                this._tamanhoAuditoriaCatalogoLotofacil = null;
+            }
 
             const jogosParaRenderizar = data.jogos;
             this.renderGames({
@@ -13127,61 +13139,98 @@ if(pp){
             }, 'lotofacil');
 
             if (infoStatus) {
-                const shortHash = data.sha256_jogos_canonicos ? data.sha256_jogos_canonicos.slice(0, 16) : '891c598a...';
-                infoStatus.innerText = `✅ 1.000 jogos canônicos carregados! (SHA-256: ${shortHash}...)`;
+                const shortHash = data.sha256_jogos_canonicos ? data.sha256_jogos_canonicos.slice(0, 16) : '';
+                infoStatus.innerText = `✅ J=${qtdFormatada} carregado (${data.jogos.length} jogos canônicos | SHA-256: ${shortHash}...)`;
                 infoStatus.style.color = '#34d399';
             }
             if (badge) {
-                badge.innerText = '✅ 1.000 Jogos Carregados';
+                badge.innerText = `✅ J=${qtdFormatada} Carregado`;
                 badge.style.background = 'rgba(16,185,129,0.3)';
                 badge.style.color = '#a7f3d0';
             }
-            if (alerta) {
-                alerta.style.display = 'none';
-            }
+            await this._atualizarEstadoCatalogoLotofacil();
         } catch (err) {
             if (infoStatus) {
-                infoStatus.innerText = `❌ Falha ao carregar catálogo: ${err.message}`;
+                infoStatus.innerText = `❌ Falha ao carregar catálogo J=${qtdFormatada}: ${err.message}`;
                 infoStatus.style.color = '#f87171';
             }
         }
     }
 
-    async _auditarCatalogoLotofacil1000() {
+    _carregarCatalogoLotofacil1000() {
+        return this._carregarCatalogoLotofacil(1000);
+    }
+
+    async _auditarCatalogoLotofacil(tamanho = 1000) {
+        const tam = Number(tamanho);
         const painel = document.getElementById('painel-auditoria-catalogo-1000');
         if (!painel) return;
 
-        if (painel.style.display === 'block') {
-            painel.style.display = 'none';
+        if (tam !== 1000 && tam !== 2000) {
+            painel.style.display = 'block';
+            painel.innerHTML = `<span style="color:#f87171;">Tamanho inválido para auditoria: ${tamanho}.</span>`;
             return;
         }
 
+        if (painel.style.display === 'block' && this._tamanhoAuditoriaCatalogoLotofacil === tam) {
+            painel.style.display = 'none';
+            this._tamanhoAuditoriaCatalogoLotofacil = null;
+            return;
+        }
+
+        const qtdFormatada = tam.toLocaleString('pt-BR');
+        const catalogoEsperado = tam === 2000 ? 'LOTOFACIL_MODO4_J2000_CANONICA' : 'LOTOFACIL_MODO4_J1000_CANONICA';
         painel.style.display = 'block';
-        painel.innerHTML = '⏳ Consultando auditoria criptográfica em tempo real...';
+        this._tamanhoAuditoriaCatalogoLotofacil = tam;
+        painel.innerHTML = `⏳ Consultando auditoria criptográfica do catálogo J=${qtdFormatada} em tempo real...`;
 
         try {
-            const resp = await fetch('http://127.0.0.1:8000/api/v1/lotofacil-catalogo/auditoria', {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' }
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            const data = await resp.json();
+            const [respAud, respStatus] = await Promise.all([
+                fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/auditoria?tamanho=${tam}`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                }),
+                fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status?tamanho=${tam}`, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' }
+                })
+            ]);
+            if (!respAud.ok) throw new Error(`Auditoria HTTP ${respAud.status}`);
+            if (!respStatus.ok) throw new Error(`Status HTTP ${respStatus.status}`);
 
-            const rel = data.relatorio_auditoria || {};
-            const gov = data.status_governanca || {};
+            const data = await respAud.json();
+            const statusData = await respStatus.json();
+            const rel = data.auditoria || {};
+            const gov = (statusData && statusData.governanca) ? statusData.governanca : {};
+
+            if (data.catalogo !== catalogoEsperado || Number(rel.total_jogos) !== tam) {
+                throw new Error(`Divergência de carteira auditada: esperado J=${qtdFormatada} (${catalogoEsperado}), recebido ${data.catalogo || 'desconhecido'} (${rel.total_jogos || 0} jogos).`);
+            }
+
+            const elEstado = document.getElementById('estado-operacional-catalogo-lotofacil');
+            const estadoOp = gov.estado_operacional || 'DESCONHECIDO';
+            if (elEstado) {
+                elEstado.innerText = estadoOp;
+                elEstado.style.color = estadoOp === 'ATIVO' ? '#34d399' : (estadoOp === 'OFF_STANDBY' ? '#f59e0b' : '#f87171');
+            }
+
             painel.innerHTML = `
                 <div style="margin-bottom:6px; color:#34d399; font-weight:800; font-size:0.8rem;">
-                    🛡️ AUDITORIA CRIPTOGRÁFICA DO CATÁLOGO J=1.000 (RESULTADO OFICIAL)
+                    🛡️ AUDITORIA CRIPTOGRÁFICA DO CATÁLOGO J=${qtdFormatada} (${data.catalogo})
                 </div>
-                <div>Status Geral: <strong style="color:${rel.status_geral === 'INTEGRO' ? '#34d399' : '#f87171'};">${rel.status_geral}</strong> | Estado Operacional: <strong style="color:#f59e0b;">${gov.estado_operacional}</strong></div>
+                <div>Status Geral: <strong style="color:${rel.status_geral === 'INTEGRO' ? '#34d399' : '#f87171'};">${rel.status_geral}</strong> | Estado Operacional: <strong style="color:${estadoOp === 'ATIVO' ? '#34d399' : '#f59e0b'};">${estadoOp}</strong></div>
                 <div>Total de Jogos: <strong>${rel.total_jogos}</strong> | Jogos Únicos: <strong>${rel.jogos_unicos} (100%)</strong></div>
                 <div>Hash Físico SHA-256: <span style="color:#93c5fd;">${rel.hash_fisico_observado}</span> (${rel.hash_fisico_valido ? '✅ Válido' : '❌ Divergente'})</div>
                 <div>Hash Jogos Canônicos: <span style="color:#93c5fd;">${rel.hash_jogos_observado}</span> (${rel.hash_jogos_valido ? '✅ Válido' : '❌ Divergente'})</div>
                 <div>Hash Documento: <span style="color:#93c5fd;">${rel.hash_documento_observado}</span> (${rel.hash_documento_valido ? '✅ Válido' : '❌ Divergente'})</div>
             `;
         } catch (err) {
-            painel.innerHTML = `<span style="color:#f87171;">Erro na auditoria: ${err.message}</span>`;
+            painel.innerHTML = `<span style="color:#f87171;">Erro na auditoria de J=${qtdFormatada}: ${err.message}</span>`;
         }
+    }
+
+    _auditarCatalogoLotofacil1000() {
+        return this._auditarCatalogoLotofacil(1000);
     }
 }
 

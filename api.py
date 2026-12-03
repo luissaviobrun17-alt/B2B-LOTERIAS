@@ -10,6 +10,10 @@ import sys
 import logging
 import uuid
 
+LIMITE_DIGITOS_INT_STR = 50_000
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(LIMITE_DIGITOS_INT_STR)
+
 logger = logging.getLogger('api.loteria_b2b')
 
 
@@ -1378,7 +1382,7 @@ def endpoint_motor_supersete_analise(request: AnaliseSuperSeteRequest):
 
 
 # =============================================================================
-# LOTOFACIL MODO 4 — PROMOCAO CONTROLADA (FEATURE FLAG DESLIGADA POR PADRAO)
+# LOTOFACIL MODO 4: PROMOCAO CONTROLADA (FEATURE FLAG DESLIGADA POR PADRAO)
 # =============================================================================
 if registrar_lotofacil_modo4_na_api is not None:
     registrar_lotofacil_modo4_na_api(app)

@@ -76,8 +76,8 @@ INICIALIZACOES_MISTAS_PERMITIDAS: Tuple[str, ...] = (
 
 HASHES_CONGELADOS_ETAPA4: Mapping[str, str] = MappingProxyType(
     {
-        "lotofacil_modo4/etapa4_referencia_independente.py": "7f91533704a0c637a9d26440a251e8a258e72e657aef97e221fbeb01cf3a2213",
-        "lotofacil_modo4/etapa4_arquitetura_adaptativa.py": "52a7de83b792b41a1a99a3c866f0c87a1824d84e1b1728ee9c2c13a9ddddedec",
+        "lotofacil_modo4/etapa4_referencia_independente.py": "42cb9f406fcda5c86a98f298028b6881f15ce28c1de7a6f6fddc7161684de2c7",
+        "lotofacil_modo4/etapa4_arquitetura_adaptativa.py": "26cde3a2ef64e6f6baabb43bbdfe3925b7e9a2dc60c04aef9beb5ccdb9b55709",
         "lotofacil_modo4/gerar_evidencias_etapa4.py": "1ea4d5885e16c9dc670ca869029e83fe7db62cbfc307999de133c586c1256127",
         "testes/test_lotofacil_modo4_etapa4.py": "7777f88f6a3da9f54bbd709c86620e86fae6453d7586aa2176e4688e3b2bb66f",
     }

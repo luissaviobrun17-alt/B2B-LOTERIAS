@@ -3,7 +3,7 @@
   "etapa": "ETAPA_05_INTEGRACAO_HOMOLOGACAO",
   "versao_modulo_etapa5": "5.0.0-etapa5-homologacao",
   "versao_arquitetura_etapa4": "4.0.0-etapa4-arquitetura-adaptativa",
-  "gerado_em_utc": "2026-11-13T15:42:26.349540+00:00",
+  "gerado_em_utc": "2026-12-03T18:59:28.609064+00:00",
   "historico_geracao_permitido": null,
   "feature_flag_homologacao_padrao": false,
   "fallback_permitido": false,
@@ -13,7 +13,7 @@
     "lotofacil_modo4/etapa1_regras_oficiais.py": "09bc206ca1b35372f59d522a4653931f2d2cc637ca8880eeff149dc4e3ad06af",
     "lotofacil_modo4/sincronizador_caixa.py": "a5199ca0c1b118dfc8933ede402edc5b41c1201fb964ca6cc0e7159d8159f9ae",
     "lotofacil_modo4/gerar_evidencias_etapa1.py": "ec9f94b36df4c45d15278306606c51673c7884ebde87af1fab601631c599108e",
-    "lotofacil_modo4/etapa2_funcao_objetivo.py": "664d10d152545799f9fe7705f5d27ffbe441d9daedb5fa6b0c9e20fd203d5bd4",
+    "lotofacil_modo4/etapa2_funcao_objetivo.py": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
     "lotofacil_modo4/etapa2_referencia_independente.py": "6bd58b9c3337ec8178100d4e79d26eddafe525041a6db99222f1c59d6749a84f",
     "lotofacil_modo4/gerar_evidencias_etapa2.py": "9f73ee2fbbaf5092ceb1fb9cd17b116fbdc74e8768b42f33e841b071c9208d55",
     "lotofacil_modo4/etapa3_otimizadores.py": "791d40521e93627fbe1f07bfd1c71ccf6b3a2338d48169196150a62ba8ad2663",
@@ -31,8 +31,8 @@
     "testes/test_lotofacil_modo4_etapa3.py": "7e1507537d56daa390c4b67ef8e3d2800b8b89c8a73256c4fc731a5428ca0367"
   },
   "hashes_etapa_4_congelados": {
-    "lotofacil_modo4/etapa4_referencia_independente.py": "7f91533704a0c637a9d26440a251e8a258e72e657aef97e221fbeb01cf3a2213",
-    "lotofacil_modo4/etapa4_arquitetura_adaptativa.py": "52a7de83b792b41a1a99a3c866f0c87a1824d84e1b1728ee9c2c13a9ddddedec",
+    "lotofacil_modo4/etapa4_referencia_independente.py": "42cb9f406fcda5c86a98f298028b6881f15ce28c1de7a6f6fddc7161684de2c7",
+    "lotofacil_modo4/etapa4_arquitetura_adaptativa.py": "26cde3a2ef64e6f6baabb43bbdfe3925b7e9a2dc60c04aef9beb5ccdb9b55709",
     "lotofacil_modo4/gerar_evidencias_etapa4.py": "1ea4d5885e16c9dc670ca869029e83fe7db62cbfc307999de133c586c1256127",
     "testes/test_lotofacil_modo4_etapa4.py": "7777f88f6a3da9f54bbd709c86620e86fae6453d7586aa2176e4688e3b2bb66f"
   },
@@ -46,7 +46,7 @@
     "data/lotomania.json": "3f11b71e15b936940c8cef40cf39c0a67f5c47f7a15b12a8c2608763ec39f873"
   },
   "hashes_modulos_etapa5": {
-    "lotofacil_modo4/etapa5_experimento_despacho.py": "c1cf75c947fa0f15016dbd1ed5340ca32289c16ee54edbbd229eb105fbe1757a",
+    "lotofacil_modo4/etapa5_experimento_despacho.py": "195facc6a22c34d8fb867001eafad5bc04df8508c3b49b8ba7ee5614bb5a6266",
     "lotofacil_modo4/etapa5_api_homologacao.py": "a17dc927fbe719fb39b1ef9608121422c76ec8b0377a98fcff39c621baa72b83",
     "lotofacil_modo4/gerar_evidencias_etapa5.py": "cee6b1d8992070a9dcb470701fc0b796fe0f2e5c2aceed5f0bf49b88520355ec",
     "testes/test_lotofacil_modo4_etapa5.py": "b4348cec874fe74ea6e2f55968317566fce406e262a926bd25e1135891f1bcdc"
@@ -57,5 +57,49 @@
     "index.html": "dbe34fc336206db531c9b42b5b365137212dadc7039568c8c3ad921d89746b6c",
     "js/ui.js": "c09db8b8554517a14cd5d5ecd53a11393a15063d5988117a3c3495b80c22fed8",
     "B2B_Loterias_Mobile.html": "ad35961c59d851f7e60c8979c21f2d9ec107cce4b3223651c7b0ffbb66ad79b3"
+  },
+  "revisao_manifesto": "5.0.0-etapa5-homologacao+rev3-b1-backend",
+  "historico_versionamento": {
+    "revisao_numero": 3,
+    "escopo_etapa": "ETAPA_B1_BACKEND_PURO",
+    "manifesto_anterior_rel": "auditoria/lotofacil_modo4/historico_manifestos/manifesto_etapa5_pre_rev3_2026-11-13T154226_349540_0000.json",
+    "manifesto_anterior_sha256": "2f40c1a466b30ec75492777ab7d4886df573e87114a931b89b3b03befce5cf48",
+    "manifesto_anterior_gerado_em_utc": "2026-11-13T15:42:26.349540+00:00",
+    "transicoes_justificadas": [
+      {
+        "arquivo": "lotofacil_modo4/etapa2_funcao_objetivo.py",
+        "hash_anterior": "664d10d152545799f9fe7705f5d27ffbe441d9daedb5fa6b0c9e20fd203d5bd4",
+        "hash_novo": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
+        "tipo_mudanca": "conteudo_homologado",
+        "commit_origem": "c622b92323a5fba2e5a9609d5462bd0bc802b207",
+        "justificativa": "Otimizacao homologada da Fase 1/J=1.000 (ja reconciliada em etapa4_referencia_independente.py no commit c701a3b)."
+      },
+      {
+        "arquivo": "lotofacil_modo4/etapa4_referencia_independente.py",
+        "hash_anterior": "7f91533704a0c637a9d26440a251e8a258e72e657aef97e221fbeb01cf3a2213",
+        "hash_novo": "42cb9f406fcda5c86a98f298028b6881f15ce28c1de7a6f6fddc7161684de2c7",
+        "tipo_mudanca": "conteudo_homologado",
+        "commit_origem": "c701a3b9794db1013d2912fafd778c3a1a5eda83",
+        "justificativa": "Atualizacao homologada do hash esperado de etapa2_funcao_objetivo.py para bbdab3bc... na integracao J=2.000."
+      },
+      {
+        "arquivo": "lotofacil_modo4/etapa4_arquitetura_adaptativa.py",
+        "hash_anterior": "52a7de83b792b41a1a99a3c866f0c87a1824d84e1b1728ee9c2c13a9ddddedec",
+        "hash_novo": "26cde3a2ef64e6f6baabb43bbdfe3925b7e9a2dc60c04aef9beb5ccdb9b55709",
+        "tipo_mudanca": "conteudo_homologado_e_normalizacao_lf",
+        "commit_origem": "c622b92323a5fba2e5a9609d5462bd0bc802b207",
+        "hash_disco_pre_normalizacao_crlf": "9701d9c93bc96c588ec6f43a3765ca57f142d53f2bf9b60edace0d6712514eea",
+        "justificativa": "Otimizacao O(1) e bitmasks homologada em c622b92 (validada <= 1e-12 em equivalencia Fase 1) e restauracao pura de CRLF para LF identica ao blob c701a3b."
+      },
+      {
+        "arquivo": "lotofacil_modo4/etapa5_experimento_despacho.py",
+        "hash_anterior": "c1cf75c947fa0f15016dbd1ed5340ca32289c16ee54edbbd229eb105fbe1757a",
+        "hash_novo": "195facc6a22c34d8fb867001eafad5bc04df8508c3b49b8ba7ee5614bb5a6266",
+        "tipo_mudanca": "normalizacao_lf_e_reconciliacao_mapa_hashes_etapa4",
+        "commit_origem": "ETAPA_B1_REV3",
+        "hash_disco_pre_normalizacao_crlf": "6410ec3e8a66fe643307c8fe585694ceec875e2c8bd2ea68810c04ec8681cbb8",
+        "justificativa": "Restauracao pura de CRLF para LF (c1cf75c9...) seguida de atualizacao estrita de HASHES_CONGELADOS_ETAPA4 para os hashes homologados de c622b92 e c701a3b."
+      }
+    ]
   }
 }

@@ -22,8 +22,13 @@ import hashlib
 import json
 import math
 import os
+import sys
 import threading
 from typing import Any, Deque, Dict, List, Literal, Optional, Sequence, Tuple, Union
+
+LIMITE_DIGITOS_INT_STR_LOTOFACIL_MODO4 = 50_000
+if hasattr(sys, "set_int_max_str_digits"):
+    sys.set_int_max_str_digits(LIMITE_DIGITOS_INT_STR_LOTOFACIL_MODO4)
 
 from fastapi import APIRouter, FastAPI, Request
 from fastapi.exception_handlers import request_validation_exception_handler

@@ -54,6 +54,7 @@ router_catalogo_lotofacil = APIRouter(
 
 @router_catalogo_lotofacil.get("/status")
 def endpoint_catalogo_status(
+    request: Request,
     tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
 ) -> Dict[str, Any]:
     """Retorna o status geral de governança, integridade dos hashes e identificação oficial."""
@@ -63,7 +64,14 @@ def endpoint_catalogo_status(
             detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
         )
 
-    gov = obter_status_governanca()
+    cfg_runtime = getattr(request.app.state, "config_lotofacil_modo4", None)
+    if cfg_runtime is not None and hasattr(cfg_runtime, "lotofacil_modo4_ativo"):
+        gov = obter_status_governanca(
+            feature_flag_ativa=bool(cfg_runtime.lotofacil_modo4_ativo),
+            fonte_estado="runtime_api",
+        )
+    else:
+        gov = obter_status_governanca()
     valido, relatorio = verificar_integridade_catalogo(tamanho=tamanho)
     identificador = IDENTIFICADOR_CANONICO_J1000 if tamanho == 1000 else IDENTIFICADOR_CANONICO_J2000
 

@@ -328,20 +328,45 @@ def obter_carteira_oficial(tamanho: int = 1000, auto_recuperar: bool = True) -> 
         raise ValueError(f"Tamanho {tamanho} não suportado. Carteiras homologadas: 1000 e 2000.")
 
 
-def obter_status_governanca() -> Dict[str, Any]:
+def _ler_feature_flag_lotofacil_modo4_env() -> Tuple[bool, str]:
+    """Lê dinamicamente a feature flag LOTOFACIL_MODO4_ATIVO (fail-closed em caso de ausência ou valor inválido)."""
+    raw = os.environ.get("LOTOFACIL_MODO4_ATIVO")
+    if raw is None:
+        return False, "env_ausente_padrao_off"
+    norm = raw.strip().lower()
+    if norm in ("1", "true", "sim", "yes", "on"):
+        return True, "env_ativo"
+    if norm in ("0", "false", "nao", "no", "off", ""):
+        return False, "env_desligado"
+    return False, "env_invalido_fail_closed"
+
+
+def obter_status_governanca(
+    feature_flag_ativa: Optional[bool] = None,
+    fonte_estado: Optional[str] = None,
+) -> Dict[str, Any]:
     """
-    Informa o estado normativo integrado de governança das carteiras canônicas.
+    Informa o estado normativo integrado de governança das carteiras canônicas,
+    refletindo dinamicamente o estado real da feature flag LOTOFACIL_MODO4_ATIVO.
     """
     valido_1000, rel_1000 = verificar_integridade_catalogo_1000()
     valido_2000, rel_2000 = verificar_integridade_catalogo_2000()
+
+    if feature_flag_ativa is None:
+        ativo, origem = _ler_feature_flag_lotofacil_modo4_env()
+    else:
+        ativo = bool(feature_flag_ativa)
+        origem = fonte_estado or "runtime_api"
 
     return {
         "modalidade": "LOTOFACIL",
         "modo": 4,
         "versao_catalogo": "2.0-canonica-multicarteira",
         "feature_flag": "LOTOFACIL_MODO4_ATIVO",
-        "estado_operacional": "OFF_STANDBY",
-        "em_producao": False,
+        "feature_flag_ativa": ativo,
+        "estado_operacional": "ATIVO" if ativo else "OFF_STANDBY",
+        "em_producao": ativo,
+        "origem_estado_operacional": origem,
         "integridade_confirmada": (valido_1000 and valido_2000),
         "hashes": {
             "arquivo_fisico": HASH_FISICO_OFICIAL_J1000,
