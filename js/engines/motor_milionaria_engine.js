@@ -190,6 +190,7 @@ class MotorMilionariaB2BEngine {
         const dezenasHist = histData.dezenas;
         const trevosHist = histData.trevos;
         const T = Math.max(1, dezenasHist.length);
+        const recCampo = Math.max(1, parseInt(opts.janelaRecente, 10) || 10);
 
         // 1. Estatísticas das 50 dezenas
         const stats = {};
@@ -201,7 +202,6 @@ class MotorMilionariaB2BEngine {
             const freqRel = freqAbs / T;
             freqs.push(freqRel);
 
-            const recCampo = opts.janelaRecente || 10;
             const recVal = dezenasHist.slice(-recCampo).filter(d => d.includes(n)).length;
 
             let atraso = T;
