@@ -1,14 +1,14 @@
 # -*- coding: utf-8 -*-
 """
-INTEGRAÇÃO API: CATÁLOGO OFICIAL LOTOFÁCIL MODO 4 (J=1.000 E J=2.000)
-===================================================================
+INTEGRAÇÃO API: CATÁLOGO OFICIAL LOTOFÁCIL MODO 4 (J=1.000, J=2.000 E J=5.000)
+==============================================================================
 Camada HTTP somente leitura e de auditoria para disponibilização das
-carteiras canônicas homologadas de 1.000 e 2.000 jogos no B2B Loterias.
+carteiras canônicas homologadas de 1.000, 2.000 e 5.000 jogos no B2B Loterias.
 
 Endpoints providos sob o prefixo `/api/v1/lotofacil-catalogo`:
 - GET  /status     -> Status das carteiras, integridade, hashes e governança.
 - GET  /metadados  -> Métricas de qualidade combinatória, telemetria e validação.
-- GET  /jogos      -> Acesso paginado aos bilhetes homologados (J=1.000 ou J=2.000).
+- GET  /jogos      -> Acesso paginado ou integral aos bilhetes homologados (J=1.000, J=2.000 ou J=5.000).
 - GET  /auditoria  -> Auditoria em tempo real dos hashes SHA-256 (físico, jogos e doc).
 - POST /restaurar  -> Restauração automática a partir da custódia independente (ambiente de teste).
 """
@@ -29,22 +29,42 @@ from .leitor import (
     HASH_FISICO_OFICIAL_J2000,
     HASH_JOGOS_OFICIAL_J2000,
     IDENTIFICADOR_CANONICO_J2000,
+    HASH_DOCUMENTO_OFICIAL_J5000,
+    HASH_FISICO_OFICIAL_J5000,
+    HASH_JOGOS_OFICIAL_J5000,
+    IDENTIFICADOR_CANONICO_J5000,
     carregar_documento_catalogo,
     carregar_documento_catalogo_1000,
     carregar_documento_catalogo_2000,
+    carregar_documento_catalogo_5000,
     obter_carteira_oficial,
     obter_carteira_oficial_1000,
     obter_carteira_oficial_2000,
+    obter_carteira_oficial_5000,
     obter_status_governanca,
     restaurar_catalogo_1000_do_backup,
     restaurar_catalogo_2000_do_backup,
+    restaurar_catalogo_5000_do_backup,
     restaurar_catalogo_do_backup,
     verificar_integridade_catalogo,
     verificar_integridade_catalogo_1000,
     verificar_integridade_catalogo_2000,
+    verificar_integridade_catalogo_5000,
 )
 
 logger = logging.getLogger("b2b_loterias.catalogo_lotofacil")
+
+_TAMANHOS_SUPORTADOS = (1000, 2000, 5000)
+_IDENTIFICADORES_POR_TAMANHO = {
+    1000: IDENTIFICADOR_CANONICO_J1000,
+    2000: IDENTIFICADOR_CANONICO_J2000,
+    5000: IDENTIFICADOR_CANONICO_J5000,
+}
+_HASH_JOGOS_POR_TAMANHO = {
+    1000: HASH_JOGOS_OFICIAL_J1000,
+    2000: HASH_JOGOS_OFICIAL_J2000,
+    5000: HASH_JOGOS_OFICIAL_J5000,
+}
 
 router_catalogo_lotofacil = APIRouter(
     prefix="/api/v1/lotofacil-catalogo",
@@ -55,13 +75,13 @@ router_catalogo_lotofacil = APIRouter(
 @router_catalogo_lotofacil.get("/status")
 def endpoint_catalogo_status(
     request: Request,
-    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
+    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000, 2000 ou 5000)"),
 ) -> Dict[str, Any]:
     """Retorna o status geral de governança, integridade dos hashes e identificação oficial."""
-    if tamanho not in (1000, 2000):
+    if tamanho not in _TAMANHOS_SUPORTADOS:
         raise HTTPException(
             status_code=422,
-            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
+            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000, 2000 e 5000.",
         )
 
     cfg_runtime = getattr(request.app.state, "config_lotofacil_modo4", None)
@@ -73,7 +93,7 @@ def endpoint_catalogo_status(
     else:
         gov = obter_status_governanca()
     valido, relatorio = verificar_integridade_catalogo(tamanho=tamanho)
-    identificador = IDENTIFICADOR_CANONICO_J1000 if tamanho == 1000 else IDENTIFICADOR_CANONICO_J2000
+    identificador = _IDENTIFICADORES_POR_TAMANHO[tamanho]
 
     return {
         "sucesso": True,
@@ -94,13 +114,13 @@ def endpoint_catalogo_status(
 
 @router_catalogo_lotofacil.get("/metadados")
 def endpoint_catalogo_metadados(
-    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
+    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000, 2000 ou 5000)"),
 ) -> Dict[str, Any]:
     """Retorna o memorial técnico, métricas de qualidade combinatória e tripla validação."""
-    if tamanho not in (1000, 2000):
+    if tamanho not in _TAMANHOS_SUPORTADOS:
         raise HTTPException(
             status_code=422,
-            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
+            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000, 2000 e 5000.",
         )
 
     try:
@@ -126,15 +146,15 @@ def endpoint_catalogo_metadados(
 
 @router_catalogo_lotofacil.get("/jogos")
 def endpoint_catalogo_jogos(
-    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
+    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000, 2000 ou 5000)"),
     offset: int = Query(default=0, ge=0, le=10000, description="Índice inicial do bilhete"),
-    limit: int = Query(default=100, ge=1, le=2000, description="Quantidade de bilhetes retornados (1 a 2000)"),
+    limit: int = Query(default=100, ge=1, le=5000, description="Quantidade de bilhetes retornados (1 a 5000)"),
 ) -> Dict[str, Any]:
     """Retorna os bilhetes da carteira homologada com paginação segura e verificada."""
-    if tamanho not in (1000, 2000):
+    if tamanho not in _TAMANHOS_SUPORTADOS:
         raise HTTPException(
             status_code=422,
-            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
+            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000, 2000 e 5000.",
         )
 
     try:
@@ -151,8 +171,8 @@ def endpoint_catalogo_jogos(
         )
 
     fatia = carteira[offset : offset + limit]
-    identificador = IDENTIFICADOR_CANONICO_J1000 if tamanho == 1000 else IDENTIFICADOR_CANONICO_J2000
-    hash_jogos = HASH_JOGOS_OFICIAL_J1000 if tamanho == 1000 else HASH_JOGOS_OFICIAL_J2000
+    identificador = _IDENTIFICADORES_POR_TAMANHO[tamanho]
+    hash_jogos = _HASH_JOGOS_POR_TAMANHO[tamanho]
 
     return {
         "sucesso": True,
@@ -168,17 +188,17 @@ def endpoint_catalogo_jogos(
 
 @router_catalogo_lotofacil.get("/auditoria")
 def endpoint_catalogo_auditoria(
-    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
+    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000, 2000 ou 5000)"),
 ) -> JSONResponse:
     """Executa auditoria em tempo real da integridade criptográfica binária do catálogo."""
-    if tamanho not in (1000, 2000):
+    if tamanho not in _TAMANHOS_SUPORTADOS:
         raise HTTPException(
             status_code=422,
-            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
+            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000, 2000 e 5000.",
         )
 
     valido, relatorio = verificar_integridade_catalogo(tamanho=tamanho)
-    identificador = IDENTIFICADOR_CANONICO_J1000 if tamanho == 1000 else IDENTIFICADOR_CANONICO_J2000
+    identificador = _IDENTIFICADORES_POR_TAMANHO[tamanho]
     status_code = 200 if valido else 503
     return JSONResponse(
         status_code=status_code,
@@ -192,22 +212,25 @@ def endpoint_catalogo_auditoria(
 
 @router_catalogo_lotofacil.post("/restaurar")
 def endpoint_catalogo_restaurar(
-    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000 ou 2000)"),
+    tamanho: int = Query(default=1000, description="Tamanho da carteira canônica (1000, 2000 ou 5000)"),
 ) -> Dict[str, Any]:
     """Restaura o catálogo a partir da custódia independente em caso de inconsistência (ambiente de testes)."""
-    if tamanho not in (1000, 2000):
+    if tamanho not in _TAMANHOS_SUPORTADOS:
         raise HTTPException(
             status_code=422,
-            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000 e 2000.",
+            detail=f"Tamanho {tamanho} não suportado. Carteiras disponíveis: 1000, 2000 e 5000.",
         )
 
     try:
         if tamanho == 1000:
             sucesso = restaurar_catalogo_1000_do_backup()
             valido, rel = verificar_integridade_catalogo_1000()
-        else:
+        elif tamanho == 2000:
             sucesso = restaurar_catalogo_2000_do_backup()
             valido, rel = verificar_integridade_catalogo_2000()
+        else:
+            sucesso = restaurar_catalogo_5000_do_backup()
+            valido, rel = verificar_integridade_catalogo_5000()
 
         return {
             "sucesso": sucesso,
