@@ -1,0 +1,147 @@
+{
+  "versao_promocao": "5.1.0-promocao-controlada",
+  "versao_motor": "4.0.0-etapa4-arquitetura-adaptativa",
+  "identificacao_oficial": "MOTOR COMBINATORIO DE OTIMIZACAO DE CARTEIRAS - LOTOFACIL | MODO 4",
+  "gerado_em_utc": "2026-12-03T19:31:59.505364+00:00",
+  "feature_flag_padrao_producao": false,
+  "politica_micro_padrao_producao": "conservadora_3J",
+  "experimental_2j_habilitada_por_padrao": false,
+  "inicializacao_mista_fixa": "padrao",
+  "etapas_1_a_5_verificadas": true,
+  "verificados_etapas_1_2_3": 20,
+  "verificados_etapa_4": 4,
+  "selo_lotomania_valido": true,
+  "hashes_producao": {
+    "lotofacil_modo4/promocao_producao.py": "4a047175f62c268a7e7e53f2b96b0e72a45eeb84a7dd993166e54afc639c671e",
+    "api.py": "c72bd08b251361ed99014a52889f0521e56545f06c944d7580c912d29f40b175",
+    "motor_lotofacil.py": "7dcaf017f8a4845fe42f5a58cb978c81e95e8f55b96ef558b9a0ec551ba077c3",
+    "js/engines/motor_lotofacil_modo4_engine.js": "b07b1412c362fd6fa1db7a6e1d12ab72bb3fb1af81b45cd1c369f7c4ab1db37b",
+    "index.html": "a41bd1664ba4bcdcc69f90116a3dac66dde3ce89b423c3148114810c083d638c",
+    "js/ui.js": "98310fed313514e1ebc0951918c6ad7e521956d5ecb679531b1491c50beec73b",
+    "B2B_Loterias_Mobile.html": "afd48e0817418bfec5fc5629a9e06f270b4d99733740a913637de07ff35bea1c"
+  },
+  "clausula_obrigatoria": "O sistema não prevê resultados futuros nem altera a probabilidade matemática individual de premiação de qualquer bilhete. Seu objetivo é otimizar a distribuição combinatória dos bilhetes de uma carteira, buscando reduzir a redundância entre eventos premiados e melhorar a cobertura conjunta observada.",
+  "revisao_manifesto": "5.1.0-promocao-controlada+rev4-c1-frontend",
+  "historico_versionamento": {
+    "revisao_numero": 4,
+    "escopo_etapa": "ETAPA_C1_FRONTEND_MODO4_CATALOGO_J2000",
+    "manifesto_anterior_rel": "auditoria/lotofacil_modo4/historico_manifestos/manifesto_promocao_controlada_pre_rev4_2026-12-03T185928_609064_0000.json",
+    "manifesto_anterior_sha256": "3f08aefc0f952b68a4fb28ba9efdb7b1b5efffa922a44aab959a6f9caf4da725",
+    "manifesto_anterior_revisao": "5.1.0-promocao-controlada+rev3-b1-backend",
+    "manifesto_anterior_gerado_em_utc": "2026-12-03T18:59:28.609064+00:00",
+    "historico_revisao_anterior": {
+      "revisao_numero": 3,
+      "escopo_etapa": "ETAPA_B1_BACKEND_PURO",
+      "manifesto_anterior_rel": "auditoria/lotofacil_modo4/historico_manifestos/manifesto_promocao_controlada_pre_rev3_2026-11-13T210932_570257_0000.json",
+      "manifesto_anterior_sha256": "df5624f03ee008c36d702e1ae8d0efc51411031e5729a2219d4418949d686021",
+      "manifesto_anterior_gerado_em_utc": "2026-11-13T21:09:32.570257+00:00",
+      "historico_revisao_anterior": {
+        "revisao_numero": 2,
+        "manifesto_anterior_rel": "auditoria/lotofacil_modo4/historico_manifestos/manifesto_promocao_controlada_pre_mobile_fix_2026-11-13T200600_177386_0000.json",
+        "manifesto_anterior_sha256": "cabed03a4a49614d00853440de2857baba9f0a0a0be81ceb91424691e1e5bce3",
+        "manifesto_anterior_gerado_em_utc": "2026-11-13T20:06:00.177386+00:00",
+        "arquivos_alterados_nesta_revisao": [
+          "B2B_Loterias_Mobile.html"
+        ],
+        "hash_mobile_anterior": "be183a5917716ef7e41ed94d87661fa6c985f3a3ff827e3af3f4347328edb3f3",
+        "hash_mobile_atual": "22d7439d279073dae543eb1a8c89649dd38abe18c5dd76727edfff29b2ac02e3",
+        "escopo": "Regeneracao exclusiva de B2B_Loterias_Mobile.html apos correcao pontual do GERAR_MOBILE.ps1 (insercao unica do Touch fix no primeiro <body>). Motores, API e Web preservados inalterados."
+      },
+      "arquivos_alterados_nesta_revisao": [
+        "lotofacil_modo4/promocao_producao.py",
+        "api.py"
+      ],
+      "transicoes_justificadas": [
+        {
+          "arquivo": "lotofacil_modo4/promocao_producao.py",
+          "hash_anterior": "5bc19c7e8313f0042afd7414373de334ddb6832350789c1c026aca3996a66996",
+          "hash_novo": "4a047175f62c268a7e7e53f2b96b0e72a45eeb84a7dd993166e54afc639c671e",
+          "tipo_mudanca": "etapa_a_aprovada",
+          "origem": "c701a3b + Etapa A (teto finito sys.set_int_max_str_digits=50000; verificacao de integridade obrigatoria restaurada; sem vazamento de str(exc))"
+        },
+        {
+          "arquivo": "api.py",
+          "hash_anterior": "d60cad46afbf563530a77e4950b142c1ebd54bcd2fef2e17bc23d84fc9de7c0b",
+          "hash_novo": "c72bd08b251361ed99014a52889f0521e56545f06c944d7580c912d29f40b175",
+          "tipo_mudanca": "conteudo_homologado_e_etapa_a_aprovada",
+          "origem": "c622b92 (integracao catalogo J=1.000) + Etapa A (OFF_STANDBY padrao, bind exclusivo 127.0.0.1:8000, teto finito 50000 digitos)"
+        }
+      ],
+      "arquivos_frontend_preservados_sem_alteracao_etapa_c": [
+        {
+          "arquivo": "js/engines/motor_lotofacil_modo4_engine.js",
+          "hash_mantido_no_manifesto_rev2": "943b4bba0a6928dfc9402c6f5f57598a7820302b4faaa3a10c48528a11231413",
+          "hash_disco_atual_nao_homologado": "8a65570b4f5a84bdd67262a3ac848c1d3ebdfaaba6c095d506f89d61584e66fd",
+          "situacao": "Pendente de deliberacao formal na Etapa C (nao selado na Etapa B1)."
+        },
+        {
+          "arquivo": "index.html",
+          "hash_mantido_no_manifesto_rev2": "639bf551a59a3eeef9b1ee322ba16e9eeb6bc3477616338fef996fc155a12de0",
+          "hash_disco_atual_nao_homologado": "be3fbb474ee7a45d72e4d6e43fe2e210767aee78c040198ecf0e56288d128c7e",
+          "situacao": "Pendente de deliberacao formal na Etapa C (nao selado na Etapa B1)."
+        },
+        {
+          "arquivo": "js/ui.js",
+          "hash_mantido_no_manifesto_rev2": "e11df28bae9c9671b5ea4a69dfd389c8c66663ecf4caf139be56f0b2f14ca427",
+          "hash_disco_atual_nao_homologado": "8264136bf9d468244c5b5b98f78ff66041642818da36ea55e5ac1f1281470f53",
+          "situacao": "Pendente de deliberacao formal na Etapa C (nao selado na Etapa B1)."
+        },
+        {
+          "arquivo": "B2B_Loterias_Mobile.html",
+          "hash_mantido_no_manifesto_rev2": "22d7439d279073dae543eb1a8c89649dd38abe18c5dd76727edfff29b2ac02e3",
+          "hash_disco_atual_nao_homologado": "f9e5620faac673a9d372134d8704c75d22c8a71715939346a49d81fe98650ee3",
+          "situacao": "Pendente de deliberacao formal na Etapa C (nao selado na Etapa B1)."
+        }
+      ]
+    },
+    "arquivos_alterados_nesta_revisao": [
+      "js/engines/motor_lotofacil_modo4_engine.js",
+      "index.html",
+      "js/ui.js",
+      "B2B_Loterias_Mobile.html"
+    ],
+    "arquivos_preservados_sem_alteracao": [
+      "lotofacil_modo4/promocao_producao.py",
+      "api.py",
+      "motor_lotofacil.py"
+    ],
+    "transicoes_justificadas": [
+      {
+        "arquivo": "js/engines/motor_lotofacil_modo4_engine.js",
+        "hash_anterior": "943b4bba0a6928dfc9402c6f5f57598a7820302b4faaa3a10c48528a11231413",
+        "hash_pre_limpeza_c1_descartado": "8a65570b4f5a84bdd67262a3ac848c1d3ebdfaaba6c095d506f89d61584e66fd",
+        "hash_novo": "b07b1412c362fd6fa1db7a6e1d12ab72bb3fb1af81b45cd1c369f7c4ab1db37b",
+        "tipo_mudanca": "reversao_c701a3b_homologado",
+        "origem": "Commit c701a3b (blob b07b1412c362fd6fa1db7a6e1d12ab72bb3fb1af81b45cd1c369f7c4ab1db37b, LF puro)",
+        "justificativa": "Reversao integral para o blob homologado de c701a3b, removendo a resolucao dinamica de host de rede (Bloco C3) e restaurando o endpoint restrito http://127.0.0.1:8000."
+      },
+      {
+        "arquivo": "index.html",
+        "hash_anterior": "639bf551a59a3eeef9b1ee322ba16e9eeb6bc3477616338fef996fc155a12de0",
+        "hash_pre_limpeza_c1_descartado": "be3fbb474ee7a45d72e4d6e43fe2e210767aee78c040198ecf0e56288d128c7e",
+        "hash_novo": "a41bd1664ba4bcdcc69f90116a3dac66dde3ce89b423c3148114810c083d638c",
+        "tipo_mudanca": "limpeza_cirurgica_c1_aprovada",
+        "origem": "Commit c701a3b + suporte de interface para catalogos J=1.000 e J=2.000",
+        "justificativa": "Preserva o card e os botoes de carregamento e auditoria para as carteiras J=1.000 e J=2.000 com estado operacional dinamico (Consultando API...), removendo compartilhamento LAN, IP fixo, /rede-info, instalacao remota (Bloco C3) e cache buster de +Milionaria (Bloco C2), mantendo apenas o cache buster de js/ui.js."
+      },
+      {
+        "arquivo": "js/ui.js",
+        "hash_anterior": "e11df28bae9c9671b5ea4a69dfd389c8c66663ecf4caf139be56f0b2f14ca427",
+        "hash_pre_limpeza_c1_descartado": "8264136bf9d468244c5b5b98f78ff66041642818da36ea55e5ac1f1281470f53",
+        "hash_novo": "98310fed313514e1ebc0951918c6ad7e521956d5ecb679531b1491c50beec73b",
+        "tipo_mudanca": "limpeza_cirurgica_c1_aprovada",
+        "origem": "Commit c701a3b + controlador multicarteira J=1.000/J=2.000 com fail-closed estrito",
+        "justificativa": "Preserva o carregamento multicarteira J=1.000 e J=2.000, corrige a auditoria para consumir data.auditoria e /status sem campos undefined, remove o fallback silencioso diante de HTTP 503 em _executarGeracaoLotofacilModo4() e restaura a base fixa http://127.0.0.1:8000."
+      },
+      {
+        "arquivo": "B2B_Loterias_Mobile.html",
+        "hash_anterior": "22d7439d279073dae543eb1a8c89649dd38abe18c5dd76727edfff29b2ac02e3",
+        "hash_pre_limpeza_c1_descartado": "f9e5620faac673a9d372134d8704c75d22c8a71715939346a49d81fe98650ee3",
+        "hash_novo": "afd48e0817418bfec5fc5629a9e06f270b4d99733740a913637de07ff35bea1c",
+        "tipo_mudanca": "reconstrucao_controlada_c1_aprovada",
+        "origem": "GERAR_MOBILE.ps1 (commit 61ed7142) sobre staging isolado com 59 recursos de c701a3b + 3 fontes limpos de C1",
+        "justificativa": "Reconstrucao paritaria com o Desktop a partir de 62 recursos rastreados (excluindo alteracoes C2 de +Milionaria e C3 de rede), garantindo identidade integral dos blocos MODO 4 e do cliente de API loopback."
+      }
+    ]
+  }
+}

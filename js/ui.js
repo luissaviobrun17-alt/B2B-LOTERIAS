@@ -12789,16 +12789,20 @@ if(pp){
         const btnAvaliar = document.getElementById('btn-avaliar-lotofacil-modo4');
         const btnCarregarCat = document.getElementById('btn-carregar-catalogo-lotofacil-1000');
         const btnCarregarCat2000 = document.getElementById('btn-carregar-catalogo-lotofacil-2000');
+        const btnCarregarCat5000 = document.getElementById('btn-carregar-catalogo-lotofacil-5000');
         const btnAuditarCat = document.getElementById('btn-auditar-catalogo-lotofacil-1000');
         const btnAuditarCat2000 = document.getElementById('btn-auditar-catalogo-lotofacil-2000');
+        const btnAuditarCat5000 = document.getElementById('btn-auditar-catalogo-lotofacil-5000');
 
         if (btnVerificar) btnVerificar.onclick = () => this._atualizarStatusServidorLotofacilModo4();
         if (btnExecutar) btnExecutar.onclick = () => this._executarGeracaoLotofacilModo4();
         if (btnAvaliar) btnAvaliar.onclick = () => this._avaliarCarteiraLotofacilModo4();
         if (btnCarregarCat) btnCarregarCat.onclick = () => this._carregarCatalogoLotofacil(1000);
         if (btnCarregarCat2000) btnCarregarCat2000.onclick = () => this._carregarCatalogoLotofacil(2000);
+        if (btnCarregarCat5000) btnCarregarCat5000.onclick = () => this._carregarCatalogoLotofacil(5000);
         if (btnAuditarCat) btnAuditarCat.onclick = () => this._auditarCatalogoLotofacil(1000);
         if (btnAuditarCat2000) btnAuditarCat2000.onclick = () => this._auditarCatalogoLotofacil(2000);
+        if (btnAuditarCat5000) btnAuditarCat5000.onclick = () => this._auditarCatalogoLotofacil(5000);
 
         const inputQtd = document.getElementById('input-qtd-jogos-lotofacil-modo4');
         document.querySelectorAll('.btn-preset-qtd-lotofacil-modo4').forEach(btn => {
@@ -13087,9 +13091,9 @@ if(pp){
         const badge = document.getElementById('badge-catalogo-lotofacil-1000');
         const painelAud = document.getElementById('painel-auditoria-catalogo-1000');
 
-        if (tam !== 1000 && tam !== 2000) {
+        if (tam !== 1000 && tam !== 2000 && tam !== 5000) {
             if (infoStatus) {
-                infoStatus.innerText = `❌ Tamanho de catálogo inválido: ${tamanho}. Permitidos: 1.000 ou 2.000.`;
+                infoStatus.innerText = `❌ Tamanho de catálogo inválido: ${tamanho}. Permitidos: 1.000, 2.000 ou 5.000.`;
                 infoStatus.style.color = '#f87171';
             }
             return;
@@ -13166,7 +13170,7 @@ if(pp){
         const painel = document.getElementById('painel-auditoria-catalogo-1000');
         if (!painel) return;
 
-        if (tam !== 1000 && tam !== 2000) {
+        if (tam !== 1000 && tam !== 2000 && tam !== 5000) {
             painel.style.display = 'block';
             painel.innerHTML = `<span style="color:#f87171;">Tamanho inválido para auditoria: ${tamanho}.</span>`;
             return;
@@ -13179,7 +13183,12 @@ if(pp){
         }
 
         const qtdFormatada = tam.toLocaleString('pt-BR');
-        const catalogoEsperado = tam === 2000 ? 'LOTOFACIL_MODO4_J2000_CANONICA' : 'LOTOFACIL_MODO4_J1000_CANONICA';
+        const catalogosEsperados = {
+            1000: 'LOTOFACIL_MODO4_J1000_CANONICA',
+            2000: 'LOTOFACIL_MODO4_J2000_CANONICA',
+            5000: 'LOTOFACIL_MODO4_J5000_CANONICA'
+        };
+        const catalogoEsperado = catalogosEsperados[tam];
         painel.style.display = 'block';
         this._tamanhoAuditoriaCatalogoLotofacil = tam;
         painel.innerHTML = `⏳ Consultando auditoria criptográfica do catálogo J=${qtdFormatada} em tempo real...`;
