@@ -1,0 +1,186 @@
+{
+  "etapa": "ESTUDO_PRE_EXECUCAO_MATEMATICO_COMPUTACIONAL_J10000",
+  "executado_em_utc": "2026-12-04T20:26:20.239275+00:00",
+  "carteira_definitiva_gerada": false,
+  "alteracoes_no_repositorio": false,
+  "parte1_constantes_exatas_e_fronteiras": {
+    "espaco_total_C25_15": 3268760,
+    "cota_inferior_graham_sloane_kmax_le_13": 130751,
+    "razao_J10000_sobre_graham_sloane_pct": 7.65,
+    "estimativa_espaco_consec_le_6": {
+      "amostra_monte_carlo": 200000,
+      "fracao_valida_consec_le_6": 0.85279,
+      "bilhetes_validos_estimados": 2787582,
+      "assinaturas_distintas_observadas_em_200k": 439
+    },
+    "escalas": {
+      "J1000": {
+        "J": 1000,
+        "pares_avaliados": 499500,
+        "fator_pares_vs_J5000": 0.04,
+        "mu_dezena": 600.0,
+        "mu_par_300": 350.0,
+        "i_min_teorico": 8.993993994,
+        "var_bibd_exata": 1.465429,
+        "folga_var_abaixo_iid_1_50": 0.034571,
+        "coef_cv300_quadrado": 73.5736,
+        "cv300_breakeven_cov_p2_zero_pct": 2.1677,
+        "esperanca_bilhetes_premiados": 105.8891,
+        "s_prob_hipergeom_cov_zero": 0.9864515,
+        "s_div_hipergeom_ss0": 0.989431,
+        "pares_13_esperados_hipergeom": 722.0,
+        "pares_14_esperados_hipergeom": 22.9,
+        "pct_ge13_hipergeom": 0.1491,
+        "prob_candidato_sem_inter14_no_passo_J": 0.9477,
+        "prob_lote_B32_todo_com_inter14_no_passo_J": "1.00e-41",
+        "prob_lote_B48_todo_com_inter14_no_passo_J": "3.18e-62",
+        "s_est_com_286_sigs_eq1": 0.5716,
+        "s_est_com_350_sigs_eq1": 0.61,
+        "F_projetado_286_sigs_nucleo_c2": 0.97321,
+        "F_projetado_350_sigs_nucleo_c2": 0.97513
+      },
+      "J2000": {
+        "J": 2000,
+        "pares_avaliados": 1999000,
+        "fator_pares_vs_J5000": 0.16,
+        "mu_dezena": 1200.0,
+        "mu_par_300": 700.0,
+        "i_min_teorico": 8.996998499,
+        "var_bibd_exata": 1.482732,
+        "folga_var_abaixo_iid_1_50": 0.017268,
+        "coef_cv300_quadrado": 73.5368,
+        "cv300_breakeven_cov_p2_zero_pct": 1.5324,
+        "esperanca_bilhetes_premiados": 211.7782,
+        "s_prob_hipergeom_cov_zero": 0.9866081,
+        "s_div_hipergeom_ss0": 0.9894593,
+        "pares_13_esperados_hipergeom": 2889.6,
+        "pares_14_esperados_hipergeom": 91.7,
+        "pct_ge13_hipergeom": 0.1491,
+        "prob_candidato_sem_inter14_no_passo_J": 0.898,
+        "prob_lote_B32_todo_com_inter14_no_passo_J": "1.87e-32",
+        "prob_lote_B48_todo_com_inter14_no_passo_J": "2.57e-48",
+        "s_est_com_286_sigs_eq1": 0.4858,
+        "s_est_com_350_sigs_eq1": 0.505,
+        "F_projetado_286_sigs_nucleo_c2": 0.96892,
+        "F_projetado_350_sigs_nucleo_c2": 0.96988
+      },
+      "J5000": {
+        "J": 5000,
+        "pares_avaliados": 12497500,
+        "fator_pares_vs_J5000": 1.0,
+        "mu_dezena": 3000.0,
+        "mu_par_300": 1750.0,
+        "i_min_teorico": 8.99879976,
+        "var_bibd_exata": 1.493097,
+        "folga_var_abaixo_iid_1_50": 0.006903,
+        "coef_cv300_quadrado": 73.5147,
+        "cv300_breakeven_cov_p2_zero_pct": 0.969,
+        "esperanca_bilhetes_premiados": 529.4454,
+        "s_prob_hipergeom_cov_zero": 0.986702,
+        "s_div_hipergeom_ss0": 0.9894762,
+        "pares_13_esperados_hipergeom": 18065.2,
+        "pares_14_esperados_hipergeom": 573.5,
+        "pct_ge13_hipergeom": 0.1491,
+        "prob_candidato_sem_inter14_no_passo_J": 0.7641,
+        "prob_lote_B32_todo_com_inter14_no_passo_J": "8.41e-21",
+        "prob_lote_B48_todo_com_inter14_no_passo_J": "7.71e-31",
+        "s_est_com_286_sigs_eq1": 0.43432,
+        "s_est_com_350_sigs_eq1": 0.442,
+        "F_projetado_286_sigs_nucleo_c2": 0.966346,
+        "F_projetado_350_sigs_nucleo_c2": 0.96673
+      },
+      "J10000": {
+        "J": 10000,
+        "pares_avaliados": 49995000,
+        "fator_pares_vs_J5000": 4.0004,
+        "mu_dezena": 6000.0,
+        "mu_par_300": 3500.0,
+        "i_min_teorico": 8.99939994,
+        "var_bibd_exata": 1.496549,
+        "folga_var_abaixo_iid_1_50": 0.003451,
+        "coef_cv300_quadrado": 73.5074,
+        "cv300_breakeven_cov_p2_zero_pct": 0.6852,
+        "esperanca_bilhetes_premiados": 1058.8908,
+        "s_prob_hipergeom_cov_zero": 0.9867333,
+        "s_div_hipergeom_ss0": 0.9894818,
+        "pares_13_esperados_hipergeom": 72267.9,
+        "pares_14_esperados_hipergeom": 2294.2,
+        "pct_ge13_hipergeom": 0.1491,
+        "prob_candidato_sem_inter14_no_passo_J": 0.5839,
+        "prob_lote_B32_todo_com_inter14_no_passo_J": "6.53e-13",
+        "prob_lote_B48_todo_com_inter14_no_passo_J": "5.27e-19",
+        "s_est_com_286_sigs_eq1": 0.41716,
+        "s_est_com_350_sigs_eq1": 0.421,
+        "F_projetado_286_sigs_nucleo_c2": 0.965488,
+        "F_projetado_350_sigs_nucleo_c2": 0.96568
+      }
+    }
+  },
+  "parte2_benchmark_computacional_in_memory": {
+    "carteira_sintetica_gravada_em_disco": false,
+    "checksum_dummy_bitcount": 3205666,
+    "taxa_bitcount_com_histograma_M_por_s": 18.44,
+    "benchmark_validadores_J10000": {
+      "tempo_etapa2_congelada_s": 10.0598,
+      "tempo_validador_independente_s": 3.4959,
+      "divergencia_etapa2_vs_validador_ind": 1.1102230246251565e-16,
+      "aprovado_1e12": true,
+      "amostra_sintetica_consec_le_6_metricas_referencia": {
+        "F": 0.965269,
+        "S_prob": 0.986567,
+        "S_div": 0.989214,
+        "S_est": 0.416458,
+        "sigs": 306,
+        "cv300_pct": 2.5841,
+        "cov_p2": 799.05,
+        "pares_13": 75114,
+        "pares_14": 2490
+      }
+    },
+    "memoria_windows_benchmark_J10000": {
+      "inicio": {
+        "disponivel": true,
+        "working_set_mb": 19.691,
+        "peak_working_set_mb": 19.691,
+        "private_usage_mb": 11.918
+      },
+      "apos_10k_sintetico": {
+        "disponivel": true,
+        "working_set_mb": 24.254,
+        "peak_working_set_mb": 24.254,
+        "private_usage_mb": 16.801
+      },
+      "apos_etapa2_congelada": {
+        "disponivel": true,
+        "working_set_mb": 41.016,
+        "peak_working_set_mb": 47.656,
+        "private_usage_mb": 33.199
+      },
+      "apos_validador_independente": {
+        "disponivel": true,
+        "working_set_mb": 41.77,
+        "peak_working_set_mb": 47.656,
+        "private_usage_mb": 33.461
+      }
+    },
+    "projecao_custo_otimizacao_ciclo2_J10000": {
+      "B32_por_ensaio_s": 170.1,
+      "B32_fase1_s": 142.2,
+      "B32_fase2_s": 27.9,
+      "B48_por_ensaio_s": 246.7,
+      "B48_fase1_s": 225.3,
+      "B48_fase2_s": 21.4,
+      "bateria_10_ensaios_5_workers_min": 8.0,
+      "peak_working_set_estimado_por_worker_mb": "75 a 110 MB",
+      "tamanho_estimado_json_v2_mb": 1.5,
+      "memoria_proibitiva_ref_etapa4_original_gb": 5.12
+    }
+  },
+  "parte3_preservacao_repo_readonly": {
+    "zero_rastreados_modificados": true,
+    "exatos_5_arquivos_nivel1_preservados": true,
+    "promocao_integro": true,
+    "etapas_1_a_5_integro": true,
+    "divergencias": []
+  }
+}

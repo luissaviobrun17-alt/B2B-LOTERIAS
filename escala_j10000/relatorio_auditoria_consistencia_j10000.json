@@ -1,0 +1,511 @@
+{
+  "etapa": "AUDITORIA_MATEMATICA_COMPLEMENTAR_CONSISTENCIA_J10000_COM_COMPLEMENTO_SDIV",
+  "autorizacao_formal": "AUTORIZO A COMPLEMENTACAO DOCUMENTAL E NUMERICA RESTRITA A S_DIV EM SCRATCH/ESCALA_J10000/, COM REEXECUCAO EM PYTHON E PYTHON -O SEM ASSERT, SEM CONGELAMENTO AUTOMATICO, SEM PILOTO E SEM ALTERACOES NO REPOSITORIO.",
+  "carteira_gerada": false,
+  "piloto_executado": false,
+  "alteracoes_no_repositorio": false,
+  "portoes_congelados_automaticamente": false,
+  "auditoria_ast_zero_assert": {
+    "todos_zero_assert_ok": true,
+    "arquivos": {
+      "revisao_matematica_j10000.py": {
+        "caminho": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\brain\\a8afbd56-47b7-4778-818d-70190aa1b9bc\\scratch\\escala_j10000\\revisao_matematica_j10000.py",
+        "sha256": "7a47fbb7f8dfde70696dc667241fc6f951b15f5d71cac4669e48d253c075287f",
+        "total_instrucoes_assert": 0,
+        "linhas_assert": [],
+        "zero_assert_ok": true
+      },
+      "auditoria_consistencia_j10000.py": {
+        "caminho": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\brain\\a8afbd56-47b7-4778-818d-70190aa1b9bc\\scratch\\escala_j10000\\auditoria_consistencia_j10000.py",
+        "sha256": "e043da56b15b8fcb1e65bc877774e119fd12a92f9f564efc9511d251c43f7f9f",
+        "total_instrucoes_assert": 0,
+        "linhas_assert": [],
+        "zero_assert_ok": true
+      }
+    }
+  },
+  "ponto1_cota_deterministica_e_testemunha": {
+    "v6_exato": 2788027,
+    "grau_regular_johnson_J25_15": 150,
+    "cota_grau_maximo_em_V6": "Delta(G_14[V_6]) <= 150 (condicao suficiente para a cota deterministica)",
+    "bloqueio_maximo_por_escolha": 151,
+    "cota_deterministica_incondicional": {
+      "formula": "|V_6 \\ U_{i=1}^m N_{V_6}[B_i]| >= 2.788.027 - 151 * m",
+      "antes_da_10000a_escolha_m_9999": {
+        "m": 9999,
+        "max_bloqueados": 1509849,
+        "min_livres_garantidos": 1278178,
+        "fracao_minima_v6_pct": 45.8453
+      },
+      "apos_10000_escolhas_m_10000": {
+        "m": 10000,
+        "max_bloqueados": 1510000,
+        "min_livres_garantidos": 1278027,
+        "fracao_minima_v6_pct": 45.8398
+      }
+    },
+    "verificacao_adicional_igualdade_delta_150": {
+      "status_logico": "verificacao_adicional_nao_necessaria_para_a_cota_inferior",
+      "testemunha_B_estrela": [
+        1,
+        2,
+        4,
+        5,
+        7,
+        8,
+        10,
+        11,
+        13,
+        14,
+        16,
+        17,
+        19,
+        20,
+        22
+      ],
+      "max_seq_testemunha": 2,
+      "vizinhos_johnson_verificados": 150,
+      "vizinhos_em_V6": 150,
+      "maior_max_seq_entre_150_vizinhos": 5,
+      "grau_induzido_exato_testemunha": 150,
+      "prova_Delta_igual_150": true
+    },
+    "separacao_grau_medio_e_heuristicas": {
+      "arestas_inter14_exatas_em_V6": 194914740,
+      "grau_medio_exato_em_V6_fracao": "389829480/2788027",
+      "grau_medio_exato_em_V6": 139.822706,
+      "usado_na_cota_deterministica": false,
+      "valor_erroneo_se_multiplicasse_grau_medio_m9999": 1379940.76,
+      "heuristica_poisson_grau_150_m9999_pct": 58.3938,
+      "heuristica_poisson_grau_medio_V6_m9999_pct": 60.5645,
+      "nota_classificacao": "O grau medio 139,8227 entra apenas na heuristica de Poisson sob independencia, nunca na prova deterministica."
+    }
+  },
+  "ponto2_25_classes_graham_sloane": {
+    "total_classes": 25,
+    "soma_exata_25_classes": 2788027,
+    "concordancia_dp_auditoria_vs_dp_rev_vs_enumeracao": true,
+    "min_classe": 111512,
+    "classes_que_atingem_min": [
+      16,
+      17,
+      18,
+      19
+    ],
+    "max_classe": 111531,
+    "classes_que_atingem_max": [
+      5
+    ],
+    "cota_pombal_teto": 111522,
+    "prova_formal_independencia": {
+      "definicao_cor": "r(B) = (sum_{z in B} z) mod 25, com z in {0, 1, ..., 24} (equivalente a (sum d - 15) mod 25 para d in 1..25)",
+      "pares_distintos_u_v_verificados": 300,
+      "colisoes_v_menos_u_mod_25": 0,
+      "conclusao": "Nenhum par com intersecao 14 pode compartilhar a mesma classe de cor; cada classe e um conjunto independente exato em G_14[V_6].",
+      "verificacao_direta_amostra_500_bilhetes_r5": {
+        "bilhetes_verificados": 500,
+        "pares_verificados": 124750,
+        "max_intersecao_observada": 13,
+        "pares_ge_14_observados": 0
+      }
+    },
+    "tabela_completa_25_classes": [
+      {
+        "classe_r_mod_25": 0,
+        "tamanho_exato_em_V6": 111526,
+        "fracao_de_V6_pct": 4.000176,
+        "razao_sobre_J10000": 11.1526
+      },
+      {
+        "classe_r_mod_25": 1,
+        "tamanho_exato_em_V6": 111526,
+        "fracao_de_V6_pct": 4.000176,
+        "razao_sobre_J10000": 11.1526
+      },
+      {
+        "classe_r_mod_25": 2,
+        "tamanho_exato_em_V6": 111527,
+        "fracao_de_V6_pct": 4.000212,
+        "razao_sobre_J10000": 11.1527
+      },
+      {
+        "classe_r_mod_25": 3,
+        "tamanho_exato_em_V6": 111530,
+        "fracao_de_V6_pct": 4.00032,
+        "razao_sobre_J10000": 11.153
+      },
+      {
+        "classe_r_mod_25": 4,
+        "tamanho_exato_em_V6": 111530,
+        "fracao_de_V6_pct": 4.00032,
+        "razao_sobre_J10000": 11.153
+      },
+      {
+        "classe_r_mod_25": 5,
+        "tamanho_exato_em_V6": 111531,
+        "fracao_de_V6_pct": 4.000356,
+        "razao_sobre_J10000": 11.1531
+      },
+      {
+        "classe_r_mod_25": 6,
+        "tamanho_exato_em_V6": 111530,
+        "fracao_de_V6_pct": 4.00032,
+        "razao_sobre_J10000": 11.153
+      },
+      {
+        "classe_r_mod_25": 7,
+        "tamanho_exato_em_V6": 111530,
+        "fracao_de_V6_pct": 4.00032,
+        "razao_sobre_J10000": 11.153
+      },
+      {
+        "classe_r_mod_25": 8,
+        "tamanho_exato_em_V6": 111527,
+        "fracao_de_V6_pct": 4.000212,
+        "razao_sobre_J10000": 11.1527
+      },
+      {
+        "classe_r_mod_25": 9,
+        "tamanho_exato_em_V6": 111526,
+        "fracao_de_V6_pct": 4.000176,
+        "razao_sobre_J10000": 11.1526
+      },
+      {
+        "classe_r_mod_25": 10,
+        "tamanho_exato_em_V6": 111526,
+        "fracao_de_V6_pct": 4.000176,
+        "razao_sobre_J10000": 11.1526
+      },
+      {
+        "classe_r_mod_25": 11,
+        "tamanho_exato_em_V6": 111521,
+        "fracao_de_V6_pct": 3.999997,
+        "razao_sobre_J10000": 11.1521
+      },
+      {
+        "classe_r_mod_25": 12,
+        "tamanho_exato_em_V6": 111518,
+        "fracao_de_V6_pct": 3.99989,
+        "razao_sobre_J10000": 11.1518
+      },
+      {
+        "classe_r_mod_25": 13,
+        "tamanho_exato_em_V6": 111517,
+        "fracao_de_V6_pct": 3.999854,
+        "razao_sobre_J10000": 11.1517
+      },
+      {
+        "classe_r_mod_25": 14,
+        "tamanho_exato_em_V6": 111515,
+        "fracao_de_V6_pct": 3.999782,
+        "razao_sobre_J10000": 11.1515
+      },
+      {
+        "classe_r_mod_25": 15,
+        "tamanho_exato_em_V6": 111514,
+        "fracao_de_V6_pct": 3.999746,
+        "razao_sobre_J10000": 11.1514
+      },
+      {
+        "classe_r_mod_25": 16,
+        "tamanho_exato_em_V6": 111512,
+        "fracao_de_V6_pct": 3.999674,
+        "razao_sobre_J10000": 11.1512
+      },
+      {
+        "classe_r_mod_25": 17,
+        "tamanho_exato_em_V6": 111512,
+        "fracao_de_V6_pct": 3.999674,
+        "razao_sobre_J10000": 11.1512
+      },
+      {
+        "classe_r_mod_25": 18,
+        "tamanho_exato_em_V6": 111512,
+        "fracao_de_V6_pct": 3.999674,
+        "razao_sobre_J10000": 11.1512
+      },
+      {
+        "classe_r_mod_25": 19,
+        "tamanho_exato_em_V6": 111512,
+        "fracao_de_V6_pct": 3.999674,
+        "razao_sobre_J10000": 11.1512
+      },
+      {
+        "classe_r_mod_25": 20,
+        "tamanho_exato_em_V6": 111514,
+        "fracao_de_V6_pct": 3.999746,
+        "razao_sobre_J10000": 11.1514
+      },
+      {
+        "classe_r_mod_25": 21,
+        "tamanho_exato_em_V6": 111515,
+        "fracao_de_V6_pct": 3.999782,
+        "razao_sobre_J10000": 11.1515
+      },
+      {
+        "classe_r_mod_25": 22,
+        "tamanho_exato_em_V6": 111517,
+        "fracao_de_V6_pct": 3.999854,
+        "razao_sobre_J10000": 11.1517
+      },
+      {
+        "classe_r_mod_25": 23,
+        "tamanho_exato_em_V6": 111518,
+        "fracao_de_V6_pct": 3.99989,
+        "razao_sobre_J10000": 11.1518
+      },
+      {
+        "classe_r_mod_25": 24,
+        "tamanho_exato_em_V6": 111521,
+        "fracao_de_V6_pct": 3.999997,
+        "razao_sobre_J10000": 11.1521
+      }
+    ]
+  },
+  "ponto3_formulas_oficiais_etapa2": {
+    "fonte_congelada_auditada_somente_leitura": "lotofacil_modo4/etapa2_funcao_objetivo.py (VERSAO 2.1.0-etapa2-ressalvas)",
+    "linhas_referencia": {
+      "pesos_F_MODO4": "175-184 e 1487-1491",
+      "S_prob": "895-957 (avaliar_probabilidade_conjunta_carteira)",
+      "S_div": "1095-1193 (avaliar_diversificacao_sobreposicao)",
+      "S_div_est": "1315-1362 (avaliar_estrutura_e_descritivo)"
+    },
+    "validacao_numerica_contra_B32_seed2029_J5000": {
+      "S_prob_calculado": 0.9868451167363178,
+      "S_prob_registrado": 0.9868451167363178,
+      "erro_abs_S_prob": 0.0,
+      "S_div_calculado": 0.9896021522224828,
+      "S_div_registrado": 0.9896021522224828,
+      "erro_abs_S_div": 0.0,
+      "S_div_est_calculado": 0.43432000000000004,
+      "S_div_est_registrado": 0.43432000000000004,
+      "erro_abs_S_div_est": 0.0,
+      "F_MODO4_calculado": 0.966347709628576,
+      "F_MODO4_registrado": 0.9663477096285761,
+      "erro_abs_F_MODO4": 1.1102230246251565e-16,
+      "todas_divergencias_le_1e12": true
+    },
+    "benchmarks_S_div_e_S_div_est": {
+      "J5000": {
+        "I_min": 8.99879976,
+        "E_pico_hipergeometrica_H": 0.02104763,
+        "S_div_hipergeometrica_H_SS0": 0.98947619,
+        "S_div_est_teto_absoluto_V6": 0.4624
+      },
+      "J10000": {
+        "I_min": 8.99939994,
+        "E_pico_hipergeometrica_H": 0.02103638,
+        "S_div_hipergeometrica_H_SS0": 0.98948181,
+        "S_div_est_teto_absoluto_V6": 0.4312
+      }
+    },
+    "verificacao_clip_S_prob_J10000": {
+      "S_prob_cov0": 0.9867333100631844,
+      "S_prob_teto_fisico_Var_ge_0": 0.9868319932625107,
+      "clip_0_1_inativo_em_todo_dominio_valido": true
+    }
+  },
+  "ponto4_complemento_s_div": {
+    "origem_exata_benchmark_hipergeometrico_J10000": {
+      "I_min_10000_fracao": "29995/3333",
+      "I_min_10000_float64": 8.999399939994,
+      "denom_15_menos_I_min_fracao": "20000/3333",
+      "E_medio_sob_SS1_zero": 0.0,
+      "E_pico_H_fracao_reduzida": "50009373829/2377280000000",
+      "E_pico_H_float64": 0.021036383526130704,
+      "S_div_H_fracao_reduzida": "4704550626171/4754560000000",
+      "S_div_H_float64_integral": "0.9894818082369347",
+      "S_div_H_12_casas": "0.989481808237",
+      "erro_abs_float64_vs_Fraction": 0.0,
+      "tabela_termos_c_5_a_15": [
+        {
+          "c": 5,
+          "h_c_fracao": "273/297160",
+          "h_c_float": 0.000918696998250101,
+          "peso_w_c_float": 0.0,
+          "contrib_E_pico_float": 0.0,
+          "contrib_penalidade_S_div_float": 0.0
+        },
+        {
+          "c": 6,
+          "h_c_fracao": "455/29716",
+          "h_c_float": 0.015311616637501682,
+          "peso_w_c_float": 0.0,
+          "contrib_E_pico_float": 0.0,
+          "contrib_penalidade_S_div_float": 0.0
+        },
+        {
+          "c": 7,
+          "h_c_fracao": "5265/59432",
+          "h_c_float": 0.08858863911697402,
+          "peso_w_c_float": 0.0,
+          "contrib_E_pico_float": 0.0,
+          "contrib_penalidade_S_div_float": 0.0
+        },
+        {
+          "c": 8,
+          "h_c_fracao": "1755/7429",
+          "h_c_float": 0.2362363709785974,
+          "peso_w_c_float": 0.0,
+          "contrib_E_pico_float": 0.0,
+          "contrib_penalidade_S_div_float": 0.0
+        },
+        {
+          "c": 9,
+          "h_c_fracao": "9555/29716",
+          "h_c_float": 0.32154394938753533,
+          "peso_w_c_float": 1e-08,
+          "contrib_E_pico_float": 3.2154394938753534e-09,
+          "contrib_penalidade_S_div_float": 1.6077197469376767e-09
+        },
+        {
+          "c": 10,
+          "h_c_fracao": "17199/74290",
+          "h_c_float": 0.23151164355902545,
+          "peso_w_c_float": 0.0278055625,
+          "contrib_E_pico_float": 0.006437311474458205,
+          "contrib_penalidade_S_div_float": 0.0032186557372291024
+        },
+        {
+          "c": 11,
+          "h_c_fracao": "28665/326876",
+          "h_c_float": 0.08769380437841873,
+          "peso_w_c_float": 0.11115556,
+          "contrib_E_pico_float": 0.009747653934213585,
+          "contrib_penalidade_S_div_float": 0.004873826967106793
+        },
+        {
+          "c": 12,
+          "h_c_fracao": "1365/81719",
+          "h_c_float": 0.01670358178636547,
+          "peso_w_c_float": 0.2500500025,
+          "contrib_E_pico_float": 0.004176730667439641,
+          "contrib_penalidade_S_div_float": 0.0020883653337198205
+        },
+        {
+          "c": 13,
+          "h_c_fracao": "945/653752",
+          "h_c_float": 0.0014455022699739351,
+          "peso_w_c_float": 0.44448889,
+          "contrib_E_pico_float": 0.0006425096994731947,
+          "contrib_penalidade_S_div_float": 0.00032125484973659737
+        },
+        {
+          "c": 14,
+          "h_c_fracao": "15/326876",
+          "h_c_float": 4.58889609515535e-05,
+          "peso_w_c_float": 0.6944722225,
+          "contrib_E_pico_float": 3.186860870024107e-05,
+          "contrib_penalidade_S_div_float": 1.5934304350120535e-05
+        },
+        {
+          "c": 15,
+          "h_c_fracao": "1/3268760",
+          "h_c_float": 3.0592640634368994e-07,
+          "peso_w_c_float": 1.0,
+          "contrib_E_pico_float": 3.0592640634368994e-07,
+          "contrib_penalidade_S_div_float": 1.5296320317184497e-07
+        }
+      ]
+    },
+    "fundamento_hiato_0_9895_vs_H": {
+      "hiato_total_portao_menos_H_float": 1.8191763065352e-05,
+      "hiato_total_12_casas": "0.000018191763",
+      "reducao_relativa_exigida_em_E_pico_pct": 0.172955,
+      "penalidade_bruta_cauda_proibida_c14_15_em_S_div": 1.608726755329238e-05,
+      "pct_do_hiato_coberto_por_eliminar_c14_15_para_c9": 88.4316,
+      "pct_do_hiato_coberto_por_eliminar_c14_15_para_c10": 84.9012,
+      "ganho_residual_exigido_alem_de_c14_15_para_c9": 2.1044957430340556e-06,
+      "S_div_H_truncado_c_le_13_realocado_c9": "0.989497895504",
+      "S_div_H_truncado_c_le_13_realocado_c10": "0.989497253267",
+      "continuidade_historica_J5000_bateria_10_ensaios": {
+        "piso_homologatorio_J1000_J2000_J5000": 0.9895,
+        "observado_B32_seed2029_J5000": 0.9896021522224828,
+        "margem_B32_seed2029_acima_0_9895": 0.0001021522
+      }
+    },
+    "politica_precisao_numerica_portao_M09": {
+      "precisao_calculo_etapa2": "IEEE 754 float64 (53 bits de mantissa, ~15 a 17 digitos decimais), sem arredondamento intermediario",
+      "regra_comparacao_bloqueante": "Comparar diretamente s_div_float64 >= 0.9895 (e conferir em Fraction >= 1979/2000 no validador independente), proibindo qualquer arredondamento previo",
+      "tolerancia_tripla_validacao_M10": 1e-12,
+      "razao_seguranca_hiato_sobre_tolerancia_M10": 18191763.1,
+      "armadilha_arredondamento_4_casas_demonstrada": {
+        "S_div_H_sem_arredondar": "0.989481808237",
+        "round_4_casas": "0.9895",
+        "risco": "Arredondar S_div a 4 casas antes do teste booleano aprovaria indevidamente uma distribuicao puramente hipergeometrica (0,98948181 -> 0,9895)."
+      }
+    },
+    "exemplos_avaliacao_sem_arredondamento": [
+      {
+        "caso": "Caso_A_Hipergeometrica_J10000",
+        "descricao": "Distribuicao hipergeometrica H(25,15,15) com SS_1 = 0 em J=10.000 (nao e carteira gerada)",
+        "S_div_float64_integral": "0.9894818082369347",
+        "S_div_12_casas": "0.989481808237",
+        "portao_exigido": "0.9895 (Fraction 1979/2000)",
+        "margem_float64": "-0.000018191763",
+        "margem_exact_float": -1.8191763065352e-05,
+        "aprovado_sem_arredondamento_float64": false,
+        "aprovado_sem_arredondamento_Fraction": false,
+        "valor_se_arredondado_4_casas": "0.9895",
+        "passaria_indevidamente_se_arredondasse_4_casas": true
+      },
+      {
+        "caso": "Caso_B_Hipergeometrica_Truncada_c_le_13_J10000",
+        "descricao": "Distribuicao H(25,15,15) apenas removendo c in {14,15} e realocando massa em c=9 (nao e carteira gerada)",
+        "S_div_float64_integral": "0.9894978955042569",
+        "S_div_12_casas": "0.989497895504",
+        "portao_exigido": "0.9895 (Fraction 1979/2000)",
+        "margem_float64": "-0.000002104496",
+        "margem_exact_float": -2.1044957430340556e-06,
+        "aprovado_sem_arredondamento_float64": false,
+        "aprovado_sem_arredondamento_Fraction": false,
+        "valor_se_arredondado_4_casas": "0.9895",
+        "passaria_indevidamente_se_arredondasse_4_casas": true
+      },
+      {
+        "caso": "Caso_C_Carteira_Homologada_J5000_B32_2029",
+        "descricao": "Carteira real homologada J=5.000 (B32 / seed 2029), comparada exatamente contra etapa2 congelada",
+        "S_div_float64_integral": "0.9896021522224828",
+        "S_div_12_casas": "0.989602152222",
+        "portao_exigido": "0.9895 (Fraction 1979/2000)",
+        "margem_float64": "+0.000102152222",
+        "margem_exact_float": 0.00010215222248280767,
+        "aprovado_sem_arredondamento_float64": true,
+        "aprovado_sem_arredondamento_Fraction": true,
+        "valor_se_arredondado_4_casas": "0.9896",
+        "passaria_indevidamente_se_arredondasse_4_casas": false
+      },
+      {
+        "caso": "Caso_D_Perfil_Distribuicao_Ilustrativo_J10000",
+        "descricao": "Exercicio aritmetico aplicando as proporcoes q_c de B32/2029 a formula de J=10.000 (nao representa carteira gerada)",
+        "S_div_float64_integral": "0.989607778976027",
+        "S_div_12_casas": "0.989607778976",
+        "portao_exigido": "0.9895 (Fraction 1979/2000)",
+        "margem_float64": "+0.000107778976",
+        "margem_exact_float": 0.0001077789760270054,
+        "aprovado_sem_arredondamento_float64": true,
+        "aprovado_sem_arredondamento_Fraction": true,
+        "valor_se_arredondado_4_casas": "0.9896",
+        "passaria_indevidamente_se_arredondasse_4_casas": false
+      }
+    ]
+  },
+  "execucoes_validadas": {
+    "execucao_python": {
+      "modo": "python",
+      "debug_flag": true,
+      "python_version": "3.12.10",
+      "executado_em_utc": "2026-12-05T13:44:07.310967+00:00",
+      "tempo_s": 0.0626,
+      "todas_verificacoes_ok": true
+    },
+    "execucao_python_O": {
+      "modo": "python -O",
+      "debug_flag": false,
+      "python_version": "3.12.10",
+      "executado_em_utc": "2026-12-05T13:44:39.327739+00:00",
+      "tempo_s": 0.0756,
+      "todas_verificacoes_ok": true
+    }
+  }
+}

@@ -1,0 +1,279 @@
+{
+  "identificador": "ESPECIFICACAO_CONGELADA_LOTOFACIL_MODO4_V2_V4_REV14",
+  "status": "ESPECIFICACAO_V2_V4_SELADA_DOCUMENTALMENTE_PORTOES_BLOQUEADOS",
+  "qualificacao_selagem": "SELAGEM_DOCUMENTAL_COM_VERIFICACAO_DE_INTEGRIDADE_INTERNA",
+  "congelado_em_utc": "2026-12-08T20:10:09.192323+00:00",
+  "autorizacao_formal": "Autorizacao direta e restrita ao Marco 1 (selagem documental com verificacao de integridade interna da Especificacao Controlada V2 V4 em scratch/escala_j10000/especificacao_v2_v4/), sem arquivamento no GitHub, sem abertura ou execucao de P1-V4/P2-V4/Trilha Comparativa, sem geracao de carteiras e sem alteracao em d1babf1, API local ou artefatos pre-existentes.",
+  "clausula_obrigatoria_nao_homologacao_carteira": "A selagem documental desta Especificacao Controlada V2 (V4) nao representa aprovacao matematica ou operacional de uma carteira em nenhuma escala. Qualquer homologacao futura depende de autorizacao expressa e separada dos portoes P1-V4, P2-V4 e Trilha Comparativa com aprovacao integral dos criterios M01 a M11.",
+  "clausula_delimitacao_evidencia_ast_fixtures": "Os testes dinamicos de self._log_lock e a guarda AST de grafo de chamadas intra-classe auditados na Revisao 14 validam as clausulas contratuais e o analisador sobre fixtures em memoria; nao constituem validacao de um motor P1-V4 implementado, que permanece inexistente e bloqueado.",
+  "garantias_emissao_duas_fases": {
+    "transacao_atomica_conjunta_fs": false,
+    "garantias_efetivas": [
+      "Nenhuma sobrescrita silenciosa de manifestos ou estados parciais.",
+      "Nenhum estado parcial pode ser aprovado pelo verificador.",
+      "Falhas detectaveis produzem erro explicito com codigo de saida diferente de zero.",
+      "Interrupcao abrupta pode deixar residuos, obrigatoriamente identificados como estado invalido.",
+      "Recuperacao exige intervencao deliberada e auditada, jamais correcao automatica destrutiva."
+    ]
+  },
+  "governanca_e_portoes_bloqueados": {
+    "repositorio_congelado_branch": "feat/lotofacil-modo4-catalogo-j5000-rev5",
+    "repositorio_congelado_commit": "d1babf16e6bea3aa31fdf5e2d8f9e5be20f5d039",
+    "etapa2_congelada_intocada": "lotofacil_modo4/etapa2_funcao_objetivo.py (VERSAO 2.1.0-etapa2-ressalvas)",
+    "p1_v4_autorizado": false,
+    "p1_v4_executado": false,
+    "p2_v4_autorizado": false,
+    "p2_v4_executado": false,
+    "trilha_comparativa_autorizada": false,
+    "trilha_comparativa_executada": false,
+    "motor_v4_implementado": false,
+    "carteira_v4_gerada": false,
+    "repositorio_d1babf1_alterado": false,
+    "api_porta_8000_alterada": false,
+    "github_alterado": false
+  },
+  "politica_pycache_historico_p1": {
+    "integrantes_conjunto_selado": false,
+    "arquivos_opcionais_permitidos": [
+      "piloto_j10000/__pycache__/motor_ciclo2_j10000.cpython-312.opt-1.pyc",
+      "piloto_j10000/__pycache__/motor_ciclo2_j10000.cpython-312.pyc"
+    ],
+    "regra": "Permitidos exclusivamente como excecao opcional pre-existente de P1 em piloto_j10000/__pycache__/; total fisico admissivel de 26, 27 ou 28 arquivos. Qualquer outro __pycache__ ou arquivo extra e rejeitado fail-closed."
+  },
+  "invariantes_vinculados_v2": {
+    "regime": "V4 (max_seq <= 4)",
+    "escalas_cobertas": [
+      500,
+      1000,
+      2000,
+      5000,
+      10000
+    ],
+    "portoes_bloqueantes_camada_a": 11,
+    "indicadores_excelencia_nao_bloqueantes": 4,
+    "universo_C_25_15": 3268760,
+    "universo_V4": 1401444,
+    "nucleo_espectral_V4_le_128": 1365276,
+    "quadras_raras_abaixo_5pct_V4": 20,
+    "snapshot_itens_totais": 30,
+    "snapshot_posicoes_operacionais": 27,
+    "snapshot_atributos_operacionais_self": 28,
+    "snapshot_elementos_registro_imutavel": 3,
+    "vars_self_atributos_totais": 43,
+    "vars_self_atributos_mutaveis_sob_trava": 34,
+    "norm_1e_spec_id": "NORM_1E_V2_V4_REV1",
+    "norm_1e_bytes": 1395,
+    "norm_1e_sha256": "d892cfecd3eec19179d907bebda7d273cfbbb7547c3176d1d47da723a9bf458f",
+    "certificado_nucleo_v4_bytes": 925,
+    "certificado_nucleo_v4_sha256": "f3e75783e43574c27cc395732a6f7310ef53716bc1609ebfbe0f0a2be5bf4200"
+  },
+  "auditoria_ast_zero_assert_scripts": {
+    "especificacao_v2_v4/congelar_especificacao_v2_v4.py": {
+      "total_instrucoes_assert": 0,
+      "zero_assert_ok": true,
+      "bytes": 42556,
+      "sha256": "19decc4519ddcefe4d44299f771953dfd7211cd9a4755feb1759c4f9f95c3019"
+    },
+    "congelar_especificacao_j10000.py": {
+      "total_instrucoes_assert": 0,
+      "zero_assert_ok": true,
+      "bytes": 17352,
+      "sha256": "1b92f58143cb5b3d607aa5b25cd257b460573872d02367a78e92e8710224fe8c"
+    },
+    "revisao_matematica_j10000.py": {
+      "total_instrucoes_assert": 0,
+      "zero_assert_ok": true,
+      "bytes": 42174,
+      "sha256": "7a47fbb7f8dfde70696dc667241fc6f951b15f5d71cac4669e48d253c075287f"
+    },
+    "auditoria_consistencia_j10000.py": {
+      "total_instrucoes_assert": 0,
+      "zero_assert_ok": true,
+      "bytes": 35716,
+      "sha256": "e043da56b15b8fcb1e65bc877774e119fd12a92f9f564efc9511d251c43f7f9f"
+    }
+  },
+  "documentos_principais_v2": [
+    {
+      "caminho_relativo": "especificacao_v2_v4/MINUTA_ESPECIFICACAO_V2_V4_MULTIESCALA.md",
+      "bytes": 69609,
+      "sha256": "0358cb908d64137dd8c5f84979fe4511e1a44a8ad37d053318ccb2001c922426",
+      "categoria": "documentos_principais_v2",
+      "papel": "Especificacao Controlada V2 (V4, max_seq <= 4) Multi-Escala, Revisao 14"
+    },
+    {
+      "caminho_relativo": "especificacao_v2_v4/MINUTA_CONTRATOS_P1_V4_E_P2_V4.md",
+      "bytes": 194164,
+      "sha256": "b86a143ba2049ca98f196d960fc1ed070b9fa7850e7e714637f6de29cc1d5fc7",
+      "categoria": "documentos_principais_v2",
+      "papel": "Contratos dos Portoes Futuros P1-V4, P2-V4 e Trilha Comparativa V4, Revisao 14"
+    },
+    {
+      "caminho_relativo": "estudo_v4/DOSSIE_ESTUDO_IMPACTO_V4.md",
+      "bytes": 37412,
+      "sha256": "112ccf571d0e16fb7a45201b07ca7bc4160a7f72d2fb278a5de83d0fce35f41e",
+      "categoria": "documentos_principais_v2",
+      "papel": "Dossie do Estudo de Impacto V4 (max_seq <= 4), Revisao 4 imutavel"
+    }
+  ],
+  "artefatos_tecnicos_v4_e_referencia_historica": [
+    {
+      "caminho_relativo": "especificacao_v2_v4/extrair_referencia_historica_d1babf1.py",
+      "bytes": 25107,
+      "sha256": "b0940636e51193594009e47de0cbe863c4043cab763795afbe3382ff1ee97b36",
+      "categoria": "artefatos_tecnicos_v4_e_referencia_historica",
+      "papel": "Extrator somente leitura da referencia historica oficial d1babf1"
+    },
+    {
+      "caminho_relativo": "especificacao_v2_v4/referencia_historica_d1babf1.json",
+      "bytes": 33749,
+      "sha256": "ea5d105c590dbc60bd9c16706da95ede581a2c31c910f49bd24d43701aa27032",
+      "categoria": "artefatos_tecnicos_v4_e_referencia_historica",
+      "papel": "Referencia historica integral sem arredondamento extraida de d1babf1"
+    },
+    {
+      "caminho_relativo": "estudo_v4/estudo_impacto_v4_j10000.py",
+      "bytes": 83633,
+      "sha256": "18df96f673ce66ca6dc806f6272db03de9e47da85eaac0be37028efeb12f3cb6",
+      "categoria": "artefatos_tecnicos_v4_e_referencia_historica",
+      "papel": "Script do estudo de impacto combinatorio V4 (max_seq <= 4)"
+    },
+    {
+      "caminho_relativo": "estudo_v4/resultado_estudo_impacto_v4.json",
+      "bytes": 41376,
+      "sha256": "f98623acfd18a6e4ba70562a8be6b30bb2c3de0441491c12bbcac2b2961556ae",
+      "categoria": "artefatos_tecnicos_v4_e_referencia_historica",
+      "papel": "Resultados numericos e combinatorios exatos do estudo V4"
+    }
+  ],
+  "verificador_selagem_v2": [
+    {
+      "caminho_relativo": "especificacao_v2_v4/congelar_especificacao_v2_v4.py",
+      "bytes": 42556,
+      "sha256": "19decc4519ddcefe4d44299f771953dfd7211cd9a4755feb1759c4f9f95c3019",
+      "categoria": "verificador_selagem_v2",
+      "papel": "Emissor e verificador somente leitura da selagem documental V2 (0 ast.Assert)"
+    }
+  ],
+  "referencia_historica_imutavel_v1_e_p1": {
+    "referencia_historica_apenas_nao_validacao_v4": true,
+    "v1_referencia_historica_7_arquivos_ok": true,
+    "v1_manifesto_sha256": "90fb292bed72e13ef91317b67a0e18e5bf3476ca3789b595d7b24bcfe7f5038a",
+    "selagem_v1_7_arquivos_mais_manifesto": [
+      {
+        "caminho_relativo": "ESPECIFICACAO_CONGELADA_PORTOES_J10000.json",
+        "bytes": 10055,
+        "sha256": "5325b8d2299faeed19a7e936823249d9b5054b39e0a31187a726c1b99d5bafcb",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Manifesto historico congelado V1 (max_seq <= 6; referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "ESPECIFICACAO_CONGELADA_PORTOES_J10000.sha256",
+        "bytes": 730,
+        "sha256": "90fb292bed72e13ef91317b67a0e18e5bf3476ca3789b595d7b24bcfe7f5038a",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Manifesto SHA-256 historico V1 cobrindo 7 arquivos (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "DOSSIE_REVISAO_MATEMATICA_J10000.md",
+        "bytes": 31414,
+        "sha256": "f8b0fdad672aeac4de388e3772e5a3d956657d2cb660de1d9ac4ba2b72cbd50d",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Dossie matematico historico V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "revisao_matematica_j10000.py",
+        "bytes": 42174,
+        "sha256": "7a47fbb7f8dfde70696dc667241fc6f951b15f5d71cac4669e48d253c075287f",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Script de revisao matematica historico V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "resultado_revisao_matematica_j10000.json",
+        "bytes": 24937,
+        "sha256": "74181c839588105ff29ce19604e0541151a8f3be38f56583262bf9a60f074367",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Resultado da revisao matematica historica V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "auditoria_consistencia_j10000.py",
+        "bytes": 35716,
+        "sha256": "e043da56b15b8fcb1e65bc877774e119fd12a92f9f564efc9511d251c43f7f9f",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Script de auditoria de consistencia historico V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "relatorio_auditoria_consistencia_j10000.json",
+        "bytes": 19179,
+        "sha256": "5ee99645a02350cec3bae99ff7ccf2881cbce4ff90e62b27d0df473ea554a99f",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Relatorio de auditoria de consistencia historico V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "congelar_especificacao_j10000.py",
+        "bytes": 17352,
+        "sha256": "1b92f58143cb5b3d607aa5b25cd257b460573872d02367a78e92e8710224fe8c",
+        "categoria": "referencia_historica_v1_selagem",
+        "papel": "Verificador historico da selagem V1 (referencia historica, nao validacao V4)"
+      }
+    ],
+    "piloto_p1_e_documentos_historicos_v1": [
+      {
+        "caminho_relativo": "piloto_j10000/motor_ciclo2_j10000.py",
+        "bytes": 93123,
+        "sha256": "66df217b6a743e1548e8bcb39381336b03e760ca78d8e260ecfbaa7e5abf1116",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Motor historico do piloto P1 sob V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "piloto_j10000/testar_portao_p1_j10000.py",
+        "bytes": 37999,
+        "sha256": "14ce7a5b7bf368db47b2d74dda9ff334a65d16f4ecfa709f82d16c595b8a18dd",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Bateria historica do portao P1 sob V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "piloto_j10000/relatorio_portao_p1_j10000.json",
+        "bytes": 16258,
+        "sha256": "dc319c33a492ff0058ac24e4db36b0c0215581416e8c3e3c6cec26b3bc0ff518",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Relatorio historico do portao P1 sob V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "CONTRATO_ENCERRAMENTO_P1_E_PORTAO_P2.md",
+        "bytes": 17763,
+        "sha256": "8af0528e61dbb314a6ceef599910c3834d9569c180f599b970cc74fbb088bdc7",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Contrato historico de encerramento P1/P2 sob V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "PROPOSTA_TECNICA_PILOTO_J10000.md",
+        "bytes": 24180,
+        "sha256": "b455871956ab9d5b03676d5a5cadf14247474ba81aac9d9b0686de0b45a73f7a",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Proposta tecnica historica inicial J=10.000 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "CHECKPOINT_RETOMADA_J10000.md",
+        "bytes": 4272,
+        "sha256": "ac0b99429f4a501189abd4edd8adbf6e5e58e8aff80d430634f396a5b4c95878",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Checkpoint historico de retomada J=10.000 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "estudo_pre_execucao_j10000.py",
+        "bytes": 17613,
+        "sha256": "ff9c5b471ef4e19583557d2b399b7c614f03a5fa137509d856ea0da8cc689500",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Script historico do estudo pre-execucao V1 (referencia historica, nao validacao V4)"
+      },
+      {
+        "caminho_relativo": "resultado_estudo_pre_execucao_j10000.json",
+        "bytes": 7103,
+        "sha256": "b723019ae1ce727191d482bdb7278ae6460df78b084315a6a4e2294a14b69124",
+        "categoria": "referencia_historica_p1_e_v1",
+        "papel": "Resultado historico do estudo pre-execucao V1 (referencia historica, nao validacao V4)"
+      }
+    ]
+  }
+}

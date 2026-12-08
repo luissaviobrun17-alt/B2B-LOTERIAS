@@ -1,0 +1,1278 @@
+{
+  "etapa": "ESTUDO_MATEMATICO_IMPACTO_V4_MAX_SEQ_LE_4",
+  "executado_em_utc": "2026-12-07T15:50:16.291920+00:00",
+  "tempo_total_s": 35.536,
+  "governanca": {
+    "carteira_gerada": false,
+    "piloto_executado": false,
+    "codigo_motor_p2_criado": false,
+    "alteracoes_v1_selada": false,
+    "alteracoes_p1_historico": false,
+    "alteracoes_no_repositorio": false,
+    "api_alterada": false
+  },
+  "auditoria_ast": {
+    "arquivo": "estudo_impacto_v4_j10000.py",
+    "total_instrucoes_assert": 0,
+    "zero_assert_ok": true,
+    "modo_otimizado_python_O": true
+  },
+  "parte1_universo_V4_e_graham_sloane_dp": {
+    "distribuicao_exata_max_seq": {
+      "2": 9042,
+      "3": 402292,
+      "4": 990110,
+      "5": 866888,
+      "6": 519695,
+      "7": 266805,
+      "8": 125840,
+      "9": 55055,
+      "10": 22022,
+      "11": 7865,
+      "12": 2420,
+      "13": 605,
+      "14": 110,
+      "15": 11
+    },
+    "v4_exato_dp": 1401444,
+    "v6_referencia_dp": 2788027,
+    "removidos_v6_para_v4": 1386583,
+    "reducao_relativa_v6_para_v4_pct": 49.733485,
+    "fracao_v4_exata": "31851/74290",
+    "fracao_v4_pct": 42.873873,
+    "arestas_inter14_exatas_dp": 78018060,
+    "classes_graham_sloane_em_v4": {
+      "tamanhos_por_classe_r": [
+        56045,
+        56052,
+        56051,
+        56047,
+        56047,
+        56034,
+        56047,
+        56047,
+        56051,
+        56052,
+        56045,
+        56059,
+        56063,
+        56065,
+        56069,
+        56060,
+        56073,
+        56074,
+        56074,
+        56073,
+        56060,
+        56069,
+        56065,
+        56063,
+        56059
+      ],
+      "min_classe": 56034,
+      "max_classe": 56074,
+      "r_min": 5,
+      "r_max": 17,
+      "media_por_classe": 56057.76,
+      "cota_pombal_teto": 56058,
+      "razao_max_classe_sobre_J10000": 5.6074,
+      "razao_J10000_sobre_max_classe_pct": 17.8336
+    }
+  },
+  "parte2_enumeracao_exaustiva_e_grafo14_completo": {
+    "tempo_enumeracao_e_grafo14_s": 1.609,
+    "total_enumerado": 3268760,
+    "v4_exato_enumeracao": 1401444,
+    "classes_graham_sloane_enumeracao": [
+      56045,
+      56052,
+      56051,
+      56047,
+      56047,
+      56034,
+      56047,
+      56047,
+      56051,
+      56052,
+      56045,
+      56059,
+      56063,
+      56065,
+      56069,
+      56060,
+      56073,
+      56074,
+      56074,
+      56073,
+      56060,
+      56069,
+      56065,
+      56063,
+      56059
+    ],
+    "validacao_forca_bruta_graus": {
+      "total_vertices_testados_150_vizinhos": 792,
+      "graus_distintos_cobertos": 53,
+      "erros": 0
+    },
+    "grafo_intersecao_14_em_V4": {
+      "arestas_inter14_exatas": 78018060,
+      "grau_minimo_delta": 78,
+      "testemunha_grau_minimo": [
+        2,
+        3,
+        4,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        13,
+        14,
+        17,
+        18,
+        19,
+        20
+      ],
+      "qtd_vertices_grau_minimo": 70,
+      "grau_maximo_Delta": 150,
+      "testemunha_grau_maximo": [
+        1,
+        2,
+        3,
+        6,
+        7,
+        8,
+        11,
+        12,
+        13,
+        16,
+        17,
+        18,
+        21,
+        22,
+        23
+      ],
+      "qtd_vertices_grau_maximo": 1176,
+      "grau_medio_exato": 111.339533,
+      "desvio_padrao_grau": 11.082722,
+      "quantis_grau": {
+        "p01": 88,
+        "p05": 92,
+        "p10": 99,
+        "p25": 103,
+        "p50_mediana": 113,
+        "p75": 116,
+        "p90": 126,
+        "p95": 128,
+        "p99": 138
+      },
+      "cota_caro_wei_conjunto_independente": 12599.1553,
+      "cota_caro_wei_inteiro_teto": 12600,
+      "j_max_deterministico_adversarial_guloso": 9918,
+      "histograma_graus_completo": {
+        "78": 70,
+        "79": 270,
+        "80": 875,
+        "81": 2760,
+        "82": 4025,
+        "83": 3150,
+        "84": 1225,
+        "85": 12,
+        "86": 60,
+        "87": 270,
+        "88": 1440,
+        "89": 4720,
+        "90": 10098,
+        "91": 16240,
+        "92": 25320,
+        "93": 30490,
+        "94": 24360,
+        "95": 10318,
+        "96": 193,
+        "97": 784,
+        "98": 2133,
+        "99": 6060,
+        "100": 16827,
+        "101": 38330,
+        "102": 68039,
+        "103": 96128,
+        "104": 103507,
+        "105": 79114,
+        "106": 34281,
+        "107": 56,
+        "108": 416,
+        "109": 2052,
+        "110": 6950,
+        "111": 17292,
+        "112": 36942,
+        "113": 70554,
+        "114": 109772,
+        "115": 130972,
+        "116": 111416,
+        "117": 53828,
+        "121": 370,
+        "122": 2741,
+        "123": 9616,
+        "124": 23347,
+        "125": 43110,
+        "126": 60976,
+        "127": 64098,
+        "128": 39669,
+        "136": 2310,
+        "137": 7710,
+        "138": 12282,
+        "139": 12690,
+        "150": 1176
+      },
+      "cotas_por_escala": {
+        "J500": {
+          "J": 500,
+          "cota_ingenua_Delta150_livres_passo_J": 1326095,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1326095,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 94.6235,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 96.1132,
+          "razao_max_classe_graham_sloane_sobre_J": 112.148
+        },
+        "J1000": {
+          "J": 1000,
+          "cota_ingenua_Delta150_livres_passo_J": 1250595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1250595,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 89.2362,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 92.3701,
+          "razao_max_classe_graham_sloane_sobre_J": 56.074
+        },
+        "J2000": {
+          "J": 2000,
+          "cota_ingenua_Delta150_livres_passo_J": 1099595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1108648,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 79.1075,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 85.3156,
+          "razao_max_classe_graham_sloane_sobre_J": 28.037
+        },
+        "J5000": {
+          "J": 5000,
+          "cota_ingenua_Delta150_livres_passo_J": 646595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 688648,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 49.1385,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 67.2232,
+          "razao_max_classe_graham_sloane_sobre_J": 11.2148
+        },
+        "J10000": {
+          "J": 10000,
+          "cota_ingenua_Delta150_livres_passo_J": -108405,
+          "cota_adversarial_exata_top_graus_livres_passo_J": -11352,
+          "cota_adversarial_positiva": false,
+          "fracao_adversarial_minima_pct": -0.81,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 45.186,
+          "razao_max_classe_graham_sloane_sobre_J": 5.6074
+        }
+      },
+      "melhor_nucleo_grau_limitado_J10000": {
+        "d_cut_otimo": 128,
+        "vertices_no_nucleo": 1365276,
+        "fracao_V4_pct": 97.4192,
+        "livres_deterministicos_passo_10000": 75405,
+        "garante_J10000_sem_backtracking": true
+      },
+      "nucleos_notaveis_J10000": [
+        {
+          "d_cut": 80,
+          "vertices_no_nucleo": 1215,
+          "fracao_V4_pct": 0.0867,
+          "livres_deterministicos_passo_10000": -808704
+        },
+        {
+          "d_cut": 90,
+          "vertices_no_nucleo": 28975,
+          "fracao_V4_pct": 2.0675,
+          "livres_deterministicos_passo_10000": -880934
+        },
+        {
+          "d_cut": 95,
+          "vertices_no_nucleo": 135703,
+          "fracao_V4_pct": 9.6831,
+          "livres_deterministicos_passo_10000": -824201
+        },
+        {
+          "d_cut": 100,
+          "vertices_no_nucleo": 161700,
+          "fracao_V4_pct": 11.5381,
+          "livres_deterministicos_passo_10000": -848199
+        },
+        {
+          "d_cut": 105,
+          "vertices_no_nucleo": 546818,
+          "fracao_V4_pct": 39.0182,
+          "livres_deterministicos_passo_10000": -513076
+        },
+        {
+          "d_cut": 110,
+          "vertices_no_nucleo": 590573,
+          "fracao_V4_pct": 42.1403,
+          "livres_deterministicos_passo_10000": -519316
+        },
+        {
+          "d_cut": 115,
+          "vertices_no_nucleo": 956105,
+          "fracao_V4_pct": 68.2228,
+          "livres_deterministicos_passo_10000": -203779
+        },
+        {
+          "d_cut": 120,
+          "vertices_no_nucleo": 1121349,
+          "fracao_V4_pct": 80.0138,
+          "livres_deterministicos_passo_10000": -88530
+        },
+        {
+          "d_cut": 130,
+          "vertices_no_nucleo": 1365276,
+          "fracao_V4_pct": 97.4192,
+          "livres_deterministicos_passo_10000": 55407
+        },
+        {
+          "d_cut": 140,
+          "vertices_no_nucleo": 1400268,
+          "fracao_V4_pct": 99.9161,
+          "livres_deterministicos_passo_10000": -9591
+        },
+        {
+          "d_cut": 150,
+          "vertices_no_nucleo": 1401444,
+          "fracao_V4_pct": 100.0,
+          "livres_deterministicos_passo_10000": -108405
+        }
+      ]
+    },
+    "assinaturas_estruturais_distintas": {
+      "total_em_C25_15": 563,
+      "exato_em_V6_referencia": 520,
+      "exato_em_V4": 432,
+      "exato_no_nucleo_d_le_128": 432,
+      "vertices_no_nucleo_d_le_128": 1365276,
+      "reducao_vs_V6": 88,
+      "s_div_est_teto_absoluto_por_escala": {
+        "J500": 0.9184,
+        "J1000": 0.6592,
+        "J2000": 0.5296,
+        "J5000": 0.45184,
+        "J10000": 0.42592
+      }
+    },
+    "freq_marginal_dezenas_v4": {
+      "contagens_exatas_1_a_25": [
+        927750,
+        895539,
+        862544,
+        828764,
+        794198,
+        831248,
+        828596,
+        826724,
+        825634,
+        825328,
+        825808,
+        825799,
+        825796,
+        825799,
+        825808,
+        825328,
+        825634,
+        826724,
+        828596,
+        831248,
+        794198,
+        828764,
+        862544,
+        895539,
+        927750
+      ],
+      "prob_pct_1_a_25": [
+        66.1996,
+        63.9012,
+        61.5468,
+        59.1364,
+        56.67,
+        59.3137,
+        59.1244,
+        58.9909,
+        58.9131,
+        58.8913,
+        58.9255,
+        58.9249,
+        58.9247,
+        58.9249,
+        58.9255,
+        58.8913,
+        58.9131,
+        58.9909,
+        59.1244,
+        59.3137,
+        56.67,
+        59.1364,
+        61.5468,
+        63.9012,
+        66.1996
+      ],
+      "prob_min_pct": 56.67,
+      "prob_max_pct": 66.1996,
+      "amplitude_pp": 9.5296
+    }
+  },
+  "parte3_cobertura_exaustiva_t1_a_t4_e_vies_V4": {
+    "tempo_cobertura_t1_a_t4_s": 1.694,
+    "verificacao_direta_20_quadras_extremas_erros": 0,
+    "cobertura_total_em_V4": {
+      "t1_dezenas_cobertas": 25,
+      "t1_total": 25,
+      "t2_pares_cobertos": 300,
+      "t2_total": 300,
+      "t3_trincas_cobertas": 2300,
+      "t3_total": 2300,
+      "t4_quadras_cobertas": 12650,
+      "t4_total": 12650,
+      "todas_12650_quadras_alcancaveis_em_V4": true
+    },
+    "vies_intrinseco_pares_V4": {
+      "prob_par_uniforme_ideal_pct": 35.0,
+      "cv300_intrinseco_do_universo_V4_pct": 6.6449,
+      "cv300_intrinseco_referencia_V6_pct": 2.2766,
+      "razao_cv300_V4_sobre_V6": 2.9188,
+      "prob_par_min_pct": 28.9019,
+      "par_mais_raro": [
+        4,
+        5
+      ],
+      "contagem_par_mais_raro": 405044,
+      "prob_par_max_pct": 42.5844,
+      "par_mais_frequente": [
+        1,
+        25
+      ],
+      "contagem_par_mais_frequente": 596796,
+      "media_prob_par_por_distancia_pct": {
+        "1": 32.1585,
+        "2": 32.8045,
+        "3": 33.6608,
+        "4": 34.7584,
+        "5": 36.134,
+        "6": 34.8415,
+        "7": 34.9723,
+        "8": 35.0891,
+        "9": 35.1882,
+        "10": 35.265,
+        "11": 35.3136,
+        "12": 35.3965,
+        "13": 35.4929,
+        "14": 35.6065,
+        "15": 35.7428,
+        "16": 35.9134,
+        "17": 36.1181,
+        "18": 36.3695,
+        "19": 36.6883,
+        "20": 37.1123,
+        "21": 38.4875,
+        "22": 39.8579,
+        "23": 41.2236,
+        "24": 42.5844
+      },
+      "top_5_pares_mais_raros": [
+        {
+          "par": [
+            4,
+            5
+          ],
+          "contagem": 405044,
+          "prob_pct": 28.9019
+        },
+        {
+          "par": [
+            21,
+            22
+          ],
+          "contagem": 405044,
+          "prob_pct": 28.9019
+        },
+        {
+          "par": [
+            5,
+            6
+          ],
+          "contagem": 422036,
+          "prob_pct": 30.1144
+        },
+        {
+          "par": [
+            20,
+            21
+          ],
+          "contagem": 422036,
+          "prob_pct": 30.1144
+        },
+        {
+          "par": [
+            9,
+            10
+          ],
+          "contagem": 433455,
+          "prob_pct": 30.9292
+        }
+      ]
+    },
+    "extremos_trincas_V4": {
+      "prob_uniforme_ideal_pct": 19.7826,
+      "min_contagem": 172229,
+      "min_prob_pct": 12.2894,
+      "max_contagem": 352431,
+      "max_prob_pct": 25.1477,
+      "top_5_trincas_mais_raras": [
+        {
+          "trinca": [
+            3,
+            4,
+            5
+          ],
+          "contagem": 172229,
+          "prob_pct": 12.2894
+        },
+        {
+          "trinca": [
+            21,
+            22,
+            23
+          ],
+          "contagem": 172229,
+          "prob_pct": 12.2894
+        },
+        {
+          "trinca": [
+            4,
+            5,
+            6
+          ],
+          "contagem": 178712,
+          "prob_pct": 12.752
+        },
+        {
+          "trinca": [
+            20,
+            21,
+            22
+          ],
+          "contagem": 178712,
+          "prob_pct": 12.752
+        },
+        {
+          "trinca": [
+            5,
+            6,
+            7
+          ],
+          "contagem": 185237,
+          "prob_pct": 13.2176
+        }
+      ]
+    },
+    "extremos_quadras_V4": {
+      "prob_uniforme_ideal_pct": 10.7905,
+      "min_contagem": 48879,
+      "min_prob_pct": 3.48776,
+      "max_contagem": 204165,
+      "max_prob_pct": 14.568188,
+      "qtd_quadras_abaixo_1pct_V4": 0,
+      "qtd_quadras_abaixo_3pct_V4": 0,
+      "qtd_quadras_abaixo_5pct_V4": 20,
+      "top_10_quadras_mais_raras": [
+        {
+          "quadra": [
+            2,
+            3,
+            4,
+            5
+          ],
+          "contagem": 48879,
+          "prob_pct": 3.48776
+        },
+        {
+          "quadra": [
+            21,
+            22,
+            23,
+            24
+          ],
+          "contagem": 48879,
+          "prob_pct": 3.48776
+        },
+        {
+          "quadra": [
+            3,
+            4,
+            5,
+            6
+          ],
+          "contagem": 50531,
+          "prob_pct": 3.605638
+        },
+        {
+          "quadra": [
+            20,
+            21,
+            22,
+            23
+          ],
+          "contagem": 50531,
+          "prob_pct": 3.605638
+        },
+        {
+          "quadra": [
+            4,
+            5,
+            6,
+            7
+          ],
+          "contagem": 52190,
+          "prob_pct": 3.724016
+        },
+        {
+          "quadra": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "contagem": 52190,
+          "prob_pct": 3.724016
+        },
+        {
+          "quadra": [
+            5,
+            6,
+            7,
+            8
+          ],
+          "contagem": 53856,
+          "prob_pct": 3.842893
+        },
+        {
+          "quadra": [
+            18,
+            19,
+            20,
+            21
+          ],
+          "contagem": 53856,
+          "prob_pct": 3.842893
+        },
+        {
+          "quadra": [
+            7,
+            8,
+            9,
+            10
+          ],
+          "contagem": 54287,
+          "prob_pct": 3.873647
+        },
+        {
+          "quadra": [
+            16,
+            17,
+            18,
+            19
+          ],
+          "contagem": 54287,
+          "prob_pct": 3.873647
+        }
+      ],
+      "top_5_quadras_mais_frequentes": [
+        {
+          "quadra": [
+            1,
+            2,
+            20,
+            25
+          ],
+          "contagem": 199467,
+          "prob_pct": 14.232963
+        },
+        {
+          "quadra": [
+            1,
+            6,
+            24,
+            25
+          ],
+          "contagem": 199467,
+          "prob_pct": 14.232963
+        },
+        {
+          "quadra": [
+            1,
+            2,
+            24,
+            25
+          ],
+          "contagem": 201666,
+          "prob_pct": 14.389872
+        },
+        {
+          "quadra": [
+            1,
+            2,
+            6,
+            25
+          ],
+          "contagem": 204165,
+          "prob_pct": 14.568188
+        },
+        {
+          "quadra": [
+            1,
+            20,
+            24,
+            25
+          ],
+          "contagem": 204165,
+          "prob_pct": 14.568188
+        }
+      ],
+      "estresse_por_escala": {
+        "J500": {
+          "J": 500,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 17.439,
+          "multiplicidade_esperada_C25_15_unif": 53.953,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 3e-08
+        },
+        "J1000": {
+          "J": 1000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 34.878,
+          "multiplicidade_esperada_C25_15_unif": 107.905,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        },
+        "J2000": {
+          "J": 2000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 69.755,
+          "multiplicidade_esperada_C25_15_unif": 215.81,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        },
+        "J5000": {
+          "J": 5000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 174.388,
+          "multiplicidade_esperada_C25_15_unif": 539.526,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        },
+        "J10000": {
+          "J": 10000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 348.776,
+          "multiplicidade_esperada_C25_15_unif": 1079.051,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        }
+      }
+    }
+  },
+  "parte4_intersecoes_exatas_V4_x_V4": {
+    "tempo_dp_v4_x_v4_s": 0.075,
+    "verificacoes_fubini_e_grafo_ok": true,
+    "contagens_exatas_V4_x_V4": {
+      "5": 2039806716,
+      "6": 32103973572,
+      "7": 177339805122,
+      "8": 458399748420,
+      "9": 617524873740,
+      "10": 452765549016,
+      "11": 181424174736,
+      "12": 38379504000,
+      "13": 3910412250,
+      "14": 156036120,
+      "15": 1401444
+    },
+    "comparacao_benchmarks_J10000": {
+      "V4_uniforme_distintos": {
+        "descricao": "Pares distintos uniformes em V_4",
+        "total_pares_ordenados": 1964043883692,
+        "media_I": 9.01508303,
+        "var_I": 1.56780107,
+        "E_gamma_por_par": 0.00014895377210178348,
+        "cov_p2_projetada_J10000": 7446.9438,
+        "pct_pares_ge_13": 0.207045,
+        "pct_pares_c13": 0.1991,
+        "pct_pares_c14": 0.007945,
+        "s_div_J10000_com_excesso_medio": 0.987441165303813,
+        "s_div_J10000_termo_pico_sob_M04": 0.988747958822047,
+        "dist_pct_por_c": {
+          "5": 0.103857,
+          "6": 1.634585,
+          "7": 9.02932,
+          "8": 23.339588,
+          "9": 31.441501,
+          "10": 23.052721,
+          "11": 9.237277,
+          "12": 1.954106,
+          "13": 0.1991,
+          "14": 0.007945,
+          "15": 0.0
+        }
+      },
+      "V4_uniforme_condicionado_c_le_13": {
+        "descricao": "Pares em V_4 condicionados a c <= 13 (pares_14=0)",
+        "total_pares_ordenados": 1963887847572,
+        "media_I": 9.01468697,
+        "var_I": 1.56595113,
+        "E_gamma_por_par": 0.00014450900279217266,
+        "cov_p2_projetada_J10000": 7224.7276,
+        "pct_pares_ge_13": 0.199116,
+        "pct_pares_c13": 0.199116,
+        "pct_pares_c14": 0.0,
+        "s_div_J10000_com_excesso_medio": 0.9875008622432954,
+        "s_div_J10000_termo_pico_sob_M04": 0.9887746536512556,
+        "dist_pct_por_c": {
+          "5": 0.103866,
+          "6": 1.634715,
+          "7": 9.030037,
+          "8": 23.341442,
+          "9": 31.443999,
+          "10": 23.054552,
+          "11": 9.238011,
+          "12": 1.954261,
+          "13": 0.199116,
+          "14": 0.0,
+          "15": 0.0
+        }
+      },
+      "H_25_15_15_benchmark_V1": {
+        "descricao": "Hipergeometrica H(25,15,15) sobre C(25,15)",
+        "total_pares_ordenados": 3268760,
+        "media_I": 9.0,
+        "var_I": 1.5,
+        "E_gamma_por_par": 0.0,
+        "cov_p2_projetada_J10000": 0.0,
+        "pct_pares_ge_13": 0.14917,
+        "pct_pares_c13": 0.14455,
+        "pct_pares_c14": 0.004589,
+        "s_div_J10000_com_excesso_medio": 0.9894318082369347,
+        "s_div_J10000_termo_pico_sob_M04": 0.9894818082369347,
+        "dist_pct_por_c": {
+          "5": 0.09187,
+          "6": 1.531162,
+          "7": 8.858864,
+          "8": 23.623637,
+          "9": 32.154395,
+          "10": 23.151164,
+          "11": 8.76938,
+          "12": 1.670358,
+          "13": 0.14455,
+          "14": 0.004589,
+          "15": 3.1e-05
+        }
+      },
+      "H_25_15_15_condicionado_c_le_13": {
+        "descricao": "H(25,15,15) condicionada a c <= 13",
+        "total_pares_ordenados": 3268609,
+        "media_I": 8.99976871,
+        "var_I": 1.49891095,
+        "E_gamma_por_par": -2.6030563152941764e-06,
+        "cov_p2_projetada_J10000": -130.1398,
+        "pct_pares_ge_13": 0.144557,
+        "pct_pares_c13": 0.144557,
+        "pct_pares_c14": 0.0,
+        "s_div_J10000_com_excesso_medio": 0.9894666826650879,
+        "s_div_J10000_termo_pico_sob_M04": 0.9894974103385415,
+        "dist_pct_por_c": {
+          "5": 0.091874,
+          "6": 1.531232,
+          "7": 8.859273,
+          "8": 23.624728,
+          "9": 32.15588,
+          "10": 23.152234,
+          "11": 8.769786,
+          "12": 1.670435,
+          "13": 0.144557,
+          "14": 0.0,
+          "15": 0.0
+        }
+      }
+    }
+  },
+  "parte5_viabilidade_conjunta_politopo_momentos": {
+    "conv_V4_completo": {
+      "tempo_s": 18.102,
+      "dominio": "V_4_completo",
+      "classe_gs_alvo": null,
+      "iteracoes_fw": 4501,
+      "tamanho_suporte_primal": 1942,
+      "soma_pesos_quadrado_diagonal": 0.00598233,
+      "tamanho_suporte_efetivo_1_sobre_sum_w2": 167.16,
+      "sha256_certificado_primal": "f3557810652f35cfea73e84a76f308361f762776cf3ef6ffbcd3adcf6c28e2b5",
+      "max_erro_marginal_p_d_abs": 9.508100052846302e-07,
+      "ss_obs_equivalente_continuo_J10000": 0.00074403,
+      "max_erro_par_p_ab_abs": 7.310235851537561e-05,
+      "cv300_certificado_pct": 0.00434494,
+      "p_d_min_max_pct": [
+        59.999905,
+        60.000088
+      ],
+      "p_ab_min_max_pct": [
+        34.99269,
+        35.005386
+      ],
+      "atinge_M04_e_M06_0_50pct_no_politopo": true,
+      "atinge_M04_e_E01_0_10pct_no_politopo": true,
+      "diagnostico_momentos_mu_x_mu": {
+        "nota_epistemologica": "Em suporte finito K < J, a massa diagonal sum(w_i^2) e maior que 1/J; portanto E_gamma_fora_diagonal < 0 NAO constitui prova de M07 em J=10.000.",
+        "E_I_com_diagonal": 9.0,
+        "Var_I_com_diagonal": 1.50000014,
+        "E_gamma_com_diagonal": 0.00018258318722485842,
+        "E_gamma_fora_diagonal": -0.0003861133803200038,
+        "pct_pares_14_fora_diagonal": 0.037118,
+        "pct_pares_ge_13_fora_diagonal": 0.279298
+      }
+    },
+    "conv_maior_classe_GS_em_V4": {
+      "tempo_s": 13.966,
+      "dominio": "classe_GS_r17_em_V4",
+      "classe_gs_alvo": 17,
+      "iteracoes_fw": 5000,
+      "tamanho_suporte_primal": 1048,
+      "soma_pesos_quadrado_diagonal": 0.00490651,
+      "tamanho_suporte_efetivo_1_sobre_sum_w2": 203.81,
+      "sha256_certificado_primal": "57e9b13c1f3b5baa2ea0ca2cf4f4aad168a4dd57e3f69cc85c6bedbe15eca055",
+      "max_erro_marginal_p_d_abs": 4.592056716767878e-06,
+      "ss_obs_equivalente_continuo_J10000": 0.0118984,
+      "max_erro_par_p_ab_abs": 0.0002421602198174888,
+      "cv300_certificado_pct": 0.0169938,
+      "p_d_min_max_pct": [
+        59.999541,
+        60.000414
+      ],
+      "p_ab_min_max_pct": [
+        34.975784,
+        35.018534
+      ],
+      "atinge_M04_e_M06_0_50pct_no_politopo": true,
+      "atinge_M04_e_E01_0_10pct_no_politopo": true,
+      "diagnostico_momentos_mu_x_mu": {
+        "nota_epistemologica": "Em suporte finito K < J, a massa diagonal sum(w_i^2) e maior que 1/J; portanto E_gamma_fora_diagonal < 0 NAO constitui prova de M07 em J=10.000.",
+        "E_I_com_diagonal": 9.0,
+        "Var_I_com_diagonal": 1.50000212,
+        "E_gamma_com_diagonal": 0.00014785971983735533,
+        "E_gamma_fora_diagonal": -0.0003182328685018244,
+        "pct_pares_14_fora_diagonal": 0.0,
+        "pct_pares_ge_13_fora_diagonal": 0.246957
+      }
+    }
+  },
+  "parte6_analise_multiescala_B2B_e_envelope_F_MODO4": {
+    "escalas_B2B_J500_a_J10000": {
+      "J500": {
+        "J": 500,
+        "u_d_alvo_exato": 300,
+        "u_ab_alvo_exato": 175,
+        "i_min_float": 8.987975951903808,
+        "var_bibd_float": 1.4307171457142742,
+        "cv300_breakeven_var_1_50_pct": 3.067146,
+        "cv300_breakeven_hahn_grau2_pct": 4.525873,
+        "s_prob_cov0_exato": 0.9861379453135521,
+        "s_prob_teto_fisico_var_ge_0": 0.988114173660874,
+        "var_ind_N_prem": 47.338293,
+        "cov_p2_piso_fisico_var_ge_0": -23.669146,
+        "s_div_H_exato": 0.9893740833501593,
+        "s_div_est_teto_V4": 0.9184,
+        "s_div_est_com_300_assinaturas": 0.76,
+        "F_MODO4_fronteira_cov0_sdivH_300sigs": 0.982409,
+        "F_MODO4_teto_pratico_V4": 0.990863,
+        "F_MODO4_teto_absoluto_teorico_V4_Sdiv1": 0.992949,
+        "grafo14_resumo": {
+          "J": 500,
+          "cota_ingenua_Delta150_livres_passo_J": 1326095,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1326095,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 94.6235,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 96.1132,
+          "razao_max_classe_graham_sloane_sobre_J": 112.148
+        },
+        "quadra_rara_resumo": {
+          "J": 500,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 17.439,
+          "multiplicidade_esperada_C25_15_unif": 53.953,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 3e-08
+        }
+      },
+      "J1000": {
+        "J": 1000,
+        "u_d_alvo_exato": 600,
+        "u_ab_alvo_exato": 350,
+        "i_min_float": 8.993993993993994,
+        "var_bibd_float": 1.4654293933573213,
+        "cv300_breakeven_var_1_50_pct": 2.167667,
+        "cv300_breakeven_hahn_grau2_pct": 3.200276,
+        "s_prob_cov0_exato": 0.9864514879020748,
+        "s_prob_teto_fisico_var_ge_0": 0.9874389268289038,
+        "var_ind_N_prem": 94.676585,
+        "cov_p2_piso_fisico_var_ge_0": -47.338293,
+        "s_div_H_exato": 0.9894310171919168,
+        "s_div_est_teto_V4": 0.6592,
+        "s_div_est_com_300_assinaturas": 0.58,
+        "F_MODO4_fronteira_cov0_sdivH_300sigs": 0.973499,
+        "F_MODO4_teto_pratico_V4": 0.977746,
+        "F_MODO4_teto_absoluto_teorico_V4_Sdiv1": 0.97982,
+        "grafo14_resumo": {
+          "J": 1000,
+          "cota_ingenua_Delta150_livres_passo_J": 1250595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1250595,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 89.2362,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 92.3701,
+          "razao_max_classe_graham_sloane_sobre_J": 56.074
+        },
+        "quadra_rara_resumo": {
+          "J": 1000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 34.878,
+          "multiplicidade_esperada_C25_15_unif": 107.905,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        }
+      },
+      "J2000": {
+        "J": 2000,
+        "u_d_alvo_exato": 1200,
+        "u_ab_alvo_exato": 700,
+        "i_min_float": 8.996998499249624,
+        "var_bibd_float": 1.4827323616785881,
+        "cv300_breakeven_var_1_50_pct": 1.532372,
+        "cv300_breakeven_hahn_grau2_pct": 2.262937,
+        "s_prob_cov0_exato": 0.9866080985522055,
+        "s_prob_teto_fisico_var_ge_0": 0.9871016493768939,
+        "var_ind_N_prem": 189.353171,
+        "cov_p2_piso_fisico_var_ge_0": -94.676585,
+        "s_div_H_exato": 0.9894592870020219,
+        "s_div_est_teto_V4": 0.5296,
+        "s_div_est_com_300_assinaturas": 0.49,
+        "F_MODO4_fronteira_cov0_sdivH_300sigs": 0.969044,
+        "F_MODO4_teto_pratico_V4": 0.971187,
+        "F_MODO4_teto_absoluto_teorico_V4_Sdiv1": 0.973255,
+        "grafo14_resumo": {
+          "J": 2000,
+          "cota_ingenua_Delta150_livres_passo_J": 1099595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 1108648,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 79.1075,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 85.3156,
+          "razao_max_classe_graham_sloane_sobre_J": 28.037
+        },
+        "quadra_rara_resumo": {
+          "J": 2000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 69.755,
+          "multiplicidade_esperada_C25_15_unif": 215.81,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        }
+      },
+      "J5000": {
+        "J": 5000,
+        "u_d_alvo_exato": 3000,
+        "u_ab_alvo_exato": 1750,
+        "i_min_float": 8.998799759951991,
+        "var_bibd_float": 1.4930971791477718,
+        "cv300_breakeven_var_1_50_pct": 0.969005,
+        "cv300_breakeven_hahn_grau2_pct": 1.431207,
+        "s_prob_cov0_exato": 0.9867020135993604,
+        "s_prob_teto_fisico_var_ge_0": 0.986899393478056,
+        "var_ind_N_prem": 473.382927,
+        "cov_p2_piso_fisico_var_ge_0": -236.691463,
+        "s_div_H_exato": 0.9894761858126374,
+        "s_div_est_teto_V4": 0.45184,
+        "s_div_est_com_300_assinaturas": 0.436,
+        "F_MODO4_fronteira_cov0_sdivH_300sigs": 0.966371,
+        "F_MODO4_teto_pratico_V4": 0.967252,
+        "F_MODO4_teto_absoluto_teorico_V4_Sdiv1": 0.969317,
+        "grafo14_resumo": {
+          "J": 5000,
+          "cota_ingenua_Delta150_livres_passo_J": 646595,
+          "cota_adversarial_exata_top_graus_livres_passo_J": 688648,
+          "cota_adversarial_positiva": true,
+          "fracao_adversarial_minima_pct": 49.1385,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 67.2232,
+          "razao_max_classe_graham_sloane_sobre_J": 11.2148
+        },
+        "quadra_rara_resumo": {
+          "J": 5000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 174.388,
+          "multiplicidade_esperada_C25_15_unif": 539.526,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        }
+      },
+      "J10000": {
+        "J": 10000,
+        "u_d_alvo_exato": 6000,
+        "u_ab_alvo_exato": 3500,
+        "i_min_float": 8.999399939994,
+        "var_bibd_float": 1.4965492948934858,
+        "cv300_breakeven_var_1_50_pct": 0.685155,
+        "cv300_breakeven_hahn_grau2_pct": 1.012016,
+        "s_prob_cov0_exato": 0.9867333100631844,
+        "s_prob_teto_fisico_var_ge_0": 0.9868319932625107,
+        "var_ind_N_prem": 946.765854,
+        "cov_p2_piso_fisico_var_ge_0": -473.382927,
+        "s_div_H_exato": 0.9894818082369347,
+        "s_div_est_teto_V4": 0.42592,
+        "s_div_est_com_300_assinaturas": 0.418,
+        "F_MODO4_fronteira_cov0_sdivH_300sigs": 0.96548,
+        "F_MODO4_teto_pratico_V4": 0.96594,
+        "F_MODO4_teto_absoluto_teorico_V4_Sdiv1": 0.968004,
+        "grafo14_resumo": {
+          "J": 10000,
+          "cota_ingenua_Delta150_livres_passo_J": -108405,
+          "cota_adversarial_exata_top_graus_livres_passo_J": -11352,
+          "cota_adversarial_positiva": false,
+          "fracao_adversarial_minima_pct": -0.81,
+          "sobrevivencia_heuristica_poisson_grau_medio_pct": 45.186,
+          "razao_max_classe_graham_sloane_sobre_J": 5.6074
+        },
+        "quadra_rara_resumo": {
+          "J": 10000,
+          "multiplicidade_esperada_quadra_mais_rara_V4_unif": 348.776,
+          "multiplicidade_esperada_C25_15_unif": 1079.051,
+          "razao_compressao_quadra_mais_rara": 0.323225,
+          "risco_poisson_descobrir_quadra_mais_rara_V4_unif": 0.0
+        }
+      }
+    },
+    "J10000_V4_envelope_F_MODO4": {
+      "a_max_V4": 432,
+      "base_F_sem_taxa_perfis_fronteira": 0.9645833,
+      "assinaturas_minimas_para_0_9650_na_fronteira": 139,
+      "folga_assinaturas_a_max_menos_minimo": 293,
+      "cenarios": {
+        "fronteira_M07_M09_250sigs": {
+          "cov_p2": 0.0,
+          "S_prob": 0.9867333,
+          "S_div": 0.9895,
+          "assinaturas": 250,
+          "S_div_est": 0.415,
+          "F_MODO4": 0.965333,
+          "atinge_M08_0_9650": true,
+          "margem_sobre_0_9650": 0.000333
+        },
+        "fronteira_M07_M09_286sigs": {
+          "cov_p2": 0.0,
+          "S_prob": 0.9867333,
+          "S_div": 0.9895,
+          "assinaturas": 286,
+          "S_div_est": 0.41716,
+          "F_MODO4": 0.965441,
+          "atinge_M08_0_9650": true,
+          "margem_sobre_0_9650": 0.000441
+        },
+        "conservador_V4_250sigs": {
+          "cov_p2": -200.0,
+          "S_prob": 0.986775,
+          "S_div": 0.98955,
+          "assinaturas": 250,
+          "S_div_est": 0.415,
+          "F_MODO4": 0.965354,
+          "atinge_M08_0_9650": true,
+          "margem_sobre_0_9650": 0.000354
+        },
+        "esperado_V4_300sigs": {
+          "cov_p2": -320.0,
+          "S_prob": 0.9868,
+          "S_div": 0.9896,
+          "assinaturas": 300,
+          "S_div_est": 0.418,
+          "F_MODO4": 0.96552,
+          "atinge_M08_0_9650": true,
+          "margem_sobre_0_9650": 0.00052
+        },
+        "teto_fisico_V4_a_max": {
+          "cov_p2": -473.382927,
+          "S_prob": 0.986832,
+          "S_div": 0.98962,
+          "assinaturas": 432,
+          "S_div_est": 0.42592,
+          "F_MODO4": 0.965928,
+          "atinge_M08_0_9650": true,
+          "margem_sobre_0_9650": 0.000928
+        }
+      }
+    }
+  },
+  "parte7_classificacao_rigorosa_criterios_J10000": {
+    "M01_unicidade_J10000": {
+      "status": "GARANTIDO",
+      "justificativa": "|V_4| = 1401444 = 140,14x J = 10.000; unicidade e garantida por estrutura de conjunto/hash durante geracao e verificacao final."
+    },
+    "M02_V4_max_seq_le_4": {
+      "status": "GARANTIDO",
+      "justificativa": "Predicado bit-a-bit O(1) exato (mask & (mask>>1) & (mask>>2) & (mask>>3) & (mask>>4)) == 0 aplicado em construcao e auditoria final, sem excecoes."
+    },
+    "M03_cobertura_t1_a_t4_100pct": {
+      "status": "DEMONSTRADO_VIAVEL",
+      "justificativa": "12.650/12.650 quadras ocorrem em V_4 (minimo exato = 48879 bilhetes = 3.4878% de V_4). Cobertura integral e combinatoriamente viavel, mas exige protecao ativa contra perda de quadras consecutivas raras (nao e automatica sob otimizacao agressiva)."
+    },
+    "M04_equilibrio_marginal_u_d_6000": {
+      "status": "DEMONSTRADO_VIAVEL",
+      "justificativa": "Certificado primal independente em conv(V_4) atinge p_d = 60% com erro max = 9.51e-07 e cv300 = 0.004345% simultaneamente. A realizacao inteira exata (u_d = 6.000 sem duplicatas em conjunto com M03..M09) permanece a comprovar em execucao real."
+    },
+    "M05_intersecao_max_le_13_pares14_zero": {
+      "status": "GARANTIDO",
+      "justificativa": "Existencia combinatoria e estrategia construtiva deterministica 100% garantidas: (a) cada uma das 25 classes de Graham-Sloane em V_4 tem tamanho entre 56034 e 56074 (>= 5,60x J = 10.000) com ZERO arestas de intersecao 14; (b) o nucleo espectral de grau limitado d <= 128 retem 1365276 vertices (97.4192% de V_4) e garante +75405 bilhetes livres no passo 10.000 sem backtracking."
+    },
+    "M06_uniformidade_300_pares_cv300_lt_0_50pct": {
+      "status": "DEMONSTRADO_VIAVEL",
+      "justificativa": "Apesar de V_4 uniforme elevar o cv300 intrinseco para 6.6449% (2,92x V_6), o certificado primal verificado em conv(V_4) atinge simultaneamente p_d = 60% (erro 9.51e-07) e cv300 = 0.004345% (< 0,50%). A atingibilidade inteira conjunta com M05+M07+M09 exige execucao empirica futura."
+    },
+    "M07_descorrelacao_cov_p2_lt_0": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "Sob V_4 uniforme, o vies de pares eleva Var(I) = 1,5678 > 1,50 e projeta cov_p2 = +7.446,9; removendo o vies de 1o e 2o momentos (demonstrado viavel em conv(V_4)) e impondo pares_14 = 0, Hahn grau 2 prediz cov_p2 negativa, mas Krein-Markov prova que M04+M05+M06 nao constituem condicao suficiente. Exige comprovacao empirica em carteira real V_4."
+    },
+    "M08_funcao_objetivo_F_MODO4_ge_0_9650": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "Em V_4 existem exatamente |A_max(V_4)| = 432 assinaturas estruturais distintas (teto S_div_est = 0.425920; teto pratico F_MODO4 = 0.965928). Na fronteira M07/M09 bastam >= 139 assinaturas distintas (folga de 293 abaixo do teto). Nao esta bloqueado pelo teto, mas depende de atingir M03..M09 simultaneamente em execucao real."
+    },
+    "M09_diversificacao_S_div_ge_0_9895_e_cauda13": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "Assim como na V1 (ressalva epistemologica formal), S_div >= 0,9895 e pct_pares_ge_13 < 0,14917% dependem da compressao da cauda c = 13 apos balanceamento conjunto em V_4. Sob V_4 uniforme condicionado a c <= 13 o vies de pares ainda produz pct_c13 = 0,1991% e S_div = 0,9875; o ganho apos balancear M04+M06+M05 permanece hipotese empirica a comprovar."
+    },
+    "M10_tripla_validacao_1e_12": {
+      "status": "GARANTIDO",
+      "justificativa": "A etapa2_funcao_objetivo.py congelada nao depende de max_seq na funcao F_MODO4; o motor incremental O(1) apenas substitui o predicado de elegibilidade para max_seq <= 4."
+    },
+    "M11_determinismo_e_zero_assert": {
+      "status": "GARANTIDO",
+      "justificativa": "Determinismo bit-a-bit, zero ast.Assert e telemetria Win32 GetProcessMemoryInfo sao propriedades de engenharia independentes da troca de V_6 para V_4."
+    },
+    "E01_cv300_lt_0_10pct": {
+      "status": "DEMONSTRADO_VIAVEL",
+      "justificativa": "Certificado primal em conv(V_4) atingiu cv300 = 0.004345%. A realizacao inteira em J=10.000 sem degradar M03/M08 depende de ensaio real."
+    },
+    "E02_pct_pares_ge_13_le_0_135pct": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "Depende da compressao empirica da cauda c = 13 sob o espaco reduzido V_4."
+    },
+    "E03_cov_p2_le_menos_320": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "Depende da descorrelacao empirica efetivamente obtida apos balanceamento conjunto em V_4."
+    },
+    "E04_assinaturas_ge_300": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "|A_max(V_4)| = 432 assinaturas distintas em V_4 (acima de 300; teto nao bloqueia, mas exige confirmacao empirica)."
+    },
+    "CONJUNTO_SIMULTANEO_M04_M06_M07_M09_J10000": {
+      "status": "INCONCLUSIVO",
+      "justificativa": "M04+M06 sao demonstrados conjuntamente viaveis no politopo continuo conv(V_4) (e M05 e garantido por Graham-Sloane e pelo nucleo d <= 128), mas a realizacao inteira simultanea de M04+M05+M06+M07+M08+M09 em uma carteira de 10.000 jogos distintos NAO e dedutivel por teorema (Krein-Markov) e exige comprovacao empirica em piloto controlado sob V_4."
+    }
+  },
+  "sha256_resultados_matematicos_canonico": "f6e0ad5393759a6dc5c72b131d43c3f135fa0c5657ba735b17253221f82e8d32"
+}

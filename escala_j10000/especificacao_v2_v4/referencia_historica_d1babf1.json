@@ -1,0 +1,1003 @@
+{
+  "etapa": "EXTRACAO_SOMENTE_LEITURA_REFERENCIA_HISTORICA_D1BABF1",
+  "executado_em_utc": "2026-12-07T16:27:13.395365+00:00",
+  "tempo_total_s": 5.054,
+  "governanca": {
+    "somente_leitura_no_repositorio": true,
+    "alteracoes_no_repositorio": false,
+    "selagem_v2_executada": false,
+    "codigo_motor_v4_criado": false,
+    "carteira_gerada": false,
+    "api_alterada": false
+  },
+  "auditoria_ast": {
+    "arquivo": "extrair_referencia_historica_d1babf1.py",
+    "total_instrucoes_assert": 0,
+    "zero_assert_ok": true,
+    "modo_otimizado_python_O": true
+  },
+  "juiz_oficial_utilizado": {
+    "arquivo": "C:\\Users\\Luis Brun\\Desktop\\GitHub\\B2B LOTERIAS\\lotofacil_modo4\\etapa2_funcao_objetivo.py",
+    "versao": "2.1.0-etapa2-ressalvas",
+    "sha256": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
+    "leitor_catalogo_sha256": "cab0a7ed70896e6e31cd08c4cffcc06134fd4869c302aef3a1f618c14713975f"
+  },
+  "catalogos_historicos_d1babf1": {
+    "J1000": {
+      "tempo_auditoria_s": 0.231,
+      "identificacao_e_custodia": {
+        "identificador": "LOTOFACIL_MODO4_J1000_CANONICA",
+        "caminho_origem": "C:\\Users\\Luis Brun\\Desktop\\GitHub\\B2B LOTERIAS\\catalogo_lotofacil_10000\\lotofacil_carteira_1000.json",
+        "sha256_arquivo_fisico": "9a835a98a2f5a56d806b07683b12dd1ed393d54d6d0ba291ed2084443b2ee595",
+        "sha256_arquivo_fisico_confere_leitor": true,
+        "sha256_jogos_canonicos": "891c598a23399d0efad1d8f84e44e89559603f1f15a5481206e9be417b86d153",
+        "sha256_jogos_canonicos_confere_leitor": true,
+        "sha256_documento_catalogo": "7acb12e1fe5d7767bff798f629e23d1dc61e3c877999b0d764391cfef3bbfd99",
+        "sha256_documento_catalogo_confere_leitor": true,
+        "algoritmo_utilizado": "algoritmo_guloso",
+        "semente": 2027
+      },
+      "categoria_1_inteiros_exatos": {
+        "J": 1000,
+        "jogos_unicos": 1000,
+        "duplicatas": 0,
+        "max_seq": 15,
+        "jogos_seq_ge_5": 572,
+        "jogos_seq_ge_7": 192,
+        "distribuicao_max_seq": {
+          "2": 3,
+          "3": 145,
+          "4": 280,
+          "5": 239,
+          "6": 141,
+          "7": 94,
+          "8": 37,
+          "9": 23,
+          "10": 9,
+          "11": 11,
+          "12": 8,
+          "13": 5,
+          "14": 3,
+          "15": 2
+        },
+        "cobertura_t1": 25,
+        "cobertura_t2": 300,
+        "cobertura_t3": 2300,
+        "cobertura_t4": 12650,
+        "pares_avaliados": 499500,
+        "k_max": 14,
+        "histograma_intersecoes": {
+          "5": 690,
+          "6": 8427,
+          "7": 44452,
+          "8": 117036,
+          "9": 161130,
+          "10": 115172,
+          "11": 42889,
+          "12": 8821,
+          "13": 840,
+          "14": 43
+        },
+        "pares_eq_13": 840,
+        "pares_eq_14": 43,
+        "pares_eq_15": 0,
+        "pares_ge_13": 883,
+        "u_d_min": 599,
+        "u_d_max": 601,
+        "u_d_amplitude": 2,
+        "u_ab_min": 326,
+        "u_ab_max": 375,
+        "soma_u_d_sq": 9000014,
+        "soma_u_ab_sq": 36780478,
+        "assinaturas_distintas": 380,
+        "linhas_5x5": [
+          3000,
+          3000,
+          3000,
+          3000,
+          3000
+        ],
+        "colunas_5x5": [
+          3000,
+          3000,
+          3001,
+          3000,
+          2999
+        ]
+      },
+      "categoria_2_racionais_exatos": {
+        "SS_obs": {
+          "numerador": 14,
+          "denominador": 1,
+          "fracao_str": "14/1",
+          "float64": 14.0,
+          "float64_hex": "0x1.c000000000000p+3"
+        },
+        "media_I": {
+          "numerador": 4492507,
+          "denominador": 499500,
+          "fracao_str": "4492507/499500",
+          "float64": 8.994008008008008,
+          "float64_hex": "0x1.1fcee9e1cb687p+3"
+        },
+        "Var_I": {
+          "numerador": 380789362451,
+          "denominador": 249500250000,
+          "fracao_str": "380789362451/249500250000",
+          "float64": 1.526208340276212,
+          "float64_hex": "0x1.86b596fc5e67cp+0"
+        },
+        "media_u_ab": {
+          "numerador": 350,
+          "denominador": 1,
+          "fracao_str": "350/1",
+          "float64": 350.0,
+          "float64_hex": "0x1.5e00000000000p+8"
+        },
+        "var_u_ab": {
+          "numerador": 15239,
+          "denominador": 150,
+          "fracao_str": "15239/150",
+          "float64": 101.59333333333333,
+          "float64_hex": "0x1.965f92c5f92c6p+6"
+        },
+        "cv300_quadrado": {
+          "numerador": 311,
+          "denominador": 375000,
+          "fracao_str": "311/375000",
+          "float64": 0.0008293333333333333,
+          "float64_hex": "0x1.b2cf3c5a6af73p-11"
+        },
+        "pct_pares_ge_13": {
+          "numerador": 883,
+          "denominador": 4995,
+          "fracao_str": "883/4995",
+          "float64": 0.17677677677677678,
+          "float64_hex": "0x1.6a09f15796a0ap-3"
+        },
+        "cov_p2": {
+          "numerador": -7143679801,
+          "denominador": 1214180902,
+          "fracao_str": "-7143679801/1214180902",
+          "float64": -5.883538267842068,
+          "float64_hex": "-0x1.788be417495aep+2"
+        },
+        "Var_ind": {
+          "numerador": 10450409255,
+          "denominador": 110380082,
+          "fracao_str": "10450409255/110380082",
+          "float64": 94.676585355318,
+          "float64_hex": "0x1.7ab4d2ca982c6p+6"
+        },
+        "Var_dep": {
+          "numerador": 100667142203,
+          "denominador": 1214180902,
+          "fracao_str": "100667142203/1214180902",
+          "float64": 82.90950881963387,
+          "float64_hex": "0x1.4ba35647af011p+6"
+        },
+        "S_prob_exato": {
+          "numerador": 15460201193,
+          "denominador": 15670591200,
+          "fracao_str": "15460201193/15670591200",
+          "float64": 0.9865742138050286,
+          "float64_hex": "0x1.f920415ebd306p-1"
+        },
+        "S_div_exato": {
+          "numerador": 988369611139,
+          "denominador": 999000000000,
+          "fracao_str": "988369611139/999000000000",
+          "float64": 0.9893589701091091,
+          "float64_hex": "0x1.fa8d42493ee83p-1"
+        },
+        "S_div_est_exato": {
+          "numerador": 37679,
+          "denominador": 60000,
+          "fracao_str": "37679/60000",
+          "float64": 0.6279833333333333,
+          "float64_hex": "0x1.4187080e33104p-1"
+        }
+      },
+      "categoria_3_float64_e_raiz_quadrada": {
+        "std_300": {
+          "float64": 10.079351831012415,
+          "float64_hex": "0x1.428a0cd9e26efp+3"
+        },
+        "cv300_pct_via_sqrt_cv_sq": {
+          "float64": 2.87981480886069,
+          "float64_hex": "0x1.709dc58b4bec8p+1"
+        },
+        "cv300_pct_via_std_sobre_media": {
+          "float64": 2.87981480886069,
+          "float64_hex": "0x1.709dc58b4bec8p+1"
+        },
+        "diferenca_ulp_cv300_abs": 0.0,
+        "etapa2_congelada": {
+          "F_MODO4": {
+            "float64": 0.9759142808064123,
+            "float64_hex": "0x1.f3ab095f869b0p-1"
+          },
+          "S_cov": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_prob": {
+            "float64": 0.9865742138050286,
+            "float64_hex": "0x1.f920415ebd306p-1"
+          },
+          "S_div": {
+            "float64": 0.9893589701091091,
+            "float64_hex": "0x1.fa8d42493ee83p-1"
+          },
+          "S_dist": {
+            "float64": 0.9999976666666667,
+            "float64_hex": "0x1.ffffb1b4d1bcbp-1"
+          },
+          "S_cb": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_div_est": {
+            "float64": 0.6279833333333333,
+            "float64_hex": "0x1.4187080e33104p-1"
+          }
+        },
+        "divergencias_independente_vs_etapa2": {
+          "S_prob": 0.0,
+          "S_div": 0.0,
+          "S_div_est": 0.0,
+          "cov_p2": 0.0,
+          "Var_dep": 0.0
+        }
+      },
+      "comparacao_cabecalho_original_vs_recalculo": {
+        "funcao_objetivo_F": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.975914280806,
+          "valor_recalculado": 0.9759142808064123,
+          "divergencia_recalc_menos_cab": 4.1233683134578314e-13,
+          "divergencia_abs": 4.1233683134578314e-13
+        },
+        "S_cov": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_prob": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9865742138050286,
+          "valor_recalculado": 0.9865742138050286,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9893589701091091,
+          "valor_recalculado": 0.9893589701091091,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_dist": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9999976666666667,
+          "valor_recalculado": 0.9999976666666667,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_cb": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div_est": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.6279833333333333,
+          "valor_recalculado": 0.6279833333333333,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "ss_observado": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 14.0,
+          "valor_recalculado": 14.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "p2_covariancia_esperada_Var_dep": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 82.90950881963387,
+          "valor_recalculado": 82.90950881963387,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "soma_covariancias_p2": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": -5.883538267842068,
+          "divergencia_abs": null
+        },
+        "maior_sequencia_consecutiva": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 15.0,
+          "divergencia_abs": null
+        },
+        "pares_eq_14": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 43.0,
+          "divergencia_abs": null
+        },
+        "pct_pares_ge_13": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 0.17677677677677678,
+          "divergencia_abs": null
+        },
+        "pares_300_cv_pct": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 2.87981480886069,
+          "divergencia_abs": null
+        },
+        "assinaturas_distintas": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 380.0,
+          "divergencia_abs": null
+        }
+      }
+    },
+    "J2000": {
+      "tempo_auditoria_s": 0.756,
+      "identificacao_e_custodia": {
+        "identificador": "LOTOFACIL_MODO4_J2000_CANONICA",
+        "caminho_origem": "C:\\Users\\Luis Brun\\Desktop\\GitHub\\B2B LOTERIAS\\catalogo_lotofacil_10000\\lotofacil_carteira_2000.json",
+        "sha256_arquivo_fisico": "42946f9e8915e55d22fb7c83e7b78ebac5e8241e84dadb610403292051ebdfb1",
+        "sha256_arquivo_fisico_confere_leitor": true,
+        "sha256_jogos_canonicos": "baf528336b7d935d91262705560c9d7410c8c76987f8a0eddbde82bf5aa93048",
+        "sha256_jogos_canonicos_confere_leitor": true,
+        "sha256_documento_catalogo": "25bcad7073ba690c00692317c22f91616f752f2046b2c0825987372cc1716b4b",
+        "sha256_documento_catalogo_confere_leitor": true,
+        "algoritmo_utilizado": "algoritmo_guloso",
+        "semente": 2027
+      },
+      "categoria_1_inteiros_exatos": {
+        "J": 2000,
+        "jogos_unicos": 2000,
+        "duplicatas": 0,
+        "max_seq": 6,
+        "jogos_seq_ge_5": 1057,
+        "jogos_seq_ge_7": 0,
+        "distribuicao_max_seq": {
+          "2": 6,
+          "3": 301,
+          "4": 636,
+          "5": 637,
+          "6": 420
+        },
+        "cobertura_t1": 25,
+        "cobertura_t2": 300,
+        "cobertura_t3": 2300,
+        "cobertura_t4": 12650,
+        "pares_avaliados": 1999000,
+        "k_max": 14,
+        "histograma_intersecoes": {
+          "5": 2129,
+          "6": 31847,
+          "7": 178106,
+          "8": 470913,
+          "9": 642275,
+          "10": 462496,
+          "11": 174344,
+          "12": 33664,
+          "13": 3109,
+          "14": 117
+        },
+        "pares_eq_13": 3109,
+        "pares_eq_14": 117,
+        "pares_eq_15": 0,
+        "pares_ge_13": 3226,
+        "u_d_min": 1198,
+        "u_d_max": 1202,
+        "u_d_amplitude": 4,
+        "u_ab_min": 667,
+        "u_ab_max": 727,
+        "soma_u_d_sq": 36000030,
+        "soma_u_ab_sq": 147055796,
+        "assinaturas_distintas": 379,
+        "linhas_5x5": [
+          6000,
+          6000,
+          6000,
+          6000,
+          6000
+        ],
+        "colunas_5x5": [
+          6000,
+          5999,
+          6000,
+          6001,
+          6000
+        ]
+      },
+      "categoria_2_racionais_exatos": {
+        "SS_obs": {
+          "numerador": 30,
+          "denominador": 1,
+          "fracao_str": "30/1",
+          "float64": 30.0,
+          "float64_hex": "0x1.e000000000000p+4"
+        },
+        "media_I": {
+          "numerador": 3597003,
+          "denominador": 399800,
+          "fracao_str": "3597003/399800",
+          "float64": 8.9970060030015,
+          "float64_hex": "0x1.1fe7792219d3fp+3"
+        },
+        "Var_I": {
+          "numerador": 241441065551,
+          "denominador": 159840040000,
+          "fracao_str": "241441065551/159840040000",
+          "float64": 1.5105167988634136,
+          "float64_hex": "0x1.82b13a9b2d4e0p+0"
+        },
+        "media_u_ab": {
+          "numerador": 700,
+          "denominador": 1,
+          "fracao_str": "700/1",
+          "float64": 700.0,
+          "float64_hex": "0x1.5e00000000000p+9"
+        },
+        "var_u_ab": {
+          "numerador": 13949,
+          "denominador": 75,
+          "fracao_str": "13949/75",
+          "float64": 185.98666666666668,
+          "float64_hex": "0x1.73f92c5f92c60p+7"
+        },
+        "cv300_quadrado": {
+          "numerador": 13949,
+          "denominador": 36750000,
+          "fracao_str": "13949/36750000",
+          "float64": 0.0003795646258503401,
+          "float64_hex": "0x1.8e009a79d69d1p-12"
+        },
+        "pct_pares_ge_13": {
+          "numerador": 1613,
+          "denominador": 9995,
+          "fracao_str": "1613/9995",
+          "float64": 0.16138069034517258,
+          "float64_hex": "0x1.4a81f599e8485p-3"
+        },
+        "cov_p2": {
+          "numerador": -80799970367,
+          "denominador": 4856723608,
+          "fracao_str": "-80799970367/4856723608",
+          "float64": -16.636724032206857,
+          "float64_hex": "-0x1.0a300589ee7dcp+4"
+        },
+        "Var_ind": {
+          "numerador": 10450409255,
+          "denominador": 55190041,
+          "fracao_str": "10450409255/55190041",
+          "float64": 189.353170710636,
+          "float64_hex": "0x1.7ab4d2ca982c6p+7"
+        },
+        "Var_dep": {
+          "numerador": 379018036853,
+          "denominador": 2428361804,
+          "fracao_str": "379018036853/2428361804",
+          "float64": 156.07972264622228,
+          "float64_hex": "0x1.3828d1681c8cfp+7"
+        },
+        "S_prob_exato": {
+          "numerador": 41246331781,
+          "denominador": 41802521600,
+          "fracao_str": "41246331781/41802521600",
+          "float64": 0.9866948261082891,
+          "float64_hex": "0x1.f930107288f6ep-1"
+        },
+        "S_div_exato": {
+          "numerador": 569633391730667,
+          "denominador": 575712000000000,
+          "fracao_str": "569633391730667/575712000000000",
+          "float64": 0.9894415814342362,
+          "float64_hex": "0x1.fa98164320089p-1"
+        },
+        "S_div_est_exato": {
+          "numerador": 61643,
+          "denominador": 120000,
+          "fracao_str": "61643/120000",
+          "float64": 0.5136916666666667,
+          "float64_hex": "0x1.070298191f442p-1"
+        }
+      },
+      "categoria_3_float64_e_raiz_quadrada": {
+        "std_300": {
+          "float64": 13.637692864508523,
+          "float64_hex": "0x1.b467faddbe9d0p+3"
+        },
+        "cv300_pct_via_sqrt_cv_sq": {
+          "float64": 1.9482418377869317,
+          "float64_hex": "0x1.f2bffa21fe6a4p+0"
+        },
+        "cv300_pct_via_std_sobre_media": {
+          "float64": 1.9482418377869317,
+          "float64_hex": "0x1.f2bffa21fe6a4p+0"
+        },
+        "diferenca_ulp_cv300_abs": 0.0,
+        "etapa2_congelada": {
+          "F_MODO4": {
+            "float64": 0.9702464811472529,
+            "float64_hex": "0x1.f0c425932c4dep-1"
+          },
+          "S_cov": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_prob": {
+            "float64": 0.9866948261082891,
+            "float64_hex": "0x1.f930107288f6ep-1"
+          },
+          "S_div": {
+            "float64": 0.9894415814342362,
+            "float64_hex": "0x1.fa98164320089p-1"
+          },
+          "S_dist": {
+            "float64": 0.99999875,
+            "float64_hex": "0x1.ffffd60e94ee4p-1"
+          },
+          "S_cb": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_div_est": {
+            "float64": 0.5136916666666667,
+            "float64_hex": "0x1.070298191f442p-1"
+          }
+        },
+        "divergencias_independente_vs_etapa2": {
+          "S_prob": 0.0,
+          "S_div": 0.0,
+          "S_div_est": 0.0,
+          "cov_p2": 0.0,
+          "Var_dep": 0.0
+        }
+      },
+      "comparacao_cabecalho_original_vs_recalculo": {
+        "funcao_objetivo_F": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.970246481147,
+          "valor_recalculado": 0.9702464811472529,
+          "divergencia_recalc_menos_cab": 2.5290880500961066e-13,
+          "divergencia_abs": 2.5290880500961066e-13
+        },
+        "S_cov": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_prob": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9866948261082891,
+          "valor_recalculado": 0.9866948261082891,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9894415814342362,
+          "valor_recalculado": 0.9894415814342362,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_dist": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.99999875,
+          "valor_recalculado": 0.99999875,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_cb": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div_est": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.5136916666666667,
+          "valor_recalculado": 0.5136916666666667,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "ss_observado": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 30.0,
+          "valor_recalculado": 30.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "p2_covariancia_esperada_Var_dep": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 156.07972264622228,
+          "valor_recalculado": 156.07972264622228,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "soma_covariancias_p2": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": -16.636724032206857,
+          "divergencia_abs": null
+        },
+        "maior_sequencia_consecutiva": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 6,
+          "valor_recalculado": 6.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "pares_eq_14": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 117.0,
+          "divergencia_abs": null
+        },
+        "pct_pares_ge_13": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 0.16138069034517258,
+          "divergencia_abs": null
+        },
+        "pares_300_cv_pct": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 1.9482418377869317,
+          "divergencia_abs": null
+        },
+        "assinaturas_distintas": {
+          "presente_no_cabecalho": false,
+          "valor_cabecalho": null,
+          "valor_recalculado": 379.0,
+          "divergencia_abs": null
+        }
+      }
+    },
+    "J5000": {
+      "tempo_auditoria_s": 4.021,
+      "identificacao_e_custodia": {
+        "identificador": "LOTOFACIL_MODO4_J5000_CANONICA",
+        "caminho_origem": "C:\\Users\\Luis Brun\\Desktop\\GitHub\\B2B LOTERIAS\\catalogo_lotofacil_10000\\lotofacil_carteira_5000.json",
+        "sha256_arquivo_fisico": "da09c96a7a74b6e30160b7f70e6ec1401c13bf93972f1d18afb55256aa826dd4",
+        "sha256_arquivo_fisico_confere_leitor": true,
+        "sha256_jogos_canonicos": "99852abc12e044b6a36353c5c62b66cf2d1e2a9a9d6c3954e1fdc5ab3c9dee7d",
+        "sha256_jogos_canonicos_confere_leitor": true,
+        "sha256_documento_catalogo": "f41b3a2fc306f568784ca8767aaae719909a82052939bb5dd3c43c0e1fe7e1d9",
+        "sha256_documento_catalogo_confere_leitor": true,
+        "algoritmo_utilizado": "motor_ciclo2_fubini_uab_regra_a",
+        "semente": 2029
+      },
+      "categoria_1_inteiros_exatos": {
+        "J": 5000,
+        "jogos_unicos": 5000,
+        "duplicatas": 0,
+        "max_seq": 6,
+        "jogos_seq_ge_5": 3145,
+        "jogos_seq_ge_7": 0,
+        "distribuicao_max_seq": {
+          "2": 6,
+          "3": 456,
+          "4": 1393,
+          "5": 1641,
+          "6": 1504
+        },
+        "cobertura_t1": 25,
+        "cobertura_t2": 300,
+        "cobertura_t3": 2300,
+        "cobertura_t4": 12650,
+        "pares_avaliados": 12497500,
+        "k_max": 13,
+        "histograma_intersecoes": {
+          "5": 10797,
+          "6": 190894,
+          "7": 1126644,
+          "8": 2916812,
+          "9": 4017898,
+          "10": 2932774,
+          "11": 1083048,
+          "12": 202432,
+          "13": 16201
+        },
+        "pares_eq_13": 16201,
+        "pares_eq_14": 0,
+        "pares_eq_15": 0,
+        "pares_ge_13": 16201,
+        "u_d_min": 3000,
+        "u_d_max": 3000,
+        "u_d_amplitude": 0,
+        "u_ab_min": 1748,
+        "u_ab_max": 1752,
+        "soma_u_d_sq": 225000000,
+        "soma_u_ab_sq": 918750256,
+        "assinaturas_distintas": 286,
+        "linhas_5x5": [
+          15000,
+          15000,
+          15000,
+          15000,
+          15000
+        ],
+        "colunas_5x5": [
+          15000,
+          15000,
+          15000,
+          15000,
+          15000
+        ]
+      },
+      "categoria_2_racionais_exatos": {
+        "SS_obs": {
+          "numerador": 0,
+          "denominador": 1,
+          "fracao_str": "0/1",
+          "float64": 0.0,
+          "float64_hex": "0x0.0p+0"
+        },
+        "media_I": {
+          "numerador": 44985,
+          "denominador": 4999,
+          "fracao_str": "44985/4999",
+          "float64": 8.998799759951991,
+          "float64_hex": "0x1.1ff62aea07e2fp+3"
+        },
+        "Var_I": {
+          "numerador": 23320632436,
+          "denominador": 15618750625,
+          "fracao_str": "23320632436/15618750625",
+          "float64": 1.4931176632445913,
+          "float64_hex": "0x1.7e3cf58cb7287p+0"
+        },
+        "media_u_ab": {
+          "numerador": 1750,
+          "denominador": 1,
+          "fracao_str": "1750/1",
+          "float64": 1750.0,
+          "float64_hex": "0x1.b580000000000p+10"
+        },
+        "var_u_ab": {
+          "numerador": 64,
+          "denominador": 75,
+          "fracao_str": "64/75",
+          "float64": 0.8533333333333334,
+          "float64_hex": "0x1.b4e81b4e81b4fp-1"
+        },
+        "cv300_quadrado": {
+          "numerador": 16,
+          "denominador": 57421875,
+          "fracao_str": "16/57421875",
+          "float64": 2.786394557823129e-07,
+          "float64_hex": "0x1.2b2fd494ed824p-22"
+        },
+        "pct_pares_ge_13": {
+          "numerador": 16201,
+          "denominador": 124975,
+          "fracao_str": "16201/124975",
+          "float64": 0.12963392678535707,
+          "float64_hex": "0x1.097d831ff61a2p-3"
+        },
+        "cov_p2": {
+          "numerador": -416718003993,
+          "denominador": 2428361804,
+          "fracao_str": "-416718003993/2428361804",
+          "float64": -171.60457857086274,
+          "float64_hex": "-0x1.57358b528b6f9p+7"
+        },
+        "Var_ind": {
+          "numerador": 52252046275,
+          "denominador": 110380082,
+          "fracao_str": "52252046275/110380082",
+          "float64": 473.38292677659,
+          "float64_hex": "0x1.d962077d3e378p+8"
+        },
+        "Var_dep": {
+          "numerador": 79027252516,
+          "denominador": 607090451,
+          "fracao_str": "79027252516/607090451",
+          "float64": 130.1737696348645,
+          "float64_hex": "0x1.0458f855658fdp+7"
+        },
+        "S_prob_exato": {
+          "numerador": 12088203706,
+          "denominador": 12249342375,
+          "fracao_str": "12088203706/12249342375",
+          "float64": 0.9868451167363178,
+          "float64_hex": "0x1.f943c35d33175p-1"
+        },
+        "S_div_exato": {
+          "numerador": 11130797607660431,
+          "denominador": 11247750000000000,
+          "fracao_str": "11130797607660431/11247750000000000",
+          "float64": 0.9896021522224828,
+          "float64_hex": "0x1.faad221fb18cdp-1"
+        },
+        "S_div_est_exato": {
+          "numerador": 5429,
+          "denominador": 12500,
+          "fracao_str": "5429/12500",
+          "float64": 0.43432,
+          "float64_hex": "0x1.bcbe61cffeb07p-2"
+        }
+      },
+      "categoria_3_float64_e_raiz_quadrada": {
+        "std_300": {
+          "float64": 0.9237604307034013,
+          "float64_hex": "0x1.d8f7208e6b82ep-1"
+        },
+        "cv300_pct_via_sqrt_cv_sq": {
+          "float64": 0.052786310325908636,
+          "float64_hex": "0x1.b06cea90d7530p-5"
+        },
+        "cv300_pct_via_std_sobre_media": {
+          "float64": 0.05278631032590864,
+          "float64_hex": "0x1.b06cea90d7531p-5"
+        },
+        "diferenca_ulp_cv300_abs": 6.938893903907228e-18,
+        "etapa2_congelada": {
+          "F_MODO4": {
+            "float64": 0.9663477096285761,
+            "float64_hex": "0x1.eec52082d6a67p-1"
+          },
+          "S_cov": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_prob": {
+            "float64": 0.9868451167363178,
+            "float64_hex": "0x1.f943c35d33175p-1"
+          },
+          "S_div": {
+            "float64": 0.9896021522224828,
+            "float64_hex": "0x1.faad221fb18cdp-1"
+          },
+          "S_dist": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_cb": {
+            "float64": 1.0,
+            "float64_hex": "0x1.0000000000000p+0"
+          },
+          "S_div_est": {
+            "float64": 0.43432000000000004,
+            "float64_hex": "0x1.bcbe61cffeb08p-2"
+          }
+        },
+        "divergencias_independente_vs_etapa2": {
+          "S_prob": 0.0,
+          "S_div": 0.0,
+          "S_div_est": 5.551115123125783e-17,
+          "cov_p2": 0.0,
+          "Var_dep": 0.0
+        }
+      },
+      "comparacao_cabecalho_original_vs_recalculo": {
+        "funcao_objetivo_F": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.966347709629,
+          "valor_recalculado": 0.9663477096285761,
+          "divergencia_recalc_menos_cab": -4.2388315080188477e-13,
+          "divergencia_abs": 4.2388315080188477e-13
+        },
+        "S_cov": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_prob": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9868451167363178,
+          "valor_recalculado": 0.9868451167363178,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.9896021522224828,
+          "valor_recalculado": 0.9896021522224828,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_dist": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_cb": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 1.0,
+          "valor_recalculado": 1.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "S_div_est": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.43432000000000004,
+          "valor_recalculado": 0.43432000000000004,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "ss_observado": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.0,
+          "valor_recalculado": 0.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "p2_covariancia_esperada_Var_dep": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 130.1737696348645,
+          "valor_recalculado": 130.1737696348645,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "soma_covariancias_p2": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": -171.60457857086274,
+          "valor_recalculado": -171.60457857086274,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "maior_sequencia_consecutiva": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 6,
+          "valor_recalculado": 6.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "pares_eq_14": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0,
+          "valor_recalculado": 0.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        },
+        "pct_pares_ge_13": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.129634,
+          "valor_recalculado": 0.12963392678535707,
+          "divergencia_recalc_menos_cab": -7.321464293164048e-08,
+          "divergencia_abs": 7.321464293164048e-08
+        },
+        "pares_300_cv_pct": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 0.0528,
+          "valor_recalculado": 0.052786310325908636,
+          "divergencia_recalc_menos_cab": -1.3689674091363346e-05,
+          "divergencia_abs": 1.3689674091363346e-05
+        },
+        "assinaturas_distintas": {
+          "presente_no_cabecalho": true,
+          "valor_cabecalho": 286,
+          "valor_recalculado": 286.0,
+          "divergencia_recalc_menos_cab": 0.0,
+          "divergencia_abs": 0.0
+        }
+      }
+    }
+  },
+  "sha256_resultados_historicos_canonico": "5685df59fbe956c29c7d719b545570b4cd7e9c8415c39b5191105105f9346790"
+}

@@ -1,0 +1,385 @@
+{
+  "etapa": "PORTAO_P1_VALIDACAO_MOTOR_ISOLADO_CICLO2_J10000",
+  "clausula_limite_epistemologico_p1": "A aprovacao integral do Portao P1 comprova exclusivamente correcao tecnica interna, equivalencia do guarda-corpo O(1), integridade de rollback e determinismo nas escalas J=250 e J=500. NAO demonstra cumprimento de M01..M11 em J=10.000, superioridade sobre J=5.000 nem ganho de assertividade.",
+  "escopo_governanca": {
+    "max_j_autorizado_p1": 500,
+    "carteira_J10000_gerada": false,
+    "piloto_p2_executado": false,
+    "alteracoes_no_repositorio": false,
+    "alteracoes_na_especificacao_selada": false,
+    "api_porta_8000_tocada": false,
+    "tracemalloc_ativo": false,
+    "sha256_etapa2_antes": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
+    "sha256_etapa2_depois": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
+    "etapa2_inalterada": true,
+    "especificacao_selada_7_de_7_intacta": true
+  },
+  "auditoria_ast_zero_assert": {
+    "todos_zero_assert_ok": true,
+    "arquivos": {
+      "motor_ciclo2_j10000.py": {
+        "caminho": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\brain\\a8afbd56-47b7-4778-818d-70190aa1b9bc\\scratch\\escala_j10000\\piloto_j10000\\motor_ciclo2_j10000.py",
+        "sha256": "66df217b6a743e1548e8bcb39381336b03e760ca78d8e260ecfbaa7e5abf1116",
+        "total_instrucoes_assert": 0,
+        "zero_assert_ok": true
+      },
+      "testar_portao_p1_j10000.py": {
+        "caminho": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\brain\\a8afbd56-47b7-4778-818d-70190aa1b9bc\\scratch\\escala_j10000\\piloto_j10000\\testar_portao_p1_j10000.py",
+        "sha256": "14ce7a5b7bf368db47b2d74dda9ff334a65d16f4ecfa709f82d16c595b8a18dd",
+        "total_instrucoes_assert": 0,
+        "zero_assert_ok": true
+      }
+    }
+  },
+  "teste0_trava_fail_closed_j500": {
+    "J_501": {
+      "construtor_bloqueado_fail_closed": true,
+      "cli_runner_bloqueado_fail_closed": true,
+      "mensagem_construtor": "ESCALA_BLOQUEADA_PORTAO_P1 (MotorCiclo2J10000.__init__): J=501 excede teto fail-closed MAX_J_AUTORIZADO=500."
+    },
+    "J_5000": {
+      "construtor_bloqueado_fail_closed": true,
+      "cli_runner_bloqueado_fail_closed": true,
+      "mensagem_construtor": "ESCALA_BLOQUEADA_PORTAO_P1 (MotorCiclo2J10000.__init__): J=5000 excede teto fail-closed MAX_J_AUTORIZADO=500."
+    },
+    "J_10000": {
+      "construtor_bloqueado_fail_closed": true,
+      "cli_runner_bloqueado_fail_closed": true,
+      "mensagem_construtor": "ESCALA_BLOQUEADA_PORTAO_P1 (MotorCiclo2J10000.__init__): J=10000 excede teto fail-closed MAX_J_AUTORIZADO=500."
+    },
+    "contorno_mutacao_pos_construcao_bloqueado": true,
+    "contorno_carregar_501_bloqueado": true,
+    "todos_testes_negativos_escala_ok": true
+  },
+  "parte_a_casos_limite_rollback_fault_injection": {
+    "s_dist_rejeicao_ss_obs_nao_zero_ok": true,
+    "s_cov_s_cb_fallback_min_cov4_le_2": {
+      "J": 50,
+      "qtd_cov4_le_2": 95,
+      "atalho_cov_O1_ativo": false,
+      "div_F": 0.0,
+      "max_div_comp": 1.1102230246251565e-16,
+      "aprovado": true
+    },
+    "s_div_est_casos_limite": {
+      "colisao_saida_2_para_0": {
+        "d_sigs": 0,
+        "div_F": 0.0,
+        "max_div_comp": 1.1102230246251565e-16,
+        "aprovado": true
+      },
+      "colisao_entrada_0_para_2": {
+        "d_sigs": 0,
+        "div_F": 0.0,
+        "max_div_comp": 0.0,
+        "aprovado": true
+      },
+      "cancelamento_cruzado_1": {
+        "d_sigs": 0,
+        "div_F": 0.0,
+        "max_div_comp": 1.1102230246251565e-16,
+        "aprovado": true
+      }
+    },
+    "invariante_pares14_e_duplicata": {
+      "rejeicao_troca_d_h14_positivo_ok": true,
+      "bloqueio_inclusao_intersecao_14_ok": true,
+      "bloqueio_duplicata_ok": true
+    },
+    "fault_injection_guardrail_O1": {
+      "div_F_limpo": 0.0,
+      "div_F_injetado_2e12": 1.999955756559757e-12,
+      "detectado_e_rejeitado_2e12": true,
+      "div_F_injetado_1e6": 9.999999999177334e-07,
+      "detectado_e_rejeitado_1e6": true
+    },
+    "rollback_30_itens_e_fault_injection": {
+      "rollback_limpo": {
+        "rollback_executado": true,
+        "motivo": "TESTE_ROLLBACK_LIMPO",
+        "fase2c_encerrada_irreversivelmente": true,
+        "hash_snapshot": "d4e6b68e3dc1c9f011d492c42cf5e7958377864f06dcf9ba36d69d6948325ade",
+        "hash_pos_rollback": "d4e6b68e3dc1c9f011d492c42cf5e7958377864f06dcf9ba36d69d6948325ade",
+        "log_trocas_len_restaurado": 2,
+        "log_trocas_sha256_restaurado": "82ad2d9e9629d0af182a21738038335c10fa6265d6351ced0e86faba3759e03a",
+        "prng_state_sha256_forense": "369fd810b382d1633dbc0ee3210fcde2041f34477e0cfa5402de14a217aac4c9",
+        "checks": {
+          "hash_integral_30_itens_igual": true,
+          "log_trocas_len_igual": true,
+          "log_trocas_sha256_igual": true,
+          "soma_hist_global_ok": true,
+          "unicidade_ok": true,
+          "ss_obs_zero": true,
+          "pares_14_zero": true,
+          "F_igual_snapshot_1e12": true
+        }
+      },
+      "estado_interno_recomputado_ok": true,
+      "retomada_fase2c_bloqueada_irreversivelmente": true,
+      "fault_injection_corrupcao_u_mat_detectada": true,
+      "fault_injection_corrupcao_sig_dict_detectada": true,
+      "fault_injection_log_truncamento_detectada": true
+    }
+  },
+  "parte_b_equivalencia_1200_trocas_segregadas": {
+    "total_trocas_avaliadas": 1200,
+    "blocos_aprovados": "6/6",
+    "max_div_F_global": 3.3306690738754696e-16,
+    "blocos_individuais": [
+      {
+        "escala_J": 250,
+        "semente": 101,
+        "tempo_s": 31.19,
+        "sha256_carteira_inicial": "7de2479c8aea6893712279e4a6e27cdb7e12c3c7a0e0e37fed7c356946ac9169",
+        "F_inicial": 0.9775982372080366,
+        "sha256_carteira_final": "e17e64de4d8f4c6c6d309a546f028655057f653e757a7c948c70efe48d89528f",
+        "F_final": 0.9777152049462676,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 123,
+        "n_trocas_rejeitadas": 77,
+        "n_trocas_revertidas_rollback": 10,
+        "sha256_sequencia_operacoes": "e121de894191e47381932a2e39ab1f1e1266bfa20f0ec4a80a366a8cb9144a6e",
+        "max_div_F_vs_etapa2": 2.220446049250313e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 6.895525817007808e-17
+        },
+        "div_tripla_validacao_final": 2.220446049250313e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      },
+      {
+        "escala_J": 250,
+        "semente": 202,
+        "tempo_s": 32.958,
+        "sha256_carteira_inicial": "7dc00b3be0de19747657a2c4194892632ed2f37279e236ebec352c9abc925aa8",
+        "F_inicial": 0.9779607024186379,
+        "sha256_carteira_final": "25a783e87b8a0f791956508a090fc5cd0a14d6927b8aa366cf86d1b997803553",
+        "F_final": 0.9779492878248762,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 127,
+        "n_trocas_rejeitadas": 73,
+        "n_trocas_revertidas_rollback": 9,
+        "sha256_sequencia_operacoes": "316f22f82a1b23001c53ea3f53d399f8b374ce2ad80ecfa98b9f77835c1cd888",
+        "max_div_F_vs_etapa2": 2.220446049250313e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 6.895525817007808e-17
+        },
+        "div_tripla_validacao_final": 2.220446049250313e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      },
+      {
+        "escala_J": 250,
+        "semente": 303,
+        "tempo_s": 31.332,
+        "sha256_carteira_inicial": "141c842fc28c5e89ee0fcbdeea3bcef530eddd3e4f17ea3d005646b73cc0b76d",
+        "F_inicial": 0.9785579903980257,
+        "sha256_carteira_final": "b94037d3df7e9a0f47188f3f3ba7dc2dfc462d02c482ef4f4ce87850afcb8606",
+        "F_final": 0.9786903442512154,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 120,
+        "n_trocas_rejeitadas": 80,
+        "n_trocas_revertidas_rollback": 10,
+        "sha256_sequencia_operacoes": "635e95e9972fc676b710502a996f60ec746369e9dec86c99be361bafd12e54ce",
+        "max_div_F_vs_etapa2": 2.220446049250313e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 8.413408858487514e-17
+        },
+        "div_tripla_validacao_final": 1.1102230246251565e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      },
+      {
+        "escala_J": 500,
+        "semente": 101,
+        "tempo_s": 29.767,
+        "sha256_carteira_inicial": "493a0890b23068731d932084aa5f049e82989cfc68c6c76481746b6cf2ec3890",
+        "F_inicial": 0.973640556518918,
+        "sha256_carteira_final": "6b42e8bae7aff44a1297e914102fe7170f4acaf4fceb75131af439afbca9af9a",
+        "F_final": 0.9736698733861062,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 127,
+        "n_trocas_rejeitadas": 73,
+        "n_trocas_revertidas_rollback": 10,
+        "sha256_sequencia_operacoes": "8538a95af9cb22fc529dbda38fba715781ba6f61387e4ca0a0e94e8f903e5328",
+        "max_div_F_vs_etapa2": 3.3306690738754696e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 8.998878031629687e-17
+        },
+        "div_tripla_validacao_final": 1.1102230246251565e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      },
+      {
+        "escala_J": 500,
+        "semente": 202,
+        "tempo_s": 28.938,
+        "sha256_carteira_inicial": "81ba19ba660a6a48cc0118a8e4864c9196237d30cd0316e2afb194da6768afe6",
+        "F_inicial": 0.9733424031130958,
+        "sha256_carteira_final": "721ba49dc88ba50b31cd553f85c71b53a22317b1d76299fd1cc488d8542f5df2",
+        "F_final": 0.9733723315511823,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 130,
+        "n_trocas_rejeitadas": 70,
+        "n_trocas_revertidas_rollback": 10,
+        "sha256_sequencia_operacoes": "ed424770b149108ed43d297372e75b3e04aa602089180e74c45c6eaef56e4a99",
+        "max_div_F_vs_etapa2": 2.220446049250313e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 8.998878031629687e-17
+        },
+        "div_tripla_validacao_final": 1.1102230246251565e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      },
+      {
+        "escala_J": 500,
+        "semente": 303,
+        "tempo_s": 29.444,
+        "sha256_carteira_inicial": "97c5909f67cc25e5caab7ca28b873bfd2b7827448ae9ec543b7fdc0f0b2fa3dc",
+        "F_inicial": 0.973462208003726,
+        "sha256_carteira_final": "ce913f437a5ad7b35e886d8ac6ce05a07ed37a6d87e323100390ce40a15b8a9a",
+        "F_final": 0.9736809686049338,
+        "n_trocas_avaliadas": 200,
+        "n_trocas_aceitas": 130,
+        "n_trocas_rejeitadas": 70,
+        "n_trocas_revertidas_rollback": 10,
+        "sha256_sequencia_operacoes": "cc75343e03dd7effa7766f3e7a84aa7989c6944f4c809da6952e9dc88b22a18d",
+        "max_div_F_vs_etapa2": 2.220446049250313e-16,
+        "max_div_por_componente": {
+          "cobertura_combinatoria": 0.0,
+          "probabilidade_conjunta": 2.220446049250313e-16,
+          "diversificacao_sobreposicao": 1.1102230246251565e-16,
+          "distribuicao_dezenas": 0.0,
+          "custo_beneficio": 0.0,
+          "diversidade_estrutural": 8.998878031629687e-17
+        },
+        "div_tripla_validacao_final": 1.1102230246251565e-16,
+        "erros_estado_interno": 0,
+        "pares_14_final": 0,
+        "ss_obs_final": 0.0,
+        "aprovado": true
+      }
+    ]
+  },
+  "parte_c_determinismo_inter_processos": {
+    "J250_seed101_PYTHONHASHSEED_1_vs_42": {
+      "checks_5_eixos": {
+        "1_mesma_carteira_canonica": true,
+        "2_mesmo_sha256_carteira": true,
+        "3_mesmas_metricas_completas": true,
+        "4_mesma_sequencia_trocas_sha256": true,
+        "5_mesma_chave_desempate": true
+      },
+      "sha256_carteira": "97a2bbdbd132d32ea21694d79ae7376d7331e276a172e99c36c22de2100162b1",
+      "F_MODO4": 0.9780894417177523,
+      "log_trocas_len": 20,
+      "sha256_log_trocas": "0d17bccc34ab3bdb101a106a9e1a0b7af01b64148f9740b027234b6bcc49ad35",
+      "chave_desempate_sha256": "cdf0b0976f222d54db64e228d8c6b72e4ac35118d24beeaa9f0402e32f4b060c",
+      "aprovado": true
+    },
+    "J500_seed101_PYTHONHASHSEED_1_vs_42": {
+      "checks_5_eixos": {
+        "1_mesma_carteira_canonica": true,
+        "2_mesmo_sha256_carteira": true,
+        "3_mesmas_metricas_completas": true,
+        "4_mesma_sequencia_trocas_sha256": true,
+        "5_mesma_chave_desempate": true
+      },
+      "sha256_carteira": "31774ce4af8a481f7ddb743df234b9db91c2fbd0ddcb08f6e1b746dd6269f11a",
+      "F_MODO4": 0.9736440415443827,
+      "log_trocas_len": 32,
+      "sha256_log_trocas": "4a8a2599e6689605eed6c5aa3092c3648c5f0746c49e5de12fdddd995426614d",
+      "chave_desempate_sha256": "df3736e8738844a818f9214f4ed45d91f1499a1298aa36845625f29f61406c56",
+      "aprovado": true
+    }
+  },
+  "telemetria_memoria_windows": {
+    "baseline": {
+      "disponivel": true,
+      "metodo": "Windows GetProcessMemoryInfo (PROCESS_MEMORY_COUNTERS_EX)",
+      "working_set_mb": 22.801,
+      "peak_working_set_mb": 25.785,
+      "private_usage_mb": 15.336,
+      "pagefile_usage_mb": 15.336
+    },
+    "pos_parte_a": {
+      "disponivel": true,
+      "metodo": "Windows GetProcessMemoryInfo (PROCESS_MEMORY_COUNTERS_EX)",
+      "working_set_mb": 29.098,
+      "peak_working_set_mb": 34.129,
+      "private_usage_mb": 21.23,
+      "pagefile_usage_mb": 21.23
+    },
+    "pos_parte_b_1200_trocas": {
+      "disponivel": true,
+      "metodo": "Windows GetProcessMemoryInfo (PROCESS_MEMORY_COUNTERS_EX)",
+      "working_set_mb": 30.699,
+      "peak_working_set_mb": 34.129,
+      "private_usage_mb": 22.332,
+      "pagefile_usage_mb": 22.332
+    },
+    "final": {
+      "disponivel": true,
+      "metodo": "Windows GetProcessMemoryInfo (PROCESS_MEMORY_COUNTERS_EX)",
+      "working_set_mb": 30.266,
+      "peak_working_set_mb": 34.129,
+      "private_usage_mb": 21.242,
+      "pagefile_usage_mb": 21.242
+    }
+  },
+  "execucoes_validadas": {
+    "execucao_python": {
+      "modo": "python",
+      "debug_flag": true,
+      "python_version": "3.12.10",
+      "executado_em_utc": "2026-12-05T14:18:14.985838+00:00",
+      "tempo_total_s": 181.31,
+      "todos_testes_p1_aprovados": true,
+      "memoria_pico_ws_mb": 34.488
+    },
+    "execucao_python_O": {
+      "modo": "python -O",
+      "debug_flag": false,
+      "python_version": "3.12.10",
+      "executado_em_utc": "2026-12-05T14:22:12.430036+00:00",
+      "tempo_total_s": 192.118,
+      "todos_testes_p1_aprovados": true,
+      "memoria_pico_ws_mb": 34.129
+    }
+  }
+}
