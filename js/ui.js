@@ -12783,6 +12783,7 @@ if(pp){
         this._lastLotofacilModo4Response = null;
         this._tamanhoCatalogoLotofacilAtivo = 1000;
         this._tamanhoAuditoriaCatalogoLotofacil = null;
+        this._lotofacilModo4ModoEstaticoAtivo = this._isAmbienteEstaticoLotofacil();
 
         const btnVerificar = document.getElementById('btn-verificar-lotofacil-modo4');
         const btnExecutar = document.getElementById('btn-executar-lotofacil-modo4');
@@ -12817,30 +12818,236 @@ if(pp){
         this._atualizarStatusServidorLotofacilModo4();
     }
 
+    _obterRegistroCatalogoLotofacilEstatico() {
+        return {
+            1000: {
+                identificador: 'LOTOFACIL_MODO4_J1000_CANONICA',
+                quantidade_jogos: 1000,
+                caminhoRelativo: './catalogo_lotofacil_10000/lotofacil_carteira_1000.json',
+                hashFisico: '9a835a98a2f5a56d806b07683b12dd1ed393d54d6d0ba291ed2084443b2ee595',
+                hashJogos: '891c598a23399d0efad1d8f84e44e89559603f1f15a5481206e9be417b86d153',
+                hashDocumento: '7acb12e1fe5d7767bff798f629e23d1dc61e3c877999b0d764391cfef3bbfd99'
+            },
+            2000: {
+                identificador: 'LOTOFACIL_MODO4_J2000_CANONICA',
+                quantidade_jogos: 2000,
+                caminhoRelativo: './catalogo_lotofacil_10000/lotofacil_carteira_2000.json',
+                hashFisico: '42946f9e8915e55d22fb7c83e7b78ebac5e8241e84dadb610403292051ebdfb1',
+                hashJogos: 'baf528336b7d935d91262705560c9d7410c8c76987f8a0eddbde82bf5aa93048',
+                hashDocumento: '25bcad7073ba690c00692317c22f91616f752f2046b2c0825987372cc1716b4b'
+            },
+            5000: {
+                identificador: 'LOTOFACIL_MODO4_J5000_CANONICA',
+                quantidade_jogos: 5000,
+                caminhoRelativo: './catalogo_lotofacil_10000/lotofacil_carteira_5000.json',
+                hashFisico: 'da09c96a7a74b6e30160b7f70e6ec1401c13bf93972f1d18afb55256aa826dd4',
+                hashJogos: '99852abc12e044b6a36353c5c62b66cf2d1e2a9a9d6c3954e1fdc5ab3c9dee7d',
+                hashDocumento: 'f41b3a2fc306f568784ca8767aaae719909a82052939bb5dd3c43c0e1fe7e1d9'
+            }
+        };
+    }
+
+    _isAmbienteEstaticoLotofacil() {
+        if (typeof window === 'undefined' || !window.location) return false;
+        const proto = String(window.location.protocol || '').toLowerCase();
+        const host = String(window.location.hostname || '').toLowerCase();
+        const search = String(window.location.search || '');
+        if (search.indexOf('modo_estatico=1') >= 0) return true;
+        if (proto === 'https:') return true;
+        if (host && host !== 'localhost' && host !== '127.0.0.1') return true;
+        return false;
+    }
+
+    async _fetchComTimeoutLotofacil(url, options = {}, timeoutMs = 1500) {
+        const controller = new AbortController();
+        const timer = setTimeout(() => controller.abort(), timeoutMs);
+        try {
+            const opts = Object.assign({}, options, { signal: controller.signal });
+            return await fetch(url, opts);
+        } finally {
+            clearTimeout(timer);
+        }
+    }
+
+    async _sha256HexNavegadorLotofacil(buffer) {
+        if (typeof window === 'undefined' || !window.crypto || !window.crypto.subtle) {
+            throw new Error('Web Crypto API (crypto.subtle) indisponível neste contexto: auditoria SHA-256 bloqueada fail-closed.');
+        }
+        const digest = await window.crypto.subtle.digest('SHA-256', buffer);
+        const bytes = new Uint8Array(digest);
+        let hex = '';
+        for (let i = 0; i < bytes.length; i++) {
+            hex += bytes[i].toString(16).padStart(2, '0');
+        }
+        return hex;
+    }
+
+    async _carregarEVerificarCatalogoEstatico(tamanho) {
+        const tam = Number(tamanho);
+        const registro = this._obterRegistroCatalogoLotofacilEstatico();
+        const meta = registro[tam];
+        if (!meta) {
+            throw new Error(`Tamanho de catálogo não suportado no adaptador estático: ${tamanho}.`);
+        }
+
+        const resp = await this._fetchComTimeoutLotofacil(
+            meta.caminhoRelativo,
+            { method: 'GET', headers: { 'Accept': 'application/json' }, cache: 'no-store' },
+            20000
+        );
+        if (!resp.ok) {
+            throw new Error(`Arquivo estático indisponível (HTTP ${resp.status}): ${meta.caminhoRelativo}`);
+        }
+
+        const rawBuffer = await resp.arrayBuffer();
+        const hashFisicoObs = await this._sha256HexNavegadorLotofacil(rawBuffer);
+        const textoJson = new TextDecoder('utf-8').decode(rawBuffer);
+        const doc = JSON.parse(textoJson);
+
+        const jogos = Array.isArray(doc && doc.jogos) ? doc.jogos : [];
+        let bilhetesValidos = jogos.length === tam;
+        const chavesUnicas = new Set();
+        for (let i = 0; i < jogos.length; i++) {
+            const jg = jogos[i];
+            if (!Array.isArray(jg) || jg.length !== 15) {
+                bilhetesValidos = false;
+                break;
+            }
+            const dezSet = new Set();
+            for (let k = 0; k < 15; k++) {
+                const n = jg[k];
+                if (!Number.isInteger(n) || n < 1 || n > 25) {
+                    bilhetesValidos = false;
+                    break;
+                }
+                dezSet.add(n);
+            }
+            if (!bilhetesValidos || dezSet.size !== 15) {
+                bilhetesValidos = false;
+                break;
+            }
+            chavesUnicas.add(jg.slice().sort((a, b) => a - b).join(','));
+        }
+        const jogosUnicos = chavesUnicas.size;
+
+        const jogosBytes = new TextEncoder().encode(JSON.stringify(jogos));
+        const hashJogosObs = await this._sha256HexNavegadorLotofacil(jogosBytes);
+        const hashDocCampoObs = String((doc && doc.sha256_documento_catalogo) || '');
+        const hashJogosCampoObs = String((doc && doc.sha256_jogos_canonicos) || '');
+
+        const hashFisicoValido = hashFisicoObs === meta.hashFisico;
+        const hashJogosValido = hashJogosObs === meta.hashJogos;
+        const hashDocValido = Boolean(
+            hashFisicoValido &&
+            hashDocCampoObs === meta.hashDocumento &&
+            hashJogosCampoObs === meta.hashJogos
+        );
+        const identificadorValido = Boolean(doc && doc.identificador === meta.identificador);
+        const integro = Boolean(
+            hashFisicoValido &&
+            hashJogosValido &&
+            hashDocValido &&
+            identificadorValido &&
+            bilhetesValidos &&
+            jogos.length === tam &&
+            jogosUnicos === tam
+        );
+
+        return {
+            sucesso: integro,
+            fonte: 'estatico_navegador_webcrypto',
+            catalogo: meta.identificador,
+            total_jogos: jogos.length,
+            sha256_jogos_canonicos: hashJogosObs,
+            jogos: integro ? jogos : [],
+            governanca: {
+                estado_operacional: 'OFF_STANDBY (ESTATICO)',
+                feature_flag_ativa: false,
+                origem_estado_operacional: 'adaptador_estatico_rev6'
+            },
+            auditoria: {
+                status_geral: integro ? 'INTEGRO' : 'FALHA',
+                total_jogos: jogos.length,
+                jogos_unicos: jogosUnicos,
+                hash_fisico_observado: hashFisicoObs,
+                hash_fisico_esperado: meta.hashFisico,
+                hash_fisico_valido: hashFisicoValido,
+                hash_jogos_observado: hashJogosObs,
+                hash_jogos_esperado: meta.hashJogos,
+                hash_jogos_valido: hashJogosValido,
+                hash_documento_observado: hashDocCampoObs || '(ausente)',
+                hash_documento_esperado: meta.hashDocumento,
+                hash_documento_valido: hashDocValido
+            }
+        };
+    }
+
+    _aplicarBloqueioGeradorEstaticoLotofacil(bloqueado) {
+        this._lotofacilModo4ModoEstaticoAtivo = Boolean(bloqueado);
+        const btnExec = document.getElementById('btn-executar-lotofacil-modo4');
+        const btnAval = document.getElementById('btn-avaliar-lotofacil-modo4');
+        const checkExp2J = document.getElementById('check-exp2j-lotofacil-modo4');
+        if (btnExec) {
+            btnExec.disabled = Boolean(bloqueado);
+            btnExec.style.opacity = bloqueado ? '0.45' : '';
+            btnExec.style.cursor = bloqueado ? 'not-allowed' : 'pointer';
+            btnExec.title = bloqueado ? 'Gerador dinâmico permanentemente bloqueado no modo estático (sem API Python).' : '';
+        }
+        if (btnAval) {
+            btnAval.disabled = Boolean(bloqueado);
+            btnAval.style.opacity = bloqueado ? '0.45' : '';
+            btnAval.style.cursor = bloqueado ? 'not-allowed' : 'pointer';
+        }
+        if (checkExp2J && bloqueado) {
+            checkExp2J.disabled = true;
+            checkExp2J.checked = false;
+        }
+    }
+
     async _atualizarEstadoCatalogoLotofacil() {
         const elEstado = document.getElementById('estado-operacional-catalogo-lotofacil');
         if (!elEstado) return null;
 
-        try {
-            const resp = await fetch('http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status', {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' }
-            });
-            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-            const data = await resp.json();
-            const gov = (data && data.governanca) ? data.governanca : {};
-            const estado = gov.estado_operacional || 'INDISPONIVEL';
-            elEstado.innerText = estado;
-            if (estado === 'ATIVO') {
-                elEstado.style.color = '#34d399';
-            } else if (estado === 'OFF_STANDBY') {
-                elEstado.style.color = '#f59e0b';
-            } else {
-                elEstado.style.color = '#f87171';
+        if (!this._isAmbienteEstaticoLotofacil()) {
+            try {
+                const resp = await this._fetchComTimeoutLotofacil(
+                    'http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status',
+                    { method: 'GET', headers: { 'Accept': 'application/json' } },
+                    1200
+                );
+                if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+                const data = await resp.json();
+                const gov = (data && data.governanca) ? data.governanca : {};
+                const estado = gov.estado_operacional || 'INDISPONIVEL';
+                elEstado.innerText = estado;
+                if (estado === 'ATIVO') {
+                    elEstado.style.color = '#34d399';
+                } else if (estado === 'OFF_STANDBY') {
+                    elEstado.style.color = '#f59e0b';
+                } else {
+                    elEstado.style.color = '#f87171';
+                }
+                return gov;
+            } catch (_errApi) {
+                // Sem API local na porta 8000: verifica disponibilidade estatica dos catalogos
             }
-            return gov;
-        } catch (_err) {
-            elEstado.innerText = 'API_INDISPONIVEL';
+        }
+
+        try {
+            const reg = this._obterRegistroCatalogoLotofacilEstatico();
+            const probe = await this._fetchComTimeoutLotofacil(
+                reg[1000].caminhoRelativo,
+                { method: 'HEAD', cache: 'no-store' },
+                3000
+            );
+            if (!probe.ok && probe.status !== 405) {
+                throw new Error(`HTTP ${probe.status}`);
+            }
+            elEstado.innerText = 'OFF_STANDBY (ESTATICO)';
+            elEstado.style.color = '#f59e0b';
+            return { estado_operacional: 'OFF_STANDBY (ESTATICO)', feature_flag_ativa: false };
+        } catch (_errStatic) {
+            elEstado.innerText = 'CATALOGO_INDISPONIVEL';
             elEstado.style.color = '#f87171';
             return null;
         }
@@ -12851,9 +13058,26 @@ if(pp){
         const alerta = document.getElementById('alerta-indisponivel-lotofacil-modo4');
         const checkExp2J = document.getElementById('check-exp2j-lotofacil-modo4');
 
+        if (this._isAmbienteEstaticoLotofacil()) {
+            this._aplicarBloqueioGeradorEstaticoLotofacil(true);
+            await this._atualizarEstadoCatalogoLotofacil();
+            if (badge) {
+                badge.innerText = '🛡️ Modo Estático (Gerador Dinâmico Bloqueado)';
+                badge.style.background = 'rgba(239,68,68,0.2)';
+                badge.style.color = '#fca5a5';
+                badge.style.borderColor = '#ef4444';
+            }
+            if (alerta) {
+                alerta.innerText = '⚠️ Ambiente estático (sem API Python): gerador dinâmico LOTOFÁCIL MODO 4 permanentemente bloqueado. Apenas os catálogos canônicos homologados (J=1.000, J=2.000 e J=5.000) com auditoria SHA-256 no navegador estão disponíveis.';
+                alerta.style.display = 'block';
+            }
+            return false;
+        }
+
         this._atualizarEstadoCatalogoLotofacil();
 
         if (typeof MotorLotofacilModo4Engine === 'undefined') {
+            this._aplicarBloqueioGeradorEstaticoLotofacil(true);
             if (badge) {
                 badge.innerText = '❌ Módulo Lotofácil MODO 4 Não Carregado';
                 badge.style.background = 'rgba(239,68,68,0.2)';
@@ -12871,6 +13095,7 @@ if(pp){
         }
 
         if (st.disponivel && st.feature_flag_ativa && st.integridade_verificada) {
+            this._aplicarBloqueioGeradorEstaticoLotofacil(false);
             if (badge) {
                 badge.innerText = `🔒 Ativo (Controlado) | Política: ${st.politica_micro_padrao} | v${st.versao_promocao}`;
                 badge.style.background = 'rgba(16,185,129,0.18)';
@@ -12881,6 +13106,22 @@ if(pp){
             return true;
         }
 
+        if (!st.conectado) {
+            this._aplicarBloqueioGeradorEstaticoLotofacil(true);
+            if (badge) {
+                badge.innerText = '🛡️ Modo Estático / OFF_STANDBY (Gerador Dinâmico Bloqueado)';
+                badge.style.background = 'rgba(239,68,68,0.2)';
+                badge.style.color = '#fca5a5';
+                badge.style.borderColor = '#ef4444';
+            }
+            if (alerta) {
+                alerta.innerText = '⚠️ Sem API Python na porta 8000 (Modo Estático): gerador dinâmico LOTOFÁCIL MODO 4 permanentemente bloqueado. Nenhum jogo dinâmico foi gerado; catálogos canônicos (J=1.000, J=2.000 e J=5.000) disponíveis com auditoria SHA-256 no navegador.';
+                alerta.style.display = 'block';
+            }
+            return false;
+        }
+
+        this._aplicarBloqueioGeradorEstaticoLotofacil(false);
         if (badge) {
             badge.innerText = st.conectado && !st.feature_flag_ativa
                 ? '🛡️ Desativado em Produção (Feature Flag OFF)'
@@ -12897,6 +13138,22 @@ if(pp){
     }
 
     async _executarGeracaoLotofacilModo4() {
+        const containerResGuard = document.getElementById('container-resultado-lotofacil-modo4');
+        const alertaGuard = document.getElementById('alerta-indisponivel-lotofacil-modo4');
+        if (this._isAmbienteEstaticoLotofacil() || this._lotofacilModo4ModoEstaticoAtivo) {
+            const msgBloqueio = 'Gerador dinâmico LOTOFÁCIL MODO 4 permanentemente bloqueado no modo estático (sem API Python). Nenhum jogo foi gerado.';
+            this.currentGeneratedGames = [];
+            this._lastGeneratedGames = [];
+            this._lastLotofacilModo4Games = null;
+            this._lastLotofacilModo4Response = { sucesso: false, jogos: [], quantidade_entregue: 0, fallback_executado: false, erro: msgBloqueio };
+            if (alertaGuard) {
+                alertaGuard.innerText = '⚠️ ' + msgBloqueio;
+                alertaGuard.style.display = 'block';
+            }
+            if (containerResGuard) containerResGuard.style.display = 'none';
+            return;
+        }
+
         if (this.currentGameKey !== 'lotofacil') {
             const navBtn = document.querySelector(`.nav-btn[data-game="lotofacil"]`);
             if (navBtn) navBtn.click();
@@ -13013,6 +13270,10 @@ if(pp){
     }
 
     async _avaliarCarteiraLotofacilModo4() {
+        if (this._isAmbienteEstaticoLotofacil() || this._lotofacilModo4ModoEstaticoAtivo) {
+            alert('Auditoria dinâmica bloqueada no modo estático (sem API Python). Utilize os botões de auditoria SHA-256 dos catálogos homologados.');
+            return;
+        }
         const jogos = this._lastLotofacilModo4Games || this.currentGeneratedGames;
         if (!Array.isArray(jogos) || jogos.length === 0) {
             alert('Nenhuma carteira disponível para auditoria no LOTOFÁCIL MODO 4.');
@@ -13106,21 +13367,54 @@ if(pp){
         }
 
         const qtdFormatada = tam.toLocaleString('pt-BR');
+        const usarEstaticoDireto = this._isAmbienteEstaticoLotofacil();
         if (infoStatus) {
-            infoStatus.innerText = `⏳ Carregando ${qtdFormatada} jogos (J=${qtdFormatada}) da API local...`;
+            infoStatus.innerText = usarEstaticoDireto
+                ? `⏳ Carregando e validando SHA-256 de ${qtdFormatada} jogos (J=${qtdFormatada}) em modo estático...`
+                : `⏳ Carregando ${qtdFormatada} jogos (J=${qtdFormatada})...`;
             infoStatus.style.color = '#38bdf8';
         }
 
         try {
-            const resp = await fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/jogos?tamanho=${tam}&offset=0&limit=${tam}`, {
-                method: 'GET',
-                headers: { 'Accept': 'application/json' }
-            });
-            if (!resp.ok) {
-                throw new Error(`HTTP ${resp.status}`);
+            let data = null;
+            let origemCarregamento = 'api_local';
+
+            if (!usarEstaticoDireto) {
+                try {
+                    const resp = await this._fetchComTimeoutLotofacil(
+                        `http://127.0.0.1:8000/api/v1/lotofacil-catalogo/jogos?tamanho=${tam}&offset=0&limit=${tam}`,
+                        { method: 'GET', headers: { 'Accept': 'application/json' } },
+                        2500
+                    );
+                    if (!resp.ok) {
+                        throw new Error(`HTTP ${resp.status}`);
+                    }
+                    data = await resp.json();
+                } catch (_errApiJogos) {
+                    data = null;
+                }
             }
-            const data = await resp.json();
+
+            if (!data) {
+                origemCarregamento = 'estatico_navegador_webcrypto';
+                data = await this._carregarEVerificarCatalogoEstatico(tam);
+                if (!data.sucesso || !data.auditoria || data.auditoria.status_geral !== 'INTEGRO') {
+                    this.currentGeneratedGames = [];
+                    this._lastGeneratedGames = [];
+                    this._lastLotofacilModo4Games = null;
+                    if (badge) {
+                        badge.innerText = `❌ J=${qtdFormatada} Falha SHA-256`;
+                        badge.style.background = 'rgba(239,68,68,0.25)';
+                        badge.style.color = '#fca5a5';
+                    }
+                    throw new Error(`Integridade SHA-256 reprovada no catálogo estático J=${qtdFormatada}. Nenhum jogo foi carregado.`);
+                }
+            }
+
             if (!data.sucesso || !Array.isArray(data.jogos) || data.jogos.length !== tam) {
+                this.currentGeneratedGames = [];
+                this._lastGeneratedGames = [];
+                this._lastLotofacilModo4Games = null;
                 throw new Error(data.erro || `Retorno inconsistente do catálogo para J=${qtdFormatada}`);
             }
 
@@ -13144,7 +13438,8 @@ if(pp){
 
             if (infoStatus) {
                 const shortHash = data.sha256_jogos_canonicos ? data.sha256_jogos_canonicos.slice(0, 16) : '';
-                infoStatus.innerText = `✅ J=${qtdFormatada} carregado (${data.jogos.length} jogos canônicos | SHA-256: ${shortHash}...)`;
+                const sufixoModo = origemCarregamento === 'estatico_navegador_webcrypto' ? ' [Modo Estático SHA-256]' : '';
+                infoStatus.innerText = `✅ J=${qtdFormatada} carregado${sufixoModo} (${data.jogos.length} jogos canônicos | SHA-256: ${shortHash}...)`;
                 infoStatus.style.color = '#34d399';
             }
             if (badge) {
@@ -13194,21 +13489,41 @@ if(pp){
         painel.innerHTML = `⏳ Consultando auditoria criptográfica do catálogo J=${qtdFormatada} em tempo real...`;
 
         try {
-            const [respAud, respStatus] = await Promise.all([
-                fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/auditoria?tamanho=${tam}`, {
-                    method: 'GET',
-                    headers: { 'Accept': 'application/json' }
-                }),
-                fetch(`http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status?tamanho=${tam}`, {
-                    method: 'GET',
-                    headers: { 'Accept': 'application/json' }
-                })
-            ]);
-            if (!respAud.ok) throw new Error(`Auditoria HTTP ${respAud.status}`);
-            if (!respStatus.ok) throw new Error(`Status HTTP ${respStatus.status}`);
+            let data = null;
+            let statusData = null;
+            let fonteVerificacao = 'API Python Local (127.0.0.1:8000)';
 
-            const data = await respAud.json();
-            const statusData = await respStatus.json();
+            if (!this._isAmbienteEstaticoLotofacil()) {
+                try {
+                    const [respAud, respStatus] = await Promise.all([
+                        this._fetchComTimeoutLotofacil(
+                            `http://127.0.0.1:8000/api/v1/lotofacil-catalogo/auditoria?tamanho=${tam}`,
+                            { method: 'GET', headers: { 'Accept': 'application/json' } },
+                            2000
+                        ),
+                        this._fetchComTimeoutLotofacil(
+                            `http://127.0.0.1:8000/api/v1/lotofacil-catalogo/status?tamanho=${tam}`,
+                            { method: 'GET', headers: { 'Accept': 'application/json' } },
+                            2000
+                        )
+                    ]);
+                    if (!respAud.ok) throw new Error(`Auditoria HTTP ${respAud.status}`);
+                    if (!respStatus.ok) throw new Error(`Status HTTP ${respStatus.status}`);
+                    data = await respAud.json();
+                    statusData = await respStatus.json();
+                } catch (_errApiAud) {
+                    data = null;
+                    statusData = null;
+                }
+            }
+
+            if (!data) {
+                fonteVerificacao = 'Modo Estático (Web Crypto SHA-256 no Navegador)';
+                const resEst = await this._carregarEVerificarCatalogoEstatico(tam);
+                data = { catalogo: resEst.catalogo, auditoria: resEst.auditoria };
+                statusData = { governanca: resEst.governanca };
+            }
+
             const rel = data.auditoria || {};
             const gov = (statusData && statusData.governanca) ? statusData.governanca : {};
 
@@ -13220,15 +13535,20 @@ if(pp){
             const estadoOp = gov.estado_operacional || 'DESCONHECIDO';
             if (elEstado) {
                 elEstado.innerText = estadoOp;
-                elEstado.style.color = estadoOp === 'ATIVO' ? '#34d399' : (estadoOp === 'OFF_STANDBY' ? '#f59e0b' : '#f87171');
+                elEstado.style.color = estadoOp === 'ATIVO' ? '#34d399' : (estadoOp.indexOf('OFF_STANDBY') === 0 ? '#f59e0b' : '#f87171');
             }
 
+            const pctUnicos = Number(rel.total_jogos) > 0
+                ? Math.round((Number(rel.jogos_unicos) / Number(rel.total_jogos)) * 100)
+                : 0;
+
             painel.innerHTML = `
-                <div style="margin-bottom:6px; color:#34d399; font-weight:800; font-size:0.8rem;">
+                <div style="margin-bottom:6px; color:${rel.status_geral === 'INTEGRO' ? '#34d399' : '#f87171'}; font-weight:800; font-size:0.8rem;">
                     🛡️ AUDITORIA CRIPTOGRÁFICA DO CATÁLOGO J=${qtdFormatada} (${data.catalogo})
                 </div>
                 <div>Status Geral: <strong style="color:${rel.status_geral === 'INTEGRO' ? '#34d399' : '#f87171'};">${rel.status_geral}</strong> | Estado Operacional: <strong style="color:${estadoOp === 'ATIVO' ? '#34d399' : '#f59e0b'};">${estadoOp}</strong></div>
-                <div>Total de Jogos: <strong>${rel.total_jogos}</strong> | Jogos Únicos: <strong>${rel.jogos_unicos} (100%)</strong></div>
+                <div>Verificação: <strong style="color:#7dd3fc;">${fonteVerificacao}</strong></div>
+                <div>Total de Jogos: <strong>${rel.total_jogos}</strong> | Jogos Únicos: <strong>${rel.jogos_unicos} (${pctUnicos}%)</strong></div>
                 <div>Hash Físico SHA-256: <span style="color:#93c5fd;">${rel.hash_fisico_observado}</span> (${rel.hash_fisico_valido ? '✅ Válido' : '❌ Divergente'})</div>
                 <div>Hash Jogos Canônicos: <span style="color:#93c5fd;">${rel.hash_jogos_observado}</span> (${rel.hash_jogos_valido ? '✅ Válido' : '❌ Divergente'})</div>
                 <div>Hash Documento: <span style="color:#93c5fd;">${rel.hash_documento_observado}</span> (${rel.hash_documento_valido ? '✅ Válido' : '❌ Divergente'})</div>
