@@ -1,0 +1,333 @@
+{
+  "ancora_externa_v2": "c1396fdab736e0a06913813b6253c4d20001d198ee97eeeb593cd99d96299a25",
+  "cabecalho_ambiente_referencia": {
+    "executable_bytes": 104952,
+    "executable_sha256": "4d6f5f81a4bca11191c4c7c6b43632694d0a4ce74e068619d8fdc161d469859a",
+    "executable_sha256_coincide_rev14": true,
+    "platform_machine": "AMD64",
+    "platform_platform": "Windows-11-10.0.26200-SP0",
+    "python_env_vars": {
+      "PYTHONUTF8": "1"
+    },
+    "site_carregado": false,
+    "sys_byteorder": "little",
+    "sys_executable": "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "sys_executable_realpath": "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "sys_flags": {
+      "dont_write_bytecode": 1,
+      "hash_randomization": 1,
+      "ignore_environment": 0,
+      "isolated": 0,
+      "no_site": 1,
+      "no_user_site": 1,
+      "optimize": 0,
+      "safe_path": true
+    },
+    "sys_path": [
+      "C:\\Users\\Luis Brun\\.gemini\\antigravity\\scratch\\piloto_p2_v4_j10000",
+      "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312\\python312.zip",
+      "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312\\DLLs",
+      "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312\\Lib",
+      "C:\\Users\\Luis Brun\\AppData\\Local\\Programs\\Python\\Python312"
+    ],
+    "sys_version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]",
+    "sys_version_info": [
+      3,
+      12,
+      10,
+      "final",
+      0
+    ]
+  },
+  "entradas": [
+    {
+      "ast_assert_count": 0,
+      "ast_debug_name_count": 0,
+      "ast_doc_dependency_count": 0,
+      "ast_optimize_flag_read_count": {
+        "autorizadas_cabecalho_ambiente": 0,
+        "autorizadas_linhas": [],
+        "em_ramificacao_algoritmica": 0,
+        "em_ramificacao_linhas": [],
+        "total": 0
+      },
+      "caminho_relativo": "piloto_p2_v4_j10000/motor_v4_p2_j10000.py",
+      "classificacao": "codigo_proprio_portao_p2_v4",
+      "origem": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\scratch\\piloto_p2_v4_j10000",
+      "sha256": "f871b4aeb4367bdec5c471c838e6427932a0f54bcadc20e67b1ed382b5aad9c4",
+      "tamanho_bytes": 187975,
+      "versao": "4.0.0-p2-v4-isolado-j10000"
+    },
+    {
+      "ast_assert_count": 0,
+      "ast_debug_name_count": 0,
+      "ast_doc_dependency_count": 0,
+      "ast_optimize_flag_read_count": {
+        "autorizadas_cabecalho_ambiente": 1,
+        "autorizadas_linhas": [
+          139
+        ],
+        "em_ramificacao_algoritmica": 0,
+        "em_ramificacao_linhas": [],
+        "total": 1
+      },
+      "caminho_relativo": "piloto_p2_v4_j10000/auditor_independente_v4_p2.py",
+      "classificacao": "codigo_proprio_portao_p2_v4",
+      "origem": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\scratch\\piloto_p2_v4_j10000",
+      "sha256": "cf09b8ca7793d62f8c2b226efafb23b4bbd5fcb7679025a4c12689219639f416",
+      "tamanho_bytes": 44050,
+      "versao": "4.0.0-p2-v4-isolado-j10000"
+    },
+    {
+      "ast_assert_count": 0,
+      "ast_debug_name_count": 0,
+      "ast_doc_dependency_count": 0,
+      "ast_optimize_flag_read_count": {
+        "autorizadas_cabecalho_ambiente": 0,
+        "autorizadas_linhas": [],
+        "em_ramificacao_algoritmica": 0,
+        "em_ramificacao_linhas": [],
+        "total": 0
+      },
+      "caminho_relativo": "piloto_p2_v4_j10000/carregador_controlado_v11_p2.py",
+      "classificacao": "codigo_proprio_portao_p2_v4",
+      "origem": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\scratch\\piloto_p2_v4_j10000",
+      "sha256": "280e6ab013b98067c7b65407f499d8601dec954c8b737d56753ed1ba9e40b6db",
+      "tamanho_bytes": 18599,
+      "versao": "4.0.0-p2-v4-isolado-j10000"
+    },
+    {
+      "ast_assert_count": 0,
+      "ast_debug_name_count": 0,
+      "ast_doc_dependency_count": 0,
+      "ast_optimize_flag_read_count": {
+        "autorizadas_cabecalho_ambiente": 1,
+        "autorizadas_linhas": [
+          231
+        ],
+        "em_ramificacao_algoritmica": 0,
+        "em_ramificacao_linhas": [],
+        "total": 1
+      },
+      "caminho_relativo": "piloto_p2_v4_j10000/executar_portao_p2_v4.py",
+      "classificacao": "codigo_proprio_portao_p2_v4",
+      "origem": "C:\\Users\\Luis Brun\\.gemini\\antigravity\\scratch\\piloto_p2_v4_j10000",
+      "sha256": "7f9369a5e26e6eed885fe44bbdb13e65106afb5663070a20fd51d9b1d46b077f",
+      "tamanho_bytes": 115678,
+      "versao": "4.0.0-p2-v4-isolado-j10000"
+    },
+    {
+      "ast_assert_count": 0,
+      "caminho_relativo": "lotofacil_modo4/etapa1_regras_oficiais.py",
+      "classificacao": "dependencia_externa_congelada",
+      "commit_referencia": "d1babf16e6bea3aa31fdf5e2d8f9e5be20f5d039",
+      "origem": "B2B LOTERIAS @ d1babf16e6bea3aa31fdf5e2d8f9e5be20f5d039",
+      "regra_acesso": "somente leitura, carregada em memoria pelo carregador v11, proibida no AUDITOR_3",
+      "sha256": "09bc206ca1b35372f59d522a4653931f2d2cc637ca8880eeff149dc4e3ad06af",
+      "tamanho_bytes": 30198
+    },
+    {
+      "ast_assert_count": 0,
+      "caminho_relativo": "lotofacil_modo4/etapa2_funcao_objetivo.py",
+      "classificacao": "dependencia_externa_congelada",
+      "commit_referencia": "d1babf16e6bea3aa31fdf5e2d8f9e5be20f5d039",
+      "origem": "B2B LOTERIAS @ d1babf16e6bea3aa31fdf5e2d8f9e5be20f5d039",
+      "regra_acesso": "somente leitura, juiz oficial F_MODO4, carregada em memoria pelo carregador v11",
+      "sha256": "bbdab3bc7efb25602cc118c6998e37eab1cc4e4d03d62210926ae2a908db484e",
+      "tamanho_bytes": 66585
+    }
+  ],
+  "gerado_em_utc": "2026-12-10T13:35:48.725284+00:00",
+  "guarda_ast_independencia_auditor3": {
+    "arquivo": "auditor_independente_v4_p2.py",
+    "ast_independencia_ok": true,
+    "delimitacao_garantia_ast": "Comprova conformidade verificavel com as regras estaticas especificadas; nao constitui sandbox de seguranca nem prova matematica absoluta.",
+    "imports_ou_execucao_dinamicos_ast": [],
+    "imports_raizes_ast": [
+      "collections",
+      "fractions",
+      "hashlib",
+      "itertools",
+      "json",
+      "math",
+      "os",
+      "platform",
+      "struct",
+      "sys",
+      "sysconfig"
+    ],
+    "imports_relativos_ast": [],
+    "intersecao_com_motor_ou_projeto": [],
+    "modulos_fora_stdlib_ast": [],
+    "typing_imports_ast": []
+  },
+  "guarda_ast_trava_e_grafo_motor": {
+    "acquire_bloqueante_violacoes": [],
+    "adquirentes_fora_topo": [],
+    "classe_auditada": "MotorV4P2",
+    "delimitacao_guarda_ast": "Verifica exclusivamente os padroes sintaticos e caminhos de chamada intra-classe cobertos; nao constitui prova formal universal contra mutacao indireta por aliasing dinamico, setattr, vars(self) ou acessos externos.",
+    "guarda_ast_trava_ok": true,
+    "internos_fora_padrao_sem_trava": [],
+    "metodos_sem_trava_auditados": [
+      "_adicionar_jogo_sem_trava",
+      "_anexar_log_trocas_sem_trava",
+      "_atualizar_cov_jogo_sem_trava",
+      "_avaliar_candidato_fase1_sem_trava",
+      "_avaliar_estado_atual_sem_trava",
+      "_avaliar_troca_acoplada_exata_sem_trava",
+      "_chave_desempate_sha256_sem_trava",
+      "_contar_quadras_raras_sem_trava",
+      "_delta_cov_adicao_sem_trava",
+      "_executar_passo_fase1_sem_trava",
+      "_gerar_candidato_par_balanceado_sem_trava",
+      "_prever_troca_acoplada_O1_sem_trava",
+      "_prever_troca_simples_O1_sem_trava",
+      "_propor_passo_2a_sem_trava",
+      "_propor_tentativa_2b_sem_trava",
+      "_propor_tentativa_2c_sem_trava",
+      "_recomputar_e_auditar_estado_interno_sem_trava",
+      "_sha256_estado_completo_sem_trava",
+      "_simular_delta_cov_trocas_sem_trava",
+      "_substituir_bilhete_sem_trava",
+      "_verificar_inventario_atributos_sem_trava"
+    ],
+    "mutacoes_log_trocas_ilegais": [],
+    "operacoes_topo_9_confirmadas": [
+      "aplicar_insercao_fase1",
+      "aplicar_troca_aceita",
+      "atualizar_contadores_ou_log",
+      "auditar_estado_interno",
+      "capturar_snapshot",
+      "executar_rollback",
+      "exportar_carteira",
+      "obter_metricas",
+      "persistir_carteira"
+    ],
+    "topo_multi_acquire": {},
+    "topo_sem_acquire": [],
+    "violacoes_transitivas_sem_trava": [],
+    "with_lock_violacoes": []
+  },
+  "guarda_zero_imports_p1_e_b2b": {
+    "imports_raizes_por_arquivo": {
+      "auditor_independente_v4_p2.py": [
+        "collections",
+        "fractions",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "os",
+        "platform",
+        "struct",
+        "sys",
+        "sysconfig"
+      ],
+      "carregador_controlado_v11_p2.py": [
+        "hashlib",
+        "os",
+        "sys",
+        "sysconfig",
+        "types"
+      ],
+      "executar_portao_p2_v4.py": [
+        "ast",
+        "carregador_controlado_v11_p2",
+        "datetime",
+        "fractions",
+        "hashlib",
+        "json",
+        "math",
+        "motor_v4_p2_j10000",
+        "os",
+        "pathlib",
+        "platform",
+        "random",
+        "struct",
+        "subprocess",
+        "sys",
+        "sysconfig",
+        "threading",
+        "time"
+      ],
+      "motor_v4_p2_j10000.py": [
+        "array",
+        "bisect",
+        "ctypes",
+        "fractions",
+        "hashlib",
+        "itertools",
+        "json",
+        "math",
+        "os",
+        "pathlib",
+        "random",
+        "re",
+        "struct",
+        "sys",
+        "threading",
+        "time"
+      ]
+    },
+    "violacoes_imports_p1_ou_b2b": [],
+    "zero_imports_p1_e_b2b_ok": true
+  },
+  "identificador": "MANIFESTO_DEPENDENCIAS_E_AST_PORTAO_P2_V4",
+  "inventario_5_categorias_motor_p2": {
+    "constante_imutavel": [
+      "_log_lock",
+      "j_alvo",
+      "modo_execucao",
+      "prefix_meta",
+      "w_cb",
+      "w_cov",
+      "w_dist",
+      "w_div",
+      "w_est",
+      "w_prob"
+    ],
+    "controle_seguranca_rev14": [
+      "estado_valido",
+      "fase2c_encerrada_por_rollback",
+      "jogo_saturacao_t",
+      "motivo_encerramento_2c",
+      "rollback_em_andamento",
+      "rollback_falhou"
+    ],
+    "telemetria_monotonica": [],
+    "transacional_auxiliar": [],
+    "transacional_canonico": [
+      "colunas_tot",
+      "contadores_fase2c",
+      "cov1",
+      "cov2",
+      "cov3",
+      "cov4",
+      "cov_unicos",
+      "hist_global",
+      "jogos",
+      "jogos_set",
+      "jogos_z",
+      "linhas_tot",
+      "listas_por_z",
+      "log_trocas",
+      "masks",
+      "pares13_jogo",
+      "pares14_jogo",
+      "perfis_col",
+      "perfis_lin",
+      "perfis_sig",
+      "qtd_cov4_le_2",
+      "sig_dict",
+      "soma_inter",
+      "soma_np2",
+      "soma_u_ab_sq",
+      "tickets_por_z",
+      "u_mat",
+      "u_z"
+    ]
+  },
+  "referencia_contratos": "origin/docs/especificacao-v2-v4-selada @ 890f6419f7ff9f9d6df4f01eaa951f738016642e",
+  "ressalva_a_dependencias_transitivas": "A vinculacao criptografica direta cobre exclusivamente Lib\\typing.py, E1 e IMPL_2. Os demais modulos transitivos carregados durante a execucao continuam sujeitos aos loaders padrao do CPython 3.12.10; a classificacao integral de sys.modules nao equivale a validacao criptografica de todos os arquivos transitivos.",
+  "ressalva_b_alcance_audit_hook": "O sys.addaudithook e o registro de opens benignos comprovam a ausencia de reaberturas dos arquivos controlados na etapa de carga dentro dos eventos auditados pelo CPython, mas nao demonstram ausencia de escritas transitorias nem bloqueiam operacoes nativas fora dos eventos interceptados."
+}
